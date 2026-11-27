@@ -6,6 +6,7 @@ const JUMP_VELOCITY = -270.5
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
+
 func _physics_process(delta: float) -> void:
 	#Gravity: only fall when we're in the air
 	if not is_on_floor():
@@ -17,7 +18,6 @@ func _physics_process(delta: float) -> void:
 	
 	#Direction Input for left(-1) and right(1)
 	var direction := Input.get_axis("move_left", "move_right")
-	
 	#Face the direction we're moving
 	if direction > 0:
 		animated_sprite.flip_h = false

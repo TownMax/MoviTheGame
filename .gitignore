@@ -1,3 +1,22 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Exported builds (game .exe / .apk files) - rebuilt any time
+/builds/
+*.apk
+*.aab
+*.exe
+*.pck
+
+# Android signing keys - NEVER upload these
+*.keystore
+*.jks
+
+# OneDrive / sync conflict copies
+*-Augustinho.*
+
+# OS junk files
+Thumbs.db
+desktop.ini
+.DS_Store
