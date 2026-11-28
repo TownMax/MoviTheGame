@@ -4,4 +4,5 @@ extends Area2D
 
 func _on_body_entered(_body: Node2D) -> void:
 	game_manager.add_point()
+	AudioManager.play_sfx("coin")
 	queue_free()

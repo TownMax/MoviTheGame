@@ -15,6 +15,7 @@ func _physics_process(delta: float) -> void:
 	# Jump: only from the ground
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		AudioManager.play_sfx("jump")
 	
 	#Direction Input for left(-1) and right(1)
 	var direction := Input.get_axis("move_left", "move_right")

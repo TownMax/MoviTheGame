@@ -19,12 +19,14 @@ position = Vector2(40, -168)
 texture_normal = ExtResource("1_6wx45")
 passby_press = true
 action = "move_left"
+visibility_mode = 1
 
 [node name="Right" type="TouchScreenButton" parent="LeftPad" unique_id=629258261]
 position = Vector2(190, -168)
 texture_normal = ExtResource("2_n26gd")
 passby_press = true
 action = "move_right"
+visibility_mode = 1
 
 [node name="RightPad" type="Control" parent="." unique_id=1587609605]
 layout_mode = 3
@@ -40,6 +42,7 @@ grow_vertical = 0
 position = Vector2(-168, -168)
 texture_normal = ExtResource("3_6e4pk")
 action = "jump"
+visibility_mode = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="RightPad/Jump" unique_id=1666187922]
 position = Vector2(64, 64)

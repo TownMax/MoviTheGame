@@ -10,10 +10,18 @@ config_version=5
 
 [application]
 
-config/name="New Game Project"
+config/name="Movi"
 run/main_scene="uid://yicge48108e0"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://b8wr0hwoqop4v"
+
+[autoload]
+
+AudioManager="*uid://b0vuwa4oyebty"
 
 [display]
 

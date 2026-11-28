@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b0vuwa4oyebty"]
+
+[ext_resource type="AudioStream" uid="uid://bkt6pj1wk6c3w" path="res://assets/music/time_for_adventure.mp3" id="1_8qd8g"]
+[ext_resource type="Script" uid="uid://cmglyj2nr47qq" path="res://scripts/audio_manager.gd" id="1_kq7b2"]
+[ext_resource type="AudioStream" uid="uid://c1ncxjb5tjlof" path="res://assets/sounds/jump.wav" id="2_njtn3"]
+[ext_resource type="AudioStream" uid="uid://mnm1cky7piae" path="res://assets/sounds/coin.wav" id="3_kq7b2"]
+[ext_resource type="AudioStream" uid="uid://ciwlimljkwkra" path="res://assets/sounds/hurt.wav" id="4_02gw7"]
+[ext_resource type="AudioStream" uid="uid://d3alktahalma0" path="res://assets/sounds/power_up.wav" id="5_ujhup"]
+[ext_resource type="AudioStream" uid="uid://b7shuh2ooqhj7" path="res://assets/sounds/tap.wav" id="6_064dn"]
+
+[node name="AudioManager" type="Node" unique_id=1894489579]
+script = ExtResource("1_kq7b2")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1587309520]
+stream = ExtResource("1_8qd8g")
+autoplay = true
+bus = &"Music"
+
+[node name="Jump" type="AudioStreamPlayer" parent="." unique_id=41941907]
+stream = ExtResource("2_njtn3")
+bus = &"SFX"
+
+[node name="Coin" type="AudioStreamPlayer" parent="." unique_id=177294746]
+stream = ExtResource("3_kq7b2")
+bus = &"SFX"
+max_polyphony = 4
+
+[node name="Hurt" type="AudioStreamPlayer" parent="." unique_id=786351774]
+stream = ExtResource("4_02gw7")
+bus = &"SFX"
+
+[node name="PowerUp" type="AudioStreamPlayer" parent="." unique_id=1029054763]
+stream = ExtResource("5_ujhup")
+bus = &"SFX"
+
+[node name="Tap" type="AudioStreamPlayer" parent="." unique_id=872412250]
+stream = ExtResource("6_064dn")
+bus = &"SFX"
