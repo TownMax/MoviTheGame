@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://b7shuh2ooqhj7" path="res://assets/sounds/tap.wav" id="6_064dn"]
 
 [node name="AudioManager" type="Node" unique_id=1894489579]
+process_mode = 3
 script = ExtResource("1_kq7b2")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1587309520]

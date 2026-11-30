@@ -1,9 +1,14 @@
 extends Node
 
-var score = 0
+var score := 0
+var total_coins := 0
 
-@onready var score_label: Label = $"../ScoreLabel"
+@onready var hud = $"../HUD"
+
+func _ready() -> void:
+	total_coins = $"../coins".get_child_count()
+	hud.set_coins(score, total_coins)
 
 func add_point() -> void:
 	score += 1
-	score_label.text ="Coins: " + str(score)
+	hud.set_coins(score, total_coins)

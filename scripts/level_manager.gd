@@ -18,5 +18,4 @@ func next_level() -> void:
 	if current_level + 1 < LEVELS.size():
 		start_level(current_level + 1)
 	else:
-		print("All levels complete!")
-		start_level(0)
+		get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")

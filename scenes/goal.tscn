@@ -19,9 +19,5 @@ region_rect = Rect2(128, 48, 16, 16)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_goal")
 
-[node name="Timer" type="Timer" parent="."]
-wait_time = 1.0
-one_shot = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Movi"
-run/main_scene="uid://yicge48108e0"
+run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
@@ -29,6 +29,10 @@ SaveData="*uid://bg3ww8b5tb4gy"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom="res://assets/ui_theme.tres"
 
 [input]
 
@@ -64,6 +68,8 @@ pointing/emulate_touch_from_mouse=true
 3d/physics_engine="Jolt Physics"
 
 [rendering]
+
+environment/defaults/default_clear_color=Color(0.012, 0.149, 0.349, 1)
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
