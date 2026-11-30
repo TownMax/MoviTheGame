@@ -23,6 +23,7 @@ buses/default_bus_layout="uid://b8wr0hwoqop4v"
 
 AudioManager="*uid://b0vuwa4oyebty"
 LevelManager="*res://scripts/level_manager.gd"
+SaveData="*uid://bg3ww8b5tb4gy"
 
 [display]
 
