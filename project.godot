@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://b8wr0hwoqop4v"
 [autoload]
 
 AudioManager="*uid://b0vuwa4oyebty"
+LevelManager="*res://scripts/level_manager.gd"
 
 [display]
 
@@ -66,3 +67,4 @@ pointing/emulate_touch_from_mouse=true
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="gl_compatibility"
