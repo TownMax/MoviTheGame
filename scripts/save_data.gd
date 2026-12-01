@@ -5,22 +5,41 @@ const SAVE_PATH := "user://save.cfg"
 var unlocked_level := 0
 var total_coins := 0
 var best_coins := {}
+var stars := {}       # level index -> best stars (1-3)
+var best_times := {}  # level index -> fastest finish in seconds
 
 func _ready() -> void:
 	load_game()
 
-func complete_level(index: int, coins: int) -> void:
+# Saves the result and returns how many stars this run earned.
+func complete_level(index: int, coins: int, coins_in_level: int, time: float) -> int:
 	total_coins += coins
-	if coins > best_coins.get(index, 0):
-		best_coins[index] = coins
-	unlocked_level = max(unlocked_level, index + 1)
+	best_coins[index] = maxi(best_coins.get(index, 0), coins)
+	var earned := 1                       # star 1: finish the level
+	if coins >= coins_in_level:
+		earned += 1                        # star 2: collect every coin
+	if time <= LevelManager.par_time(index):
+		earned += 1                        # star 3: beat the par time
+	stars[index] = maxi(stars.get(index, 0), earned)
+	if not best_times.has(index) or time < best_times[index]:
+		best_times[index] = time
+	unlocked_level = maxi(unlocked_level, index + 1)
 	save_game()
+	return earned
+
+func total_stars() -> int:
+	var sum := 0
+	for s in stars.values():
+		sum += s
+	return sum
 
 func save_game() -> void:
 	var config := ConfigFile.new()
 	config.set_value("progress", "unlocked_level", unlocked_level)
 	config.set_value("progress", "total_coins", total_coins)
 	config.set_value("progress", "best_coins", best_coins)
+	config.set_value("progress", "stars", stars)
+	config.set_value("progress", "best_times", best_times)
 	config.save(SAVE_PATH)
 
 func load_game() -> void:
@@ -30,3 +49,5 @@ func load_game() -> void:
 	unlocked_level = config.get_value("progress", "unlocked_level", 0)
 	total_coins = config.get_value("progress", "total_coins", 0)
 	best_coins = config.get_value("progress", "best_coins", {})
+	stars = config.get_value("progress", "stars", {})
+	best_times = config.get_value("progress", "best_times", {})

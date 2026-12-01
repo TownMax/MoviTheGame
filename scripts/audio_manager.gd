@@ -6,6 +6,7 @@ extends Node
 	"hurt": $Hurt,
 	"powerup": $PowerUp,
 	"tap": $Tap,
+	"stomp": $Stomp,
 }
 
 func play_sfx(sound_name: String) -> void:

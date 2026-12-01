@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://cvxlgmveuihst" path="res://assets/sprites/slime_green.png" id="1_371uh"]
 [ext_resource type="Script" uid="uid://cg7gqtqmsfllo" path="res://scripts/slime.gd" id="1_n6pvg"]
-[ext_resource type="PackedScene" uid="uid://dhq0pa6na6p7k" path="res://scenes/killzone.tscn" id="2_p2gj0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p2gj0"]
 atlas = ExtResource("1_371uh")
@@ -43,6 +42,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j4x60"]
 size = Vector2(12, 9)
 
+[sub_resource type="RectangleShape2D" id="stomp_shape"]
+size = Vector2(16, 8)
+
 [node name="Slime" type="Node2D" unique_id=184241047]
 script = ExtResource("1_n6pvg")
 
@@ -53,9 +55,11 @@ animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.7711617
 
-[node name="Killzone" parent="." unique_id=1876105720 instance=ExtResource("2_p2gj0")]
+[node name="Hitbox" type="Area2D" parent="." unique_id=1876105720]
+collision_layer = 0
+collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=80612823]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=80612823]
 position = Vector2(1, 7.5)
 shape = SubResource("RectangleShape2D_j4x60")
 
@@ -66,3 +70,22 @@ target_position = Vector2(10, 0)
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1630450000]
 position = Vector2(1, 7)
 target_position = Vector2(-10, 0)
+
+[node name="StompZone" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StompZone"]
+position = Vector2(1, 1)
+shape = SubResource("stomp_shape")
+
+[node name="FloorCheckRight" type="RayCast2D" parent="."]
+position = Vector2(8, 7)
+target_position = Vector2(0, 8)
+
+[node name="FloorCheckLeft" type="RayCast2D" parent="."]
+position = Vector2(-6, 7)
+target_position = Vector2(0, 8)
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_entered" from="StompZone" to="." method="_on_stomp_zone_body_entered"]

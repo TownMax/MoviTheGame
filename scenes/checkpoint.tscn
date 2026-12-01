@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/checkpoint.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/checkpoint.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="cp0"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 0, 20, 32)
+
+[sub_resource type="AtlasTexture" id="cp1"]
+atlas = ExtResource("2_tex")
+region = Rect2(20, 0, 20, 32)
+
+[sub_resource type="AtlasTexture" id="cp2"]
+atlas = ExtResource("2_tex")
+region = Rect2(40, 0, 20, 32)
+
+[sub_resource type="AtlasTexture" id="cp3"]
+atlas = ExtResource("2_tex")
+region = Rect2(60, 0, 20, 32)
+
+[sub_resource type="AtlasTexture" id="cp4"]
+atlas = ExtResource("2_tex")
+region = Rect2(80, 0, 20, 32)
+
+[sub_resource type="SpriteFrames" id="cp_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cp0")
+}],
+"loop": false,
+"name": &"down",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cp1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cp2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cp3")
+}, {
+"duration": 1.0,
+"texture": SubResource("cp4")
+}],
+"loop": true,
+"name": &"up",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="cp_shape"]
+size = Vector2(12, 32)
+
+[node name="Checkpoint" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(5.5, -16)
+sprite_frames = SubResource("cp_frames")
+animation = &"down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("cp_shape")
+
+[node name="Sparkle" type="CPUParticles2D" parent="."]
+position = Vector2(8, -24)
+emitting = false
+amount = 12
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 80)
+initial_velocity_min = 30.0
+initial_velocity_max = 60.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.5, 1, 0.6, 1)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

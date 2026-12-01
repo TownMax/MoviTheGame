@@ -115,6 +115,38 @@ region = Rect2(192, 96, 32, 32)
 atlas = ExtResource("1_3vyb7")
 region = Rect2(224, 96, 32, 32)
 
+[sub_resource type="AtlasTexture" id="pk_rise0"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(32, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pk_rise1"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(64, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pk_fall0"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pk_fall1"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(128, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pk_death0"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(0, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pk_death1"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(32, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pk_death2"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(64, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pk_death3"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(96, 224, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_j4x60"]
 animations = [{
 "frames": [{
@@ -159,9 +191,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jej6c")
 }],
-"loop": 1,
+"loop": false,
 "name": &"jump",
-"speed": 10.0
+"speed": 18.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -215,6 +247,45 @@ animations = [{
 "loop": 1,
 "name": &"run",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pk_rise0")
+}, {
+"duration": 1.0,
+"texture": SubResource("pk_rise1")
+}],
+"loop": false,
+"name": &"rise",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pk_fall0")
+}, {
+"duration": 1.0,
+"texture": SubResource("pk_fall1")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pk_death0")
+}, {
+"duration": 1.0,
+"texture": SubResource("pk_death1")
+}, {
+"duration": 1.0,
+"texture": SubResource("pk_death2")
+}, {
+"duration": 1.0,
+"texture": SubResource("pk_death3")
+}],
+"loop": false,
+"name": &"death",
+"speed": 8.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gogf3"]
@@ -233,3 +304,19 @@ autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1046129777]
 position = Vector2(0, 4)
 shape = SubResource("CapsuleShape2D_gogf3")
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+position = Vector2(0, 12)
+emitting = false
+amount = 8
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 80.0
+gravity = Vector2(0, 120)
+initial_velocity_min = 20.0
+initial_velocity_max = 45.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.95, 0.92, 0.85, 0.9)

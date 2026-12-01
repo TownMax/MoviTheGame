@@ -93,6 +93,12 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Fullscreen"
 
+[node name="VibrationCheck" type="CheckButton" parent="Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Vibration"
+
 [node name="BackButton" type="Button" parent="Panel/VBox"]
 custom_minimum_size = Vector2(220, 56)
 layout_mode = 2
@@ -103,4 +109,5 @@ text = "Back"
 [connection signal="value_changed" from="Panel/VBox/Grid/MusicSlider" to="." method="_on_music_slider_value_changed"]
 [connection signal="value_changed" from="Panel/VBox/Grid/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
 [connection signal="toggled" from="Panel/VBox/FullscreenCheck" to="." method="_on_fullscreen_check_toggled"]
+[connection signal="toggled" from="Panel/VBox/VibrationCheck" to="." method="_on_vibration_check_toggled"]
 [connection signal="pressed" from="Panel/VBox/BackButton" to="." method="_on_back_button_pressed"]

@@ -4,9 +4,14 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/menu_background.tscn" id="bg"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="settings"]
 [ext_resource type="Texture2D" path="res://assets/sprites/coin.png" id="coin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/star.png" id="star"]
 
 [sub_resource type="AtlasTexture" id="coin_icon"]
 atlas = ExtResource("coin")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="star_icon"]
+atlas = ExtResource("star")
 region = Rect2(0, 0, 16, 16)
 
 [node name="MainMenu" type="Control"]
@@ -86,7 +91,7 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -210.0
+offset_left = -330.0
 offset_top = 20.0
 offset_right = -20.0
 offset_bottom = 72.0
@@ -112,6 +117,20 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.78, 0.25, 1)
 text = "0"
 
+[node name="StarIcon" type="TextureRect" parent="CoinBadge/HBox"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("star_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StarsLabel" type="Label" parent="CoinBadge/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.78, 0.25, 1)
+text = "0"
+
 [node name="Version" type="Label" parent="."]
 layout_mode = 1
 anchors_preset = 2
@@ -123,7 +142,7 @@ offset_right = 300.0
 offset_bottom = -12.0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 16
-text = "v0.4"
+text = "v0.5"
 
 [node name="SettingsMenu" parent="." instance=ExtResource("settings")]
 visible = false

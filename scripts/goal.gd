@@ -2,8 +2,15 @@ extends Area2D
 
 @onready var game_manager = %GameManager
 
-func _on_body_entered(_body: Node2D) -> void:
-	AudioManager.play_sfx("powerup")
-	SaveData.complete_level(LevelManager.current_level, game_manager.score)
+func _on_body_entered(body: Node2D) -> void:
+	if not body.has_method("die"):
+		return
 	set_deferred("monitoring", false)
-	$"../LevelComplete".show_result(game_manager.score, game_manager.total_coins)
+	AudioManager.play_sfx("powerup")
+	Settings.vibrate(100)
+	$Sparkle.restart()
+	var level := LevelManager.current_level
+	var time := LevelManager.level_time
+	var old_best: float = SaveData.best_times.get(level, INF)
+	var earned := SaveData.complete_level(level, game_manager.score, game_manager.total_coins, time)
+	$"../LevelComplete".show_result(game_manager.score, game_manager.total_coins, time, earned, time < old_best)

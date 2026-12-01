@@ -21,6 +21,9 @@
 [ext_resource type="PackedScene" uid="uid://cgqpg3bl07ghk" path="res://scenes/platform.tscn" id="plat_1"]
 [ext_resource type="PackedScene" uid="uid://dg4n7tp4d7q1y" path="res://scenes/slime.tscn" id="slime_1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pm_1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_over.tscn" id="go_1"]
+[ext_resource type="PackedScene" path="res://scenes/checkpoint.tscn" id="cp_1"]
+[ext_resource type="PackedScene" path="res://scenes/purple_slime.tscn" id="ps_1"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_j4x60"]
 
@@ -217,6 +220,12 @@ position = Vector2(752, -42)
 [node name="Slime" parent="." instance=ExtResource("slime_1")]
 position = Vector2(456, 5)
 
+[node name="Checkpoint" parent="." instance=ExtResource("cp_1")]
+position = Vector2(648, 16)
+
+[node name="PurpleSlime" parent="." instance=ExtResource("ps_1")]
+position = Vector2(968, 5)
+
 [node name="Goal" parent="." instance=ExtResource("goal_1")]
 position = Vector2(1048, 8)
 
@@ -225,3 +234,5 @@ position = Vector2(1048, 8)
 [node name="LevelComplete" parent="." instance=ExtResource("lc_1")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("pm_1")]
+
+[node name="GameOver" parent="." instance=ExtResource("go_1")]

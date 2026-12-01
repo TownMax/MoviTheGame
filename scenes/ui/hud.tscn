@@ -2,13 +2,24 @@
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/coin.png" id="coin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heart.png" id="heart"]
 
 [sub_resource type="AtlasTexture" id="coin_icon"]
 atlas = ExtResource("coin")
 region = Rect2(0, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="heart_full"]
+atlas = ExtResource("heart")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="heart_empty"]
+atlas = ExtResource("heart")
+region = Rect2(16, 0, 16, 16)
+
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_script")
+heart_full = SubResource("heart_full")
+heart_empty = SubResource("heart_empty")
 
 [node name="CoinBadge" type="PanelContainer" parent="."]
 offset_left = 20.0
@@ -34,6 +45,52 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.78, 0.25, 1)
 text = "0 / 0"
+
+[node name="Hearts" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 80.0
+offset_right = 200.0
+offset_bottom = 116.0
+theme_override_constants/separation = 4
+
+[node name="Heart1" type="TextureRect" parent="Hearts"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = SubResource("heart_full")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="Hearts"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = SubResource("heart_full")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="Hearts"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = SubResource("heart_full")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TimeBadge" type="PanelContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 16.0
+offset_right = 80.0
+offset_bottom = 68.0
+grow_horizontal = 2
+theme_type_variation = &"BadgePanel"
+
+[node name="TimeLabel" type="Label" parent="TimeBadge"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0:00.0"
+horizontal_alignment = 1
 
 [node name="PauseButton" type="Button" parent="."]
 anchors_preset = 1

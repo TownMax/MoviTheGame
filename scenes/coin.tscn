@@ -112,4 +112,19 @@ frame_progress = 0.6440102
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1270775406]
 shape = SubResource("CircleShape2D_ls27i")
 
+[node name="Sparkle" type="CPUParticles2D" parent="."]
+position = Vector2(0, 0)
+emitting = false
+amount = 12
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 80)
+initial_velocity_min = 30.0
+initial_velocity_max = 60.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.98, 0.78, 0.25, 1)
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

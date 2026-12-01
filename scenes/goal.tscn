@@ -1,23 +1,75 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/goal.gd" id="1_goal"]
-[ext_resource type="Texture2D" uid="uid://ckwm7iqr41hap" path="res://assets/sprites/world_tileset.png" id="2_tiles"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flag.png" id="2_flag"]
+
+[sub_resource type="AtlasTexture" id="fl0"]
+atlas = ExtResource("2_flag")
+region = Rect2(0, 0, 20, 32)
+
+[sub_resource type="AtlasTexture" id="fl1"]
+atlas = ExtResource("2_flag")
+region = Rect2(20, 0, 20, 32)
+
+[sub_resource type="AtlasTexture" id="fl2"]
+atlas = ExtResource("2_flag")
+region = Rect2(40, 0, 20, 32)
+
+[sub_resource type="AtlasTexture" id="fl3"]
+atlas = ExtResource("2_flag")
+region = Rect2(60, 0, 20, 32)
+
+[sub_resource type="SpriteFrames" id="flag_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("fl0")
+}, {
+"duration": 1.0,
+"texture": SubResource("fl1")
+}, {
+"duration": 1.0,
+"texture": SubResource("fl2")
+}, {
+"duration": 1.0,
+"texture": SubResource("fl3")
+}],
+"loop": true,
+"name": &"wave",
+"speed": 8.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
-size = Vector2(14, 16)
+size = Vector2(14, 28)
 
 [node name="Goal" type="Area2D"]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_goal")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2_tiles")
-region_enabled = true
-region_rect = Rect2(128, 48, 16, 16)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(5.5, -8)
+sprite_frames = SubResource("flag_frames")
+animation = &"wave"
+autoplay = "wave"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_goal")
 
+[node name="Sparkle" type="CPUParticles2D" parent="."]
+position = Vector2(10, -16)
+emitting = false
+amount = 12
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 80)
+initial_velocity_min = 30.0
+initial_velocity_max = 60.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.98, 0.78, 0.25, 1)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

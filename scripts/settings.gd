@@ -4,6 +4,7 @@ const PATH := "user://settings.cfg"
 
 var volumes := {"Master": 1.0, "Music": 1.0, "SFX": 1.0}
 var fullscreen := false
+var vibration := true
 
 func _ready() -> void:
 	var config := ConfigFile.new()
@@ -11,6 +12,7 @@ func _ready() -> void:
 		for bus in volumes:
 			volumes[bus] = config.get_value("audio", bus, 1.0)
 		fullscreen = config.get_value("display", "fullscreen", false)
+		vibration = config.get_value("feedback", "vibration", true)
 	apply()
 
 func set_volume(bus: String, value: float) -> void:
@@ -39,4 +41,17 @@ func save() -> void:
 	for bus in volumes:
 		config.set_value("audio", bus, volumes[bus])
 	config.set_value("display", "fullscreen", fullscreen)
+	config.set_value("feedback", "vibration", vibration)
 	config.save(PATH)
+
+func set_vibration(on: bool) -> void:
+	vibration = on
+	save()
+
+func is_phone() -> bool:
+	return OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
+
+# Buzz the phone (does nothing on PC, or if vibration is switched off).
+func vibrate(milliseconds: int) -> void:
+	if vibration and is_phone():
+		Input.vibrate_handheld(milliseconds)

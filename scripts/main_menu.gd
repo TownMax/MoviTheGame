@@ -7,6 +7,7 @@ var time := 0.0
 
 func _ready() -> void:
 	%CoinsLabel.text = str(SaveData.total_coins)
+	%StarsLabel.text = str(SaveData.total_stars())
 	%QuitButton.visible = not (OS.has_feature("mobile") or OS.has_feature("web"))
 	title_y = title.position.y
 
