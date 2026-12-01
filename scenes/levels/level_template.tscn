@@ -16,6 +16,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/ui/level_complete.tscn" id="lc_1"]
 [ext_resource type="Script" path="res://scripts/level_camera.gd" id="cam_1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pm_1"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_j4x60"]
 
@@ -94,3 +95,5 @@ position = Vector2(200, -8)
 [node name="HUD" parent="." instance=ExtResource("hud_1")]
 
 [node name="LevelComplete" parent="." instance=ExtResource("lc_1")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("pm_1")]

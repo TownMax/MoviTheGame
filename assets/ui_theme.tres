@@ -2,6 +2,143 @@
 
 [ext_resource type="FontFile" uid="uid://dm58qjkkxqjox" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="1_font"]
 
+[sub_resource type="StyleBoxFlat" id="btn_normal"]
+bg_color = Color(0.09, 0.07, 0.16, 0.92)
+draw_center = true
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.98, 0.78, 0.25, 1)
+content_margin_left = 20.0
+content_margin_right = 20.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="btn_hover"]
+bg_color = Color(0.2, 0.15, 0.32, 0.95)
+draw_center = true
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.93, 0.6, 1)
+content_margin_left = 20.0
+content_margin_right = 20.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="btn_pressed"]
+bg_color = Color(0.98, 0.78, 0.25, 1)
+draw_center = true
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+content_margin_left = 20.0
+content_margin_right = 20.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="btn_disabled"]
+bg_color = Color(0.15, 0.15, 0.2, 0.7)
+draw_center = true
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.35, 0.35, 0.42, 1)
+content_margin_left = 20.0
+content_margin_right = 20.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="btn_focus"]
+bg_color = Color(0, 0, 0, 0)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.8)
+content_margin_left = 20.0
+content_margin_right = 20.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.09, 0.07, 0.16, 0.94)
+draw_center = true
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.98, 0.78, 0.25, 1)
+content_margin_left = 40.0
+content_margin_right = 40.0
+content_margin_top = 32.0
+content_margin_bottom = 32.0
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_offset = Vector2(0, 10)
+
+[sub_resource type="StyleBoxFlat" id="badge"]
+bg_color = Color(0.09, 0.07, 0.16, 0.85)
+draw_center = true
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.98, 0.78, 0.25, 1)
+content_margin_left = 14.0
+content_margin_right = 14.0
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="slider"]
+bg_color = Color(0.22, 0.2, 0.34, 1)
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="slider_fill"]
+bg_color = Color(0.98, 0.78, 0.25, 1)
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+
 [resource]
 default_font = ExtResource("1_font")
 default_font_size = 32
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(0.98, 0.78, 0.25, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(0.08, 0.06, 0.14, 1)
+Button/colors/font_hover_pressed_color = Color(0.08, 0.06, 0.14, 1)
+Button/colors/font_disabled_color = Color(0.45, 0.45, 0.52, 1)
+Button/styles/normal = SubResource("btn_normal")
+Button/styles/hover = SubResource("btn_hover")
+Button/styles/pressed = SubResource("btn_pressed")
+Button/styles/hover_pressed = SubResource("btn_pressed")
+Button/styles/disabled = SubResource("btn_disabled")
+Button/styles/focus = SubResource("btn_focus")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0.08, 0.06, 0.14, 1)
+Label/constants/outline_size = 8
+PanelContainer/styles/panel = SubResource("panel")
+BadgePanel/base_type = &"PanelContainer"
+BadgePanel/styles/panel = SubResource("badge")
+HSlider/styles/slider = SubResource("slider")
+HSlider/styles/grabber_area = SubResource("slider_fill")
+HSlider/styles/grabber_area_highlight = SubResource("slider_fill")
+CheckButton/colors/font_color = Color(1, 1, 1, 1)
+CheckButton/colors/font_hover_color = Color(0.98, 0.78, 0.25, 1)
+CheckButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+CheckButton/colors/font_hover_pressed_color = Color(0.98, 0.78, 0.25, 1)
+CheckButton/colors/font_focus_color = Color(1, 1, 1, 1)

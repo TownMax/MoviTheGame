@@ -1,18 +1,32 @@
 extends Control
 
-@onready var coins_label: Label = $VBoxContainer/CoinsLabel
-@onready var quit_button: Button = $VBoxContainer/QuitButton
+@onready var title: Label = $Title
+
+var title_y := 0.0
+var time := 0.0
 
 func _ready() -> void:
-	coins_label.text = "Coins: " + str(SaveData.total_coins)
-	quit_button.visible = not (OS.has_feature("mobile") or OS.has_feature("web"))
+	%CoinsLabel.text = str(SaveData.total_coins)
+	%QuitButton.visible = not (OS.has_feature("mobile") or OS.has_feature("web"))
+	title_y = title.position.y
+
+func _process(delta: float) -> void:
+	# gentle floating title
+	time += delta
+	title.position.y = title_y + sin(time * 2.0) * 6.0
 
 func _on_play_button_pressed() -> void:
+	AudioManager.play_sfx("tap")
 	var level := mini(SaveData.unlocked_level, LevelManager.LEVELS.size() - 1)
 	LevelManager.start_level(level)
 
 func _on_levels_button_pressed() -> void:
+	AudioManager.play_sfx("tap")
 	get_tree().change_scene_to_file("res://scenes/ui/level_select.tscn")
+
+func _on_settings_button_pressed() -> void:
+	AudioManager.play_sfx("tap")
+	$SettingsMenu.show()
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()

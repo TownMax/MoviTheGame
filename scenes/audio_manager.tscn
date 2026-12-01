@@ -14,6 +14,7 @@ script = ExtResource("1_kq7b2")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1587309520]
 stream = ExtResource("1_8qd8g")
+volume_db = -10.0
 autoplay = true
 bus = &"Music"
 

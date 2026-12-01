@@ -8,13 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://dg4n7tp4d7q1y" path="res://scenes/slime.tscn" id="6_p57ef"]
 [ext_resource type="Script" uid="uid://duj0falcbfd1q" path="res://scripts/game_manager.gd" id="7_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://gbb2jmdreuxe" path="res://scenes/touch_controls.tscn" id="8_gee14"]
+[ext_resource type="Script" uid="uid://bg4m561hqgby1" path="res://scripts/level_camera.gd" id="cam_1"]
 [ext_resource type="PackedScene" path="res://scenes/goal.tscn" id="goal_1"]
-[ext_resource type="LabelSettings" path="res://assets/label_settings.tres" id="ls_1"]
-
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud_1"]
-
 [ext_resource type="PackedScene" path="res://scenes/ui/level_complete.tscn" id="lc_1"]
-[ext_resource type="Script" path="res://scripts/level_camera.gd" id="cam_1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pm_1"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_j4x60"]
 
@@ -69,9 +67,9 @@ tile_set = ExtResource("2_yqjtg")
 [node name="Player" parent="." unique_id=1166210053 instance=ExtResource("1_uwrxv")]
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1289201733]
-script = ExtResource("cam_1")
 zoom = Vector2(2.4, 2.4)
 position_smoothing_enabled = true
+script = ExtResource("cam_1")
 
 [node name="coins" type="Node2D" parent="." unique_id=1290152472]
 
@@ -167,6 +165,8 @@ script = ExtResource("7_u5sy4")
 [node name="Goal" parent="." unique_id=1418308321 instance=ExtResource("goal_1")]
 position = Vector2(440, -8)
 
-[node name="HUD" parent="." instance=ExtResource("hud_1")]
+[node name="HUD" parent="." unique_id=1912267630 instance=ExtResource("hud_1")]
 
-[node name="LevelComplete" parent="." instance=ExtResource("lc_1")]
+[node name="LevelComplete" parent="." unique_id=1636012326 instance=ExtResource("lc_1")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("pm_1")]

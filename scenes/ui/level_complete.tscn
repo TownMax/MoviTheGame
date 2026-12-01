@@ -1,6 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/level_complete.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/coin.png" id="coin"]
+
+[sub_resource type="AtlasTexture" id="coin_icon"]
+atlas = ExtResource("coin")
+region = Rect2(0, 0, 16, 16)
 
 [node name="LevelComplete" type="CanvasLayer"]
 process_mode = 3
@@ -8,49 +13,63 @@ layer = 10
 visible = false
 script = ExtResource("1_script")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="Dim" type="ColorRect" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.6)
+color = Color(0, 0, 0, 0.55)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="."]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -210.0
-offset_top = -160.0
-offset_right = 210.0
-offset_bottom = 160.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="VBoxContainer"]
+[node name="Title" type="Label" parent="Panel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.84, 0.25, 1)
+theme_override_colors/font_color = Color(0.98, 0.78, 0.25, 1)
 theme_override_font_sizes/font_size = 48
 text = "Level Complete!"
 horizontal_alignment = 1
 
-[node name="CoinsLabel" type="Label" parent="VBoxContainer"]
+[node name="Coins" type="HBoxContainer" parent="Panel/VBox"]
 layout_mode = 2
-text = "Coins: 0 / 0"
-horizontal_alignment = 1
+alignment = 1
+theme_override_constants/separation = 12
 
-[node name="NextButton" type="Button" parent="VBoxContainer"]
+[node name="CoinIcon" type="TextureRect" parent="Panel/VBox/Coins"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("coin_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinsLabel" type="Label" parent="Panel/VBox/Coins"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.78, 0.25, 1)
+text = "0 / 0"
+
+[node name="NextButton" type="Button" parent="Panel/VBox"]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "Next"
 
-[node name="MenuButton" type="Button" parent="VBoxContainer"]
+[node name="MenuButton" type="Button" parent="Panel/VBox"]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "Menu"
 
-[connection signal="pressed" from="VBoxContainer/NextButton" to="." method="_on_next_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="Panel/VBox/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="Panel/VBox/MenuButton" to="." method="_on_menu_button_pressed"]
