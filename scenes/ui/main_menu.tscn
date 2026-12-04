@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="settings"]
 [ext_resource type="Texture2D" path="res://assets/sprites/coin.png" id="coin"]
 [ext_resource type="Texture2D" path="res://assets/sprites/star.png" id="star"]
+[ext_resource type="FontFile" path="res://assets/fonts/PixelOperator8.ttf" id="font_reg"]
 
 [sub_resource type="AtlasTexture" id="coin_icon"]
 atlas = ExtResource("coin")
@@ -13,6 +14,214 @@ region = Rect2(0, 0, 16, 16)
 [sub_resource type="AtlasTexture" id="star_icon"]
 atlas = ExtResource("star")
 region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="StyleBoxFlat" id="bar"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 6.0
+content_margin_bottom = 10.0
+bg_color = Color(0.06, 0.05, 0.12, 0.72)
+border_width_bottom = 0
+border_color = Color(0.02, 0.02, 0.05, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="PlayButton_n"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 6.0
+content_margin_bottom = 10.0
+bg_color = Color(0.24, 0.53, 0.95, 1)
+border_width_bottom = 6
+border_color = Color(0.144, 0.318, 0.57, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="PlayButton_h"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 6.0
+content_margin_bottom = 10.0
+bg_color = Color(0.2832, 0.6254, 1, 1)
+border_width_bottom = 6
+border_color = Color(0.144, 0.318, 0.57, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="PlayButton_p"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 6.0
+content_margin_bottom = 10.0
+bg_color = Color(0.144, 0.318, 0.57, 1)
+border_width_bottom = 2
+border_color = Color(0.144, 0.318, 0.57, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="LevelsButton_n"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 6.0
+content_margin_bottom = 10.0
+bg_color = Color(0.93, 0.63, 0.13, 1)
+border_width_bottom = 6
+border_color = Color(0.558, 0.378, 0.078, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="LevelsButton_h"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 6.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.7434, 0.1534, 1)
+border_width_bottom = 6
+border_color = Color(0.558, 0.378, 0.078, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="LevelsButton_p"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 6.0
+content_margin_bottom = 10.0
+bg_color = Color(0.558, 0.378, 0.078, 1)
+border_width_bottom = 2
+border_color = Color(0.558, 0.378, 0.078, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="ShopButton_n"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 6.0
+content_margin_bottom = 10.0
+bg_color = Color(0.27, 0.62, 0.4, 1)
+border_width_bottom = 6
+border_color = Color(0.162, 0.372, 0.24, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="ShopButton_h"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 6.0
+content_margin_bottom = 10.0
+bg_color = Color(0.3186, 0.7316, 0.472, 1)
+border_width_bottom = 6
+border_color = Color(0.162, 0.372, 0.24, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="ShopButton_p"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 6.0
+content_margin_bottom = 10.0
+bg_color = Color(0.162, 0.372, 0.24, 1)
+border_width_bottom = 2
+border_color = Color(0.162, 0.372, 0.24, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="SettingsButton_n"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 6.0
+content_margin_bottom = 10.0
+bg_color = Color(0.55, 0.38, 0.86, 1)
+border_width_bottom = 6
+border_color = Color(0.33, 0.228, 0.516, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="SettingsButton_h"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 6.0
+content_margin_bottom = 10.0
+bg_color = Color(0.649, 0.4484, 1, 1)
+border_width_bottom = 6
+border_color = Color(0.33, 0.228, 0.516, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="SettingsButton_p"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 6.0
+content_margin_bottom = 10.0
+bg_color = Color(0.33, 0.228, 0.516, 1)
+border_width_bottom = 2
+border_color = Color(0.33, 0.228, 0.516, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="QuitButton_n"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 6.0
+content_margin_bottom = 10.0
+bg_color = Color(0.9, 0.3, 0.25, 1)
+border_width_bottom = 6
+border_color = Color(0.54, 0.18, 0.15, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="QuitButton_h"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 6.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.354, 0.295, 1)
+border_width_bottom = 6
+border_color = Color(0.54, 0.18, 0.15, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="QuitButton_p"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 6.0
+content_margin_bottom = 10.0
+bg_color = Color(0.54, 0.18, 0.15, 1)
+border_width_bottom = 2
+border_color = Color(0.54, 0.18, 0.15, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -29,8 +238,8 @@ script = ExtResource("1_script")
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 20.0
-offset_bottom = 170.0
+offset_top = 110.0
+offset_bottom = 260.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.98, 0.78, 0.25, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.35)
@@ -46,44 +255,123 @@ vertical_alignment = 1
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 165.0
-offset_bottom = 200.0
+offset_top = 262.0
+offset_bottom = 300.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 24
 text = "A TINY KNIGHT PLATFORMER"
 horizontal_alignment = 1
 
-[node name="Buttons" type="VBoxContainer" parent="."]
+[node name="ButtonBar" type="Panel" parent="."]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 7
 anchor_left = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-offset_left = -150.0
-offset_top = 222.0
-offset_right = 150.0
-offset_bottom = 482.0
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_top = -150.0
+offset_right = 500.0
+offset_bottom = -28.0
 grow_horizontal = 2
-theme_override_constants/separation = 12
+grow_vertical = 0
+theme_override_styles/panel = SubResource("bar")
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -480.0
+offset_top = -132.0
+offset_right = 480.0
+offset_bottom = -46.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+theme_override_constants/separation = 14
 
 [node name="PlayButton" type="Button" parent="Buttons"]
-custom_minimum_size = Vector2(0, 56)
+custom_minimum_size = Vector2(230, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("PlayButton_n")
+theme_override_styles/hover = SubResource("PlayButton_h")
+theme_override_styles/pressed = SubResource("PlayButton_p")
+theme_override_styles/focus = SubResource("PlayButton_h")
 text = "Play"
 
 [node name="LevelsButton" type="Button" parent="Buttons"]
-custom_minimum_size = Vector2(0, 56)
+custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("LevelsButton_n")
+theme_override_styles/hover = SubResource("LevelsButton_h")
+theme_override_styles/pressed = SubResource("LevelsButton_p")
+theme_override_styles/focus = SubResource("LevelsButton_h")
 text = "Levels"
 
-[node name="SettingsButton" type="Button" parent="Buttons"]
-custom_minimum_size = Vector2(0, 56)
+[node name="ShopButton" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("ShopButton_n")
+theme_override_styles/hover = SubResource("ShopButton_h")
+theme_override_styles/pressed = SubResource("ShopButton_p")
+theme_override_styles/focus = SubResource("ShopButton_h")
+text = "Shop"
+
+[node name="SettingsButton" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("SettingsButton_n")
+theme_override_styles/hover = SubResource("SettingsButton_h")
+theme_override_styles/pressed = SubResource("SettingsButton_p")
+theme_override_styles/focus = SubResource("SettingsButton_h")
 text = "Settings"
 
 [node name="QuitButton" type="Button" parent="Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 56)
+custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("QuitButton_n")
+theme_override_styles/hover = SubResource("QuitButton_h")
+theme_override_styles/pressed = SubResource("QuitButton_p")
+theme_override_styles/focus = SubResource("QuitButton_h")
 text = "Quit"
 
 [node name="CoinBadge" type="PanelContainer" parent="."]
@@ -91,7 +379,7 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -330.0
+offset_left = -560.0
 offset_top = 20.0
 offset_right = -20.0
 offset_bottom = 72.0
@@ -114,7 +402,11 @@ stretch_mode = 5
 [node name="CoinsLabel" type="Label" parent="CoinBadge/HBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.78, 0.25, 1)
+theme_override_colors/font_color = Color(1, 0.86, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("font_reg")
+theme_override_font_sizes/font_size = 26
 text = "0"
 
 [node name="StarIcon" type="TextureRect" parent="CoinBadge/HBox"]
@@ -128,7 +420,11 @@ stretch_mode = 5
 [node name="StarsLabel" type="Label" parent="CoinBadge/HBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.78, 0.25, 1)
+theme_override_colors/font_color = Color(1, 0.86, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("font_reg")
+theme_override_font_sizes/font_size = 26
 text = "0"
 
 [node name="Version" type="Label" parent="."]
@@ -142,7 +438,7 @@ offset_right = 300.0
 offset_bottom = -12.0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 16
-text = "v0.5"
+text = "v0.6"
 
 [node name="SettingsMenu" parent="." instance=ExtResource("settings")]
 visible = false
@@ -152,3 +448,4 @@ layout_mode = 1
 [connection signal="pressed" from="Buttons/LevelsButton" to="." method="_on_levels_button_pressed"]
 [connection signal="pressed" from="Buttons/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="Buttons/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="Buttons/ShopButton" to="." method="_on_shop_button_pressed"]

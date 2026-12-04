@@ -44,8 +44,16 @@ func _is_stomping(body: Node2D) -> bool:
 	return body.velocity.y > 0.0 and not body.is_on_floor()
 
 func _squash(player: Node2D) -> void:
-	dead = true
 	player.bounce()
+	_pop()
+
+# Called by the player's sword.
+func hurt() -> void:
+	if not dead:
+		_pop()
+
+func _pop() -> void:
+	dead = true
 	AudioManager.play_sfx("stomp")
 	Settings.vibrate(60)
 	$Hitbox.set_deferred("monitoring", false)

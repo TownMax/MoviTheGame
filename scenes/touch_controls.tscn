@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://se8mclo33imh" path="res://assets/Touch_Controls/Sprites/Style A/Large (2×)/button_circle.png" id="3_6e4pk"]
 [ext_resource type="Texture2D" uid="uid://bv78co3xwuc0p" path="res://assets/Touch_Controls/Sprites/Icons/Large (2×)/icon_jump.png" id="4_notdv"]
 [ext_resource type="Script" path="res://scripts/touch_controls.gd" id="tc_script"]
+[ext_resource type="Texture2D" path="res://assets/Touch_Controls/Sprites/Icons/Large (2×)/icon_sword.png" id="sword_icon"]
 
 [node name="TouchControls" type="CanvasLayer" unique_id=1648301788]
 script = ExtResource("tc_script")
@@ -46,3 +47,12 @@ action = "jump"
 [node name="Sprite2D" type="Sprite2D" parent="RightPad/Jump" unique_id=1666187922]
 position = Vector2(64, 64)
 texture = ExtResource("4_notdv")
+
+[node name="Attack" type="TouchScreenButton" parent="RightPad"]
+position = Vector2(-320, -130)
+texture_normal = ExtResource("3_6e4pk")
+action = "attack"
+
+[node name="Sprite2D" type="Sprite2D" parent="RightPad/Attack"]
+position = Vector2(64, 64)
+texture = ExtResource("sword_icon")

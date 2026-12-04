@@ -11,6 +11,7 @@ func show_result(collected: int, total: int, time: float, earned: int, new_best:
 	var stars := %Stars.get_children()
 	for i in stars.size():
 		stars[i].texture = star_full if i < earned else star_empty
+	_boss_warning(LevelManager.is_boss(LevelManager.current_level + 1) and not LevelManager.in_tutorial)
 	visible = true
 	get_tree().paused = true
 	# pop the stars in one by one
@@ -31,3 +32,23 @@ func _on_menu_button_pressed() -> void:
 	AudioManager.play_sfx("tap")
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
+
+# "BOSS LEVEL NEXT" reminder on the level before a boss.
+func _boss_warning(show_it: bool) -> void:
+	var warning := get_node_or_null("%BossWarning")
+	if warning == null:
+		warning = Label.new()
+		warning.name = "BossWarning"
+		warning.text = "BOSS LEVEL NEXT!\nMax out your character\nand skills first!"
+		warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		warning.add_theme_font_size_override("font_size", 18)
+		warning.add_theme_color_override("font_color", Color(1, 0.35, 0.3))
+		warning.add_theme_color_override("font_outline_color", Color(0.15, 0, 0))
+		warning.add_theme_constant_override("outline_size", 8)
+		%NextButton.get_parent().add_child(warning)
+		%NextButton.get_parent().move_child(warning, %NextButton.get_index())
+		warning.unique_name_in_owner = true
+		var pulse := create_tween().set_loops()
+		pulse.tween_property(warning, "modulate:a", 0.45, 0.5)
+		pulse.tween_property(warning, "modulate:a", 1.0, 0.5)
+	warning.visible = show_it

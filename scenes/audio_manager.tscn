@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://d3alktahalma0" path="res://assets/sounds/power_up.wav" id="5_ujhup"]
 [ext_resource type="AudioStream" uid="uid://b7shuh2ooqhj7" path="res://assets/sounds/tap.wav" id="6_064dn"]
 [ext_resource type="AudioStream" path="res://assets/sounds/explosion.wav" id="stomp_wav"]
+[ext_resource type="AudioStream" path="res://assets/sounds/slash.wav" id="slash_wav"]
 
 [node name="AudioManager" type="Node" unique_id=1894489579]
 process_mode = 3
@@ -43,4 +44,9 @@ bus = &"SFX"
 [node name="Stomp" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("stomp_wav")
 volume_db = -8.0
+bus = &"SFX"
+
+[node name="Slash" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("slash_wav")
+volume_db = -6.0
 bus = &"SFX"

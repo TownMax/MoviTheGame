@@ -3,10 +3,36 @@ extends Node
 const LEVELS := [
 	"res://scenes/levels/level_01.tscn",
 	"res://scenes/levels/level_02.tscn",
+	"res://scenes/levels/level_03.tscn",
+	"res://scenes/levels/level_04.tscn",
+	"res://scenes/levels/level_05.tscn",
+	"res://scenes/levels/level_06.tscn",
+	"res://scenes/levels/level_07.tscn",
+	"res://scenes/levels/level_08.tscn",
+	"res://scenes/levels/level_09.tscn",
+	"res://scenes/levels/level_10.tscn",
 ]
 
 # Finish a level faster than this (seconds) to earn its 3rd star.
-const PAR_TIMES := [25.0, 40.0]
+const PAR_TIMES := [25.0, 40.0, 45.0, 50.0, 55.0, 95.0, 75.0, 75.0, 130.0, 110.0]
+
+const LEVEL_NAMES := ["First Steps", "Slime Hills", "Double Jump", "Spike Pits", "Bat Cave", "The Long Road", "Hedgehogs", "Falling Floors", "Arrow Gauntlet", "King Slime"]
+const LEVEL_FEATURES := ["Run & jump", "Purple slime", "Double jumps", "Spike pits", "Bats", "Long road", "Hedgehogs", "Falling floors", "Arrow traps", "BOSS"]
+# Worlds: a boss every 10 levels. Beat a world's boss OR pay to open the next world.
+const WORLDS := [
+	{"name": "Greenlands", "boss": "King Slime", "levels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "preview": "res://assets/sprites/world_greenlands.png"},
+	{"name": "Sunnyvale Sands", "boss": "???", "levels": [], "preview": "res://assets/sprites/world_sunnyvale.png"},
+	{"name": "Autumnwood", "boss": "???", "levels": [], "preview": "res://assets/sprites/world_autumnwood.png"},
+	{"name": "Frostpeak", "boss": "???", "levels": [], "preview": "res://assets/sprites/world_frostpeak.png"},
+]
+const FIRST_WORLD_PRICE := 30000   # doubles for every world after
+const BOSS_EVERY := 10
+const PRE_BOSS_CUTSCENE := "res://scenes/cutscenes/pre_boss.tscn"
+const VICTORY_CUTSCENE := "res://scenes/cutscenes/victory.tscn"
+const WORLD_SELECT := "res://scenes/ui/world_select.tscn"
+var current_world := 0
+const WORLD2_TEASER := "res://scenes/levels/world2_teaser.tscn"
+const TUTORIAL := "res://scenes/levels/tutorial.tscn"
 
 const START_LIVES := 3
 const NO_CHECKPOINT := Vector2.INF
@@ -15,30 +41,77 @@ var current_level := 0
 var lives := START_LIVES
 var checkpoint := NO_CHECKPOINT
 var level_time := 0.0  # keeps counting across deaths in the same attempt
+var in_tutorial := false
 
 # A fresh attempt at a level: full lives, no checkpoint, timer at zero.
-func start_level(index: int) -> void:
+func start_level(index: int, skip_intro := false) -> void:
+	in_tutorial = false
 	current_level = index
+	current_world = index / BOSS_EVERY
+	if is_boss(index) and not skip_intro:
+		get_tree().change_scene_to_file(PRE_BOSS_CUTSCENE)  # it calls start_level(index, true)
+		return
 	lives = START_LIVES
 	checkpoint = NO_CHECKPOINT
 	level_time = 0.0
 	get_tree().change_scene_to_file(LEVELS[index])
 
 func restart_level() -> void:
-	start_level(current_level)
+	if in_tutorial:
+		start_tutorial()
+	else:
+		start_level(current_level, true)  # no cutscene on retry
+
+# The tutorial lives outside LEVELS, so level numbers don't shift.
+func start_tutorial() -> void:
+	in_tutorial = true
+	lives = START_LIVES
+	checkpoint = NO_CHECKPOINT
+	level_time = 0.0
+	get_tree().change_scene_to_file(TUTORIAL)
 
 func next_level() -> void:
 	if current_level + 1 < LEVELS.size():
 		start_level(current_level + 1)
 	else:
-		get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
+		checkpoint = NO_CHECKPOINT
+		get_tree().change_scene_to_file(WORLD_SELECT)
+
+func is_boss(index: int) -> bool:
+	return (index + 1) % BOSS_EVERY == 0
+
+func world_price(world: int) -> int:
+	return FIRST_WORLD_PRICE * int(pow(2, world - 1)) if world > 0 else 0
+
+func world_unlocked(world: int) -> bool:
+	return world in SaveData.unlocked_worlds
+
+# Called by the boss when it dies: save, open the next world, play the victory film.
+func boss_defeated() -> void:
+	Engine.time_scale = 1.0
+	var gm := get_tree().current_scene.get_node_or_null("GameManager")
+	var coins: int = gm.score if gm else 0
+	var total: int = gm.total_coins if gm else 0
+	SaveData.complete_level(current_level, coins, total, level_time)
+	var world := current_level / BOSS_EVERY
+	if not world in SaveData.beaten_bosses:
+		SaveData.beaten_bosses.append(world)
+	if world + 1 < WORLDS.size() and not (world + 1) in SaveData.unlocked_worlds:
+		SaveData.unlocked_worlds.append(world + 1)
+	SaveData.save_game()
+	get_tree().change_scene_to_file(VICTORY_CUTSCENE)
+
+# Hearts you can have: 3 + hearts bought in the shop (Part 3).
+func max_lives() -> int:
+	return START_LIVES + SaveData.bonus_hearts
 
 func has_checkpoint() -> bool:
 	return checkpoint != NO_CHECKPOINT
 
 # Called by the player after the death animation.
 func player_died() -> void:
-	lives -= 1
+	if not in_tutorial:  # no game over while learning
+		lives -= 1
 	if lives > 0:
 		get_tree().reload_current_scene()  # respawn (at the checkpoint, if any)
 	else:

@@ -8,6 +8,17 @@ var best_coins := {}
 var stars := {}       # level index -> best stars (1-3)
 var best_times := {}  # level index -> fastest finish in seconds
 
+# --- Meta progress (templates for Part 3: shop / characters / weapons) ---
+var tutorial_done := false
+var owned_characters := ["knight"]
+var selected_character := "knight"
+var character_levels := {"knight": 0}   # upgrade level per character
+var owned_weapons := ["sword"]
+var equipped_weapons := ["sword"]       # up to GameData.MAX_EQUIPPED_WEAPONS
+var bonus_hearts := 0                   # extra max hearts bought in the shop
+var unlocked_worlds := [0]
+var beaten_bosses := []
+
 func _ready() -> void:
 	load_game()
 
@@ -40,6 +51,9 @@ func save_game() -> void:
 	config.set_value("progress", "best_coins", best_coins)
 	config.set_value("progress", "stars", stars)
 	config.set_value("progress", "best_times", best_times)
+	for key in ["tutorial_done", "owned_characters", "selected_character", "character_levels",
+			"owned_weapons", "equipped_weapons", "bonus_hearts", "unlocked_worlds", "beaten_bosses"]:
+		config.set_value("meta", key, get(key))
 	config.save(SAVE_PATH)
 
 func load_game() -> void:
@@ -51,3 +65,6 @@ func load_game() -> void:
 	best_coins = config.get_value("progress", "best_coins", {})
 	stars = config.get_value("progress", "stars", {})
 	best_times = config.get_value("progress", "best_times", {})
+	for key in ["tutorial_done", "owned_characters", "selected_character", "character_levels",
+			"owned_weapons", "equipped_weapons", "bonus_hearts", "unlocked_worlds", "beaten_bosses"]:
+		set(key, config.get_value("meta", key, get(key)))

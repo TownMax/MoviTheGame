@@ -127,6 +127,7 @@ text = "3rd star: under 0:25.0"
 horizontal_alignment = 1
 
 [node name="NextButton" type="Button" parent="Panel/VBox"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "Next"

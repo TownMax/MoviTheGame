@@ -13,6 +13,8 @@ const COYOTE_TIME := 0.1        # can still jump this long after running off a l
 const JUMP_BUFFER := 0.12       # pressing jump this early before landing still counts
 const MAX_JUMPS := 2            # 2 = double jump
 const STOMP_BOUNCE := -230.0    # bounce after stomping an enemy
+const ATTACK_COOLDOWN := 0.35   # seconds between sword swings
+const ATTACK_ACTIVE := 0.15     # how long one swing can hit things
 
 var jumps_left := MAX_JUMPS
 var coyote_timer := 0.0
@@ -20,11 +22,16 @@ var buffer_timer := 0.0
 var was_on_floor := true
 var double_jumping := false
 var is_dead := false
+var attack_timer := 0.0   # cooldown left
+var attack_active := 0.0  # hit window left
+var attacking := false    # true while the swing animation plays
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var dust: CPUParticles2D = $Dust
+@onready var slash: Area2D = $Slash
 
 func _ready() -> void:
+	sprite.animation_finished.connect(_on_sprite_animation_finished)
 	# Came back after dying? Start at the last checkpoint.
 	if LevelManager.has_checkpoint():
 		global_position = LevelManager.checkpoint + Vector2(0, -16)
@@ -41,6 +48,7 @@ func _physics_process(delta: float) -> void:
 	_apply_gravity(delta)
 	_handle_jump(delta)
 	_handle_run(delta)
+	_handle_attack(delta)
 	move_and_slide()
 	_check_landing()
 	_update_animation()
@@ -94,6 +102,26 @@ func _handle_run(delta: float) -> void:
 	if direction != 0.0:
 		sprite.flip_h = direction < 0.0
 
+# ---------- Sword slash ----------
+func _handle_attack(delta: float) -> void:
+	attack_timer -= delta
+	if Input.is_action_just_pressed("attack") and attack_timer <= 0.0:
+		attack_timer = ATTACK_COOLDOWN
+		attack_active = ATTACK_ACTIVE
+		var facing := -1.0 if sprite.flip_h else 1.0
+		# put the hit box and the arc on the side we're facing
+		$Slash/CollisionShape2D.position.x = 18.0 * facing
+		attacking = true
+		sprite.play("attack")  # Movi swings the sword (knight_attack.png)
+		AudioManager.play_sfx("slash")
+	if attack_active > 0.0:
+		attack_active -= delta
+		# anything on the Enemy layer inside the arc gets hit
+		for area in slash.get_overlapping_areas():
+			var enemy := area.get_parent()
+			if enemy.has_method("hurt"):
+				enemy.hurt()
+
 func _check_landing() -> void:
 	var on_floor := is_on_floor()
 	if on_floor and not was_on_floor:
@@ -101,6 +129,8 @@ func _check_landing() -> void:
 	was_on_floor = on_floor
 
 func _update_animation() -> void:
+	if attacking:
+		return  # let the swing finish
 	if is_on_floor():
 		sprite.play("idle" if absf(velocity.x) < 5.0 else "run")
 	elif double_jumping and sprite.animation == "jump" and sprite.is_playing():
@@ -109,6 +139,10 @@ func _update_animation() -> void:
 		sprite.play("rise")
 	else:
 		sprite.play("fall")
+
+func _on_sprite_animation_finished() -> void:
+	if sprite.animation == "attack":
+		attacking = false
 
 # Called by enemies when we land on them.
 func bounce() -> void:
