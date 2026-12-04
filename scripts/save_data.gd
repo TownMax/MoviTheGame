@@ -18,6 +18,7 @@ var equipped_weapons := ["sword"]       # up to GameData.MAX_EQUIPPED_WEAPONS
 var bonus_hearts := 0                   # extra max hearts bought in the shop
 var unlocked_worlds := [0]
 var beaten_bosses := []
+var intros_seen := []
 
 func _ready() -> void:
 	load_game()
@@ -52,7 +53,7 @@ func save_game() -> void:
 	config.set_value("progress", "stars", stars)
 	config.set_value("progress", "best_times", best_times)
 	for key in ["tutorial_done", "owned_characters", "selected_character", "character_levels",
-			"owned_weapons", "equipped_weapons", "bonus_hearts", "unlocked_worlds", "beaten_bosses"]:
+			"owned_weapons", "equipped_weapons", "bonus_hearts", "unlocked_worlds", "beaten_bosses", "intros_seen"]:
 		config.set_value("meta", key, get(key))
 	config.save(SAVE_PATH)
 
@@ -66,5 +67,5 @@ func load_game() -> void:
 	stars = config.get_value("progress", "stars", {})
 	best_times = config.get_value("progress", "best_times", {})
 	for key in ["tutorial_done", "owned_characters", "selected_character", "character_levels",
-			"owned_weapons", "equipped_weapons", "bonus_hearts", "unlocked_worlds", "beaten_bosses"]:
+			"owned_weapons", "equipped_weapons", "bonus_hearts", "unlocked_worlds", "beaten_bosses", "intros_seen"]:
 		set(key, config.get_value("meta", key, get(key)))

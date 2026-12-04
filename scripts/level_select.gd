@@ -19,6 +19,7 @@ func _ready() -> void:
 	# replay the tutorial any time
 	var tutorial := Button.new()
 	tutorial.text = "Tutorial"
+	tutorial.theme_type_variation = &"YellowButton"
 	tutorial.custom_minimum_size = Vector2(220, 56)
 	tutorial.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	tutorial.pressed.connect(LevelManager.start_tutorial)
@@ -29,6 +30,7 @@ func _ready() -> void:
 func _make_level_button(index: int) -> Button:
 	var button := Button.new()
 	button.custom_minimum_size = Vector2(170, 150)
+	button.theme_type_variation = &"CardButton"
 	button.disabled = index > SaveData.unlocked_level
 	button.pressed.connect(_on_level_pressed.bind(index))
 
@@ -47,9 +49,10 @@ func _make_level_button(index: int) -> Button:
 
 	var feature := Label.new()   # what's new in this level
 	feature.text = LevelManager.LEVEL_FEATURES[index]
-	feature.add_theme_font_size_override("font_size", 13)
-	feature.add_theme_color_override("font_color", Color(1, 0.85, 0.4) if not button.disabled else Color(0.6, 0.6, 0.7))
+	feature.add_theme_font_size_override("font_size", 16)
+	feature.add_theme_color_override("font_color", Color(0.72, 0.42, 0.04) if not button.disabled else Color(0.55, 0.5, 0.45))
 	feature.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	feature.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(feature)
 
 	if button.disabled:          # locked: padlock instead of stars

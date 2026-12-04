@@ -20,7 +20,7 @@ const LEVEL_NAMES := ["First Steps", "Slime Hills", "Double Jump", "Spike Pits",
 const LEVEL_FEATURES := ["Run & jump", "Purple slime", "Double jumps", "Spike pits", "Bats", "Long road", "Hedgehogs", "Falling floors", "Arrow traps", "BOSS"]
 # Worlds: a boss every 10 levels. Beat a world's boss OR pay to open the next world.
 const WORLDS := [
-	{"name": "Greenlands", "boss": "King Slime", "levels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "preview": "res://assets/sprites/world_greenlands.png"},
+	{"name": "Greenlands", "boss": "King Slime", "levels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "preview": "res://assets/sprites/world_greenlands.png", "intro": "res://scenes/cutscenes/intro_world1.tscn"},
 	{"name": "Sunnyvale Sands", "boss": "???", "levels": [], "preview": "res://assets/sprites/world_sunnyvale.png"},
 	{"name": "Autumnwood", "boss": "???", "levels": [], "preview": "res://assets/sprites/world_autumnwood.png"},
 	{"name": "Frostpeak", "boss": "???", "levels": [], "preview": "res://assets/sprites/world_frostpeak.png"},
@@ -48,6 +48,12 @@ func start_level(index: int, skip_intro := false) -> void:
 	in_tutorial = false
 	current_level = index
 	current_world = index / BOSS_EVERY
+	# first level of a world: its opening film, the first time only
+	if index % BOSS_EVERY == 0 and not skip_intro and not current_world in SaveData.intros_seen:
+		var intro: String = WORLDS[current_world].get("intro", "")
+		if intro != "":
+			get_tree().change_scene_to_file(intro)  # it calls start_level(index, true)
+			return
 	if is_boss(index) and not skip_intro:
 		get_tree().change_scene_to_file(PRE_BOSS_CUTSCENE)  # it calls start_level(index, true)
 		return

@@ -90,7 +90,7 @@ theme = ExtResource("3")
 [node name="Name" type="Label" parent="BossBar/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.35, 0.4, 1)
-theme_override_constants/outline_size = 8
+theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 24
 text = "KING SLIME"
 horizontal_alignment = 1

@@ -40,8 +40,8 @@ layout_mode = 2
 theme_override_constants/separation = 14
 
 [node name="Title" type="Label" parent="Panel/VBox"]
+theme_type_variation = &"TitleLabel"
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.78, 0.25, 1)
 theme_override_font_sizes/font_size = 48
 text = "Select Level"
 horizontal_alignment = 1
@@ -62,7 +62,7 @@ stretch_mode = 5
 [node name="StarsTotal" type="Label" parent="Panel/VBox/StarsRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.78, 0.25, 1)
+theme_override_colors/font_color = Color(0.78, 0.48, 0.04, 1)
 text = "0 / 0"
 
 [node name="Grid" type="GridContainer" parent="Panel/VBox"]
@@ -74,6 +74,7 @@ theme_override_constants/v_separation = 16
 columns = 5
 
 [node name="BackButton" type="Button" parent="Panel/VBox"]
+theme_type_variation = &"RedButton"
 custom_minimum_size = Vector2(220, 56)
 layout_mode = 2
 size_flags_horizontal = 4

@@ -3,49 +3,11 @@
 [ext_resource type="Script" path="res://scripts/world_select.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu_background.tscn" id="2"]
 
-[sub_resource type="StyleBoxFlat" id="card"]
-content_margin_left = 14.0
-content_margin_top = 14.0
-content_margin_right = 14.0
-content_margin_bottom = 14.0
-bg_color = Color(0.97, 0.9, 0.74, 1)
-border_width_left = 8
-border_width_top = 8
-border_width_right = 8
-border_width_bottom = 8
-border_color = Color(0.6, 0.35, 0.14, 1)
-corner_radius_top_left = 22
-corner_radius_top_right = 22
-corner_radius_bottom_right = 22
-corner_radius_bottom_left = 22
-shadow_color = Color(0, 0, 0, 0.35)
-shadow_size = 6
-shadow_offset = Vector2(0, 6)
-
-[sub_resource type="StyleBoxFlat" id="card_h"]
-content_margin_left = 14.0
-content_margin_top = 14.0
-content_margin_right = 14.0
-content_margin_bottom = 14.0
-bg_color = Color(1, 0.95, 0.82, 1)
-border_width_left = 8
-border_width_top = 8
-border_width_right = 8
-border_width_bottom = 8
-border_color = Color(0.75, 0.48, 0.18, 1)
-corner_radius_top_left = 22
-corner_radius_top_right = 22
-corner_radius_bottom_right = 22
-corner_radius_bottom_left = 22
-shadow_color = Color(0, 0, 0, 0.35)
-shadow_size = 6
-shadow_offset = Vector2(0, 6)
-
 [sub_resource type="StyleBoxFlat" id="sign"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
 bg_color = Color(0.6, 0.35, 0.14, 1)
 border_width_left = 6
 border_width_top = 6
@@ -60,134 +22,6 @@ shadow_color = Color(0, 0, 0, 0.35)
 shadow_size = 6
 shadow_offset = Vector2(0, 6)
 
-[sub_resource type="StyleBoxFlat" id="green"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.4, 0.74, 0.13, 1)
-border_width_left = 0
-border_width_top = 0
-border_width_right = 0
-border_width_bottom = 7
-border_color = Color(0.248, 0.4588, 0.0806, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="green_h"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.46, 0.851, 0.1495, 1)
-border_width_left = 0
-border_width_top = 0
-border_width_right = 0
-border_width_bottom = 7
-border_color = Color(0.248, 0.4588, 0.0806, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="green_p"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.248, 0.4588, 0.0806, 1)
-border_width_left = 0
-border_width_top = 0
-border_width_right = 0
-border_width_bottom = 2
-border_color = Color(0.248, 0.4588, 0.0806, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="green_d"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.62, 0.58, 0.52, 1)
-border_width_left = 0
-border_width_top = 0
-border_width_right = 0
-border_width_bottom = 5
-border_color = Color(0.45, 0.42, 0.38, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="red"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.88, 0.25, 0.2, 1)
-border_width_left = 0
-border_width_top = 0
-border_width_right = 0
-border_width_bottom = 7
-border_color = Color(0.5456, 0.155, 0.124, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="red_h"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(1, 0.2875, 0.23, 1)
-border_width_left = 0
-border_width_top = 0
-border_width_right = 0
-border_width_bottom = 7
-border_color = Color(0.5456, 0.155, 0.124, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="red_p"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.5456, 0.155, 0.124, 1)
-border_width_left = 0
-border_width_top = 0
-border_width_right = 0
-border_width_bottom = 2
-border_color = Color(0.5456, 0.155, 0.124, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="red_d"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.62, 0.58, 0.52, 1)
-border_width_left = 0
-border_width_top = 0
-border_width_right = 0
-border_width_bottom = 5
-border_color = Color(0.45, 0.42, 0.38, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
 [node name="WorldSelect" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -199,124 +33,108 @@ script = ExtResource("1")
 
 [node name="MenuBackground" parent="." instance=ExtResource("2")]
 
-[node name="StyleCard" type="PanelContainer" parent="."]
+[node name="Track" type="Control" parent="."]
 unique_name_in_owner = true
-visible = false
-layout_mode = 0
-theme_override_styles/panel = SubResource("card")
-
-[node name="StyleCardHover" type="PanelContainer" parent="."]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-theme_override_styles/panel = SubResource("card_h")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 96.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Sign" type="PanelContainer" parent="."]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -210.0
+offset_left = -220.0
 offset_top = 12.0
-offset_right = 210.0
-offset_bottom = 80.0
+offset_right = 220.0
+offset_bottom = 82.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("sign")
 
 [node name="Title" type="Label" parent="Sign"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.84, 0.3, 1)
-theme_override_colors/font_outline_color = Color(0.3, 0.13, 0.02, 1)
-theme_override_constants/outline_size = 12
+theme_type_variation = &"TitleLabel"
 theme_override_font_sizes/font_size = 32
 text = "CHOOSE A WORLD"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CoinsLabel" type="Label" parent="."]
-unique_name_in_owner = true
+[node name="CoinBadge" type="PanelContainer" parent="."]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -330.0
-offset_top = 30.0
+offset_left = -320.0
+offset_top = 22.0
 offset_right = -20.0
 offset_bottom = 70.0
-theme_override_colors/font_color = Color(1, 0.86, 0.35, 1)
-theme_override_colors/font_outline_color = Color(0.1, 0.05, 0, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 20
-text = "Total coins: 0"
-horizontal_alignment = 2
+grow_horizontal = 0
+theme_type_variation = &"BadgePanel"
 
-[node name="Scroll" type="ScrollContainer" parent="."]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 96.0
-offset_top = 96.0
-offset_right = -96.0
-offset_bottom = -78.0
-vertical_scroll_mode = 0
-
-[node name="Cards" type="HBoxContainer" parent="Scroll"]
+[node name="CoinsLabel" type="Label" parent="CoinBadge"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 4
-theme_override_constants/separation = 28
+theme_type_variation = &"LightLabel"
+theme_override_colors/font_color = Color(1, 0.86, 0.35, 1)
+theme_override_font_sizes/font_size = 16
+text = "Total coins: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Prev" type="Button" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 18.0
+offset_left = 20.0
 offset_top = -40.0
-offset_right = 82.0
+offset_right = 84.0
 offset_bottom = 40.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(0.92, 0.92, 0.92, 1)
-theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0.92, 0.9, 0.86, 1)
-theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.02, 1)
-theme_override_constants/outline_size = 8
-theme_override_styles/normal = SubResource("green")
-theme_override_styles/hover = SubResource("green_h")
-theme_override_styles/pressed = SubResource("green_p")
-theme_override_styles/disabled = SubResource("green_d")
-theme_override_styles/focus = SubResource("green_h")
-theme_override_font_sizes/font_size = 36
+z_index = 20
+focus_mode = 0
+theme_override_font_sizes/font_size = 32
 text = "<"
 
 [node name="Next" type="Button" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
-anchor_right = 1.0
 anchor_top = 0.5
+anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -82.0
+offset_left = -84.0
 offset_top = -40.0
-offset_right = -18.0
+offset_right = -20.0
 offset_bottom = 40.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(0.92, 0.92, 0.92, 1)
-theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0.92, 0.9, 0.86, 1)
-theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.02, 1)
-theme_override_constants/outline_size = 8
-theme_override_styles/normal = SubResource("green")
-theme_override_styles/hover = SubResource("green_h")
-theme_override_styles/pressed = SubResource("green_p")
-theme_override_styles/disabled = SubResource("green_d")
-theme_override_styles/focus = SubResource("green_h")
-theme_override_font_sizes/font_size = 36
+z_index = 20
+focus_mode = 0
+theme_override_font_sizes/font_size = 32
 text = ">"
+
+[node name="Dots" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -92.0
+offset_right = 100.0
+offset_bottom = -76.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+theme_override_constants/separation = 12
 
 [node name="BackButton" type="Button" parent="."]
 layout_mode = 1
@@ -326,22 +144,14 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -110.0
-offset_top = -74.0
+offset_top = -66.0
 offset_right = 110.0
-offset_bottom = -16.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(0.92, 0.92, 0.92, 1)
-theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0.92, 0.9, 0.86, 1)
-theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.02, 1)
-theme_override_constants/outline_size = 8
-theme_override_styles/normal = SubResource("red")
-theme_override_styles/hover = SubResource("red_h")
-theme_override_styles/pressed = SubResource("red_p")
-theme_override_styles/disabled = SubResource("red_d")
-theme_override_styles/focus = SubResource("red_h")
-theme_override_font_sizes/font_size = 26
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+focus_mode = 0
+theme_type_variation = &"RedButton"
+theme_override_font_sizes/font_size = 24
 text = "Back"
 
 [connection signal="pressed" from="Prev" to="." method="_on_prev_pressed"]

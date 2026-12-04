@@ -118,7 +118,7 @@ func banner(text: String, color: Color, size := 64, y := 140.0) -> Label:
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
 	l.add_theme_color_override("font_outline_color", Color(0.1, 0.03, 0.0))
-	l.add_theme_constant_override("outline_size", 18)
+	l.add_theme_constant_override("outline_size", 8)
 	l.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	l.offset_top = y
 	l.offset_bottom = y + size + 30

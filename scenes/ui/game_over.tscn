@@ -31,8 +31,9 @@ layout_mode = 2
 theme_override_constants/separation = 16
 
 [node name="Title" type="Label" parent="Panel/VBox"]
+theme_type_variation = &"TitleLabel"
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.35, 0.4, 1)
+theme_override_colors/font_color = Color(0.92, 0.3, 0.25, 1)
 theme_override_font_sizes/font_size = 48
 text = "Game Over"
 horizontal_alignment = 1
@@ -49,6 +50,7 @@ layout_mode = 2
 text = "Retry"
 
 [node name="MenuButton" type="Button" parent="Panel/VBox"]
+theme_type_variation = &"RedButton"
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "Menu"
