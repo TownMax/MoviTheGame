@@ -1,0 +1,69 @@
+# Movi – A Tiny Knight Platformer
+
+A 2D pixel-art platformer made with **Godot 4**, for PC and mobile (touch controls built in).
+Movi, a small knight, sets out to free his village from the Slime King's army, one world at a time.
+
+> **Status:** Alpha – in active development. Feedback and suggestions are welcome!
+
+![Project map](docs/project_map.png)
+
+## Play
+- **Browser / phone:** [townmax.itch.io/movi](https://townmax.itch.io/movi)
+- **From source:** see [Run it yourself](#run-it-yourself)
+
+## Features
+- **Tight platforming:** coyote time, jump buffering, variable jump height and double jump
+- **Combat:** stomp enemies, or swing your sword (hedgehogs can only be beaten with the sword!)
+- **10 levels in World 1 – Greenlands**, from easy to long and hard:
+  spike pits, crushers, closing spike walls, falling platforms, arrow traps, bats, hedgehogs
+- **Boss fight:** King Slime (5 hits, hops, calls for help)
+- **Story films:** a 15 s world intro, a 10 s pre-boss scene and a 20 s victory scene (all skippable)
+- **World map:** a swipeable carousel. Unlock new worlds by beating the boss or with coins.
+  Sunnyvale Sands, Autumnwood and Frostpeak are coming soon.
+- **Progress & replay value:** 3 stars per level (finish / all coins / beat the par time), best times, secret tunnels, heart pickups
+- **Tutorial** with pop-up hints that adapt to PC or phone
+- **Character & weapon shop** (preview – buying and upgrades coming next)
+- **Settings:** volume, music, sound, fullscreen, vibration (phone), help
+- Scales to phones, tablets and iPads
+
+## Controls
+| Action | PC | Phone |
+|---|---|---|
+| Move | A / D or ← / → | left / right buttons |
+| Jump (press again in the air = double jump) | Space | jump button |
+| Sword | J or X | sword button |
+| Pause | Esc or P | II button |
+
+## Run it yourself
+1. Install **[Godot 4.7](https://godotengine.org/download)** (standard version, no C# needed).
+2. Clone the repo:
+   ```bash
+   git clone git@github.com:TownMax/MoviTheGame.git
+   ```
+3. In Godot: **Import** → select `project.godot` → **Run** (F5).
+
+## Project structure
+```
+assets/      sprites, sounds, music, fonts, UI theme (ui_theme.tres)
+scenes/      levels/, ui/, cutscenes/, enemies, hazards, player
+scripts/     all GDScript code (autoloads: LevelManager, SaveData, Settings, AudioManager)
+docs/        build log and phase reports (how every feature works)
+```
+
+## Roadmap
+- [x] Core movement, enemies, coins, lives, stars
+- [x] Levels 1–10, boss, worlds, films, wooden UI theme, mobile layout
+- [ ] Shop: buy characters & weapons, upgrades, extra hearts
+- [ ] World 2: Sunnyvale Sands
+- [ ] More music, achievements, daily challenge
+- [ ] Windows & Android builds, v1.0
+
+## Credits
+- **Game art & music:** [Brackeys](https://brackeysgames.itch.io/brackeys-platformer-bundle) platformer asset pack
+- **Touch controls:** [Kenney](https://kenney.nl) Mobile Controls (CC0)
+- **Font:** PixelOperator by Jayvee Enaguas (CC0)
+- Extra sprites (sword swing, enemies, traps, world previews, heroes) made for this project
+- Built with [Godot Engine](https://godotengine.org)
+
+## Author
+Made by **TownMax** as a learning project.
