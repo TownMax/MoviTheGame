@@ -52,3 +52,10 @@ Plays the first time Level 1 of a world starts (right after the tutorial). Skipp
 | 13–15 s | Title **WORLD 1: GREENLANDS / The Quest for Freedom Begins**, then fade into Level 1. |
 
 To give another world an opening film, make a cutscene script (copy this one) and add `"intro": "res://scenes/cutscenes/intro_worldN.tscn"` to that world in `LevelManager.WORLDS`. The last world's film can tell the ending instead.
+
+## 6. Mobile & tablet check (`_backup/build_p5f.py`)
+Every key screen was rendered at iPhone (19.5:9), Android (20:9), iPad (4:3) and tablet (16:10) shapes, with the touch controls forced on. The screens checked were: main menu, settings, world select, level select, shop, tutorial with hint, boss fight, pause, level complete and the pre-boss film.
+- **Fixed:** the Shop's panels were pinned to a 1152×648 layout, so they drifted left on wide phones and to the top on iPad. They now sit inside a centred `Frame` node and stay centred on any screen.
+- **Fixed:** film title banners now zoom in from the real screen centre (not a fixed 576 px).
+- **Already fine:** all other menus (anchored to the centre), HUD badges (corners), touch buttons (corners), boss bar (bottom centre, between the thumb pads) and tutorial hints (top centre).
+- **Rule for the future:** anchor UI to the centre or corners. Never use fixed pixel positions on a full-screen layout.

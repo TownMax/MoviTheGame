@@ -141,7 +141,22 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0, 0, 0, 0.25)
 
-[node name="TitleFrame" type="PanelContainer" parent="."]
+[node name="Frame" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 576.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TitleFrame" type="PanelContainer" parent="Frame"]
 layout_mode = 0
 offset_left = 176.0
 offset_top = 14.0
@@ -149,7 +164,7 @@ offset_right = 976.0
 offset_bottom = 92.0
 theme_override_styles/panel = SubResource("sign")
 
-[node name="Title" type="Label" parent="TitleFrame"]
+[node name="Title" type="Label" parent="Frame/TitleFrame"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.84, 0.3, 1)
@@ -160,7 +175,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 text = "CHOOSE YOUR CHARACTER"
 
-[node name="Tabs" type="HBoxContainer" parent="."]
+[node name="Tabs" type="HBoxContainer" parent="Frame"]
 layout_mode = 0
 offset_left = 96.0
 offset_top = 106.0
@@ -169,7 +184,7 @@ offset_bottom = 150.0
 alignment = 0
 theme_override_constants/separation = 16
 
-[node name="CharTab" type="Button" parent="Tabs"]
+[node name="CharTab" type="Button" parent="Frame/Tabs"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 44)
 layout_mode = 2
@@ -187,7 +202,7 @@ theme_override_styles/disabled = SubResource("btn_d")
 theme_override_styles/focus = SubResource("btn_h")
 text = "CHARACTERS"
 
-[node name="WeaponTab" type="Button" parent="Tabs"]
+[node name="WeaponTab" type="Button" parent="Frame/Tabs"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 44)
 layout_mode = 2
@@ -205,7 +220,7 @@ theme_override_styles/disabled = SubResource("btn_d")
 theme_override_styles/focus = SubResource("btn_h")
 text = "WEAPONS"
 
-[node name="Left" type="PanelContainer" parent="."]
+[node name="Left" type="PanelContainer" parent="Frame"]
 layout_mode = 0
 offset_left = 96.0
 offset_top = 166.0
@@ -213,10 +228,10 @@ offset_right = 536.0
 offset_bottom = 556.0
 theme_override_styles/panel = SubResource("frame")
 
-[node name="Stage" type="Control" parent="Left"]
+[node name="Stage" type="Control" parent="Frame/Left"]
 layout_mode = 2
 
-[node name="Portrait" type="TextureRect" parent="Left/Stage"]
+[node name="Portrait" type="TextureRect" parent="Frame/Left/Stage"]
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 1
@@ -230,7 +245,7 @@ offset_bottom = -10.0
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Lock" type="TextureRect" parent="Left/Stage"]
+[node name="Lock" type="TextureRect" parent="Frame/Left/Stage"]
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 1
@@ -247,7 +262,7 @@ texture = ExtResource("3")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Prev" type="Button" parent="Left/Stage"]
+[node name="Prev" type="Button" parent="Frame/Left/Stage"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(56, 72)
 layout_mode = 1
@@ -271,7 +286,7 @@ theme_override_styles/disabled = SubResource("btn_d")
 theme_override_styles/focus = SubResource("btn_h")
 text = "<"
 
-[node name="Next" type="Button" parent="Left/Stage"]
+[node name="Next" type="Button" parent="Frame/Left/Stage"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(56, 72)
 layout_mode = 1
@@ -297,7 +312,7 @@ theme_override_styles/disabled = SubResource("btn_d")
 theme_override_styles/focus = SubResource("btn_h")
 text = ">"
 
-[node name="Right" type="PanelContainer" parent="."]
+[node name="Right" type="PanelContainer" parent="Frame"]
 layout_mode = 0
 offset_left = 576.0
 offset_top = 166.0
@@ -305,11 +320,11 @@ offset_right = 1056.0
 offset_bottom = 556.0
 theme_override_styles/panel = SubResource("frame")
 
-[node name="VBox" type="VBoxContainer" parent="Right"]
+[node name="VBox" type="VBoxContainer" parent="Frame/Right"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Name" type="Label" parent="Right/VBox"]
+[node name="Name" type="Label" parent="Frame/Right/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.24, 0.07, 1)
@@ -318,15 +333,15 @@ theme_override_constants/outline_size = 0
 theme_override_font_sizes/font_size = 32
 text = "NAME"
 
-[node name="Line" type="Panel" parent="Right/VBox"]
+[node name="Line" type="Panel" parent="Frame/Right/VBox"]
 custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
 theme_override_styles/panel = SubResource("line")
 
-[node name="Row" type="HBoxContainer" parent="Right/VBox"]
+[node name="Row" type="HBoxContainer" parent="Frame/Right/VBox"]
 layout_mode = 2
 
-[node name="Class" type="Label" parent="Right/VBox/Row"]
+[node name="Class" type="Label" parent="Frame/Right/VBox/Row"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.24, 0.07, 1)
@@ -336,7 +351,7 @@ theme_override_font_sizes/font_size = 16
 size_flags_horizontal = 3
 text = "POWER"
 
-[node name="Level" type="Label" parent="Right/VBox/Row"]
+[node name="Level" type="Label" parent="Frame/Right/VBox/Row"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.24, 0.07, 1)
@@ -345,14 +360,14 @@ theme_override_constants/outline_size = 0
 theme_override_font_sizes/font_size = 16
 text = "LV 1"
 
-[node name="Stats" type="GridContainer" parent="Right/VBox"]
+[node name="Stats" type="GridContainer" parent="Frame/Right/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 40
 theme_override_constants/v_separation = 12
 columns = 2
 
-[node name="Stat0" type="Label" parent="Right/VBox/Stats"]
+[node name="Stat0" type="Label" parent="Frame/Right/VBox/Stats"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.33, 0.12, 1)
 theme_override_colors/font_outline_color = Color(0.3, 0.15, 0.03, 1)
@@ -361,7 +376,7 @@ theme_override_font_sizes/font_size = 16
 custom_minimum_size = Vector2(180, 0)
 text = "-"
 
-[node name="Stat1" type="Label" parent="Right/VBox/Stats"]
+[node name="Stat1" type="Label" parent="Frame/Right/VBox/Stats"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.33, 0.12, 1)
 theme_override_colors/font_outline_color = Color(0.3, 0.15, 0.03, 1)
@@ -370,7 +385,7 @@ theme_override_font_sizes/font_size = 16
 custom_minimum_size = Vector2(180, 0)
 text = "-"
 
-[node name="Stat2" type="Label" parent="Right/VBox/Stats"]
+[node name="Stat2" type="Label" parent="Frame/Right/VBox/Stats"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.33, 0.12, 1)
 theme_override_colors/font_outline_color = Color(0.3, 0.15, 0.03, 1)
@@ -379,7 +394,7 @@ theme_override_font_sizes/font_size = 16
 custom_minimum_size = Vector2(180, 0)
 text = "-"
 
-[node name="Stat3" type="Label" parent="Right/VBox/Stats"]
+[node name="Stat3" type="Label" parent="Frame/Right/VBox/Stats"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.33, 0.12, 1)
 theme_override_colors/font_outline_color = Color(0.3, 0.15, 0.03, 1)
@@ -388,7 +403,7 @@ theme_override_font_sizes/font_size = 16
 custom_minimum_size = Vector2(180, 0)
 text = "-"
 
-[node name="Description" type="Label" parent="Right/VBox"]
+[node name="Description" type="Label" parent="Frame/Right/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.32, 0.22, 0.12, 1)
@@ -399,7 +414,7 @@ size_flags_vertical = 3
 autowrap_mode = 3
 text = ""
 
-[node name="Bottom" type="HBoxContainer" parent="."]
+[node name="Bottom" type="HBoxContainer" parent="Frame"]
 layout_mode = 0
 offset_left = 96.0
 offset_top = 576.0
@@ -408,7 +423,7 @@ offset_bottom = 632.0
 alignment = 1
 theme_override_constants/separation = 20
 
-[node name="BackButton" type="Button" parent="Bottom"]
+[node name="BackButton" type="Button" parent="Frame/Bottom"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 56)
 layout_mode = 2
@@ -426,7 +441,7 @@ theme_override_styles/disabled = SubResource("btn_d")
 theme_override_styles/focus = SubResource("btn_h")
 text = "BACK"
 
-[node name="ActionButton" type="Button" parent="Bottom"]
+[node name="ActionButton" type="Button" parent="Frame/Bottom"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 56)
 layout_mode = 2
@@ -444,7 +459,7 @@ theme_override_styles/disabled = SubResource("btn_d")
 theme_override_styles/focus = SubResource("btn_h")
 text = "SELECT"
 
-[node name="UpgradeButton" type="Button" parent="Bottom"]
+[node name="UpgradeButton" type="Button" parent="Frame/Bottom"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 56)
 layout_mode = 2
@@ -463,7 +478,7 @@ theme_override_styles/disabled = SubResource("btn_d")
 theme_override_styles/focus = SubResource("btn_h")
 text = "UPGRADE"
 
-[node name="CoinsLabel" type="Label" parent="."]
+[node name="CoinsLabel" type="Label" parent="Frame"]
 unique_name_in_owner = true
 layout_mode = 0
 theme_override_colors/font_color = Color(1, 0.86, 0.35, 1)
@@ -477,9 +492,9 @@ offset_bottom = 148.0
 horizontal_alignment = 2
 text = "Total coins: 0"
 
-[connection signal="pressed" from="Left/Stage/Prev" to="." method="_on_prev_pressed"]
-[connection signal="pressed" from="Left/Stage/Next" to="." method="_on_next_pressed"]
-[connection signal="pressed" from="Tabs/CharTab" to="." method="_on_char_tab_pressed"]
-[connection signal="pressed" from="Tabs/WeaponTab" to="." method="_on_weapon_tab_pressed"]
-[connection signal="pressed" from="Bottom/BackButton" to="." method="_on_back_button_pressed"]
-[connection signal="pressed" from="Bottom/ActionButton" to="." method="_on_action_pressed"]
+[connection signal="pressed" from="Frame/Left/Stage/Prev" to="." method="_on_prev_pressed"]
+[connection signal="pressed" from="Frame/Left/Stage/Next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="Frame/Tabs/CharTab" to="." method="_on_char_tab_pressed"]
+[connection signal="pressed" from="Frame/Tabs/WeaponTab" to="." method="_on_weapon_tab_pressed"]
+[connection signal="pressed" from="Frame/Bottom/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Frame/Bottom/ActionButton" to="." method="_on_action_pressed"]

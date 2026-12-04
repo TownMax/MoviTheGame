@@ -122,7 +122,7 @@ func banner(text: String, color: Color, size := 64, y := 140.0) -> Label:
 	l.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	l.offset_top = y
 	l.offset_bottom = y + size + 30
-	l.pivot_offset = Vector2(576, (size + 30) / 2.0)
+	l.pivot_offset = Vector2(get_viewport().get_visible_rect().size.x / 2.0, (size + 30) / 2.0)
 	l.scale = Vector2(3, 3)
 	l.modulate.a = 0.0
 	ui.add_child(l)
