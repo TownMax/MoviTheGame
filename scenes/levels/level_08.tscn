@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" path="res://scenes/purple_slime.tscn" id="e_ps"]
 [ext_resource type="PackedScene" path="res://scenes/spikes.tscn" id="e_spk"]
 [ext_resource type="Script" path="res://scripts/secret_layer.gd" id="e_secret"]
+[ext_resource type="PackedScene" path="res://scenes/arrow_trap.tscn" id="e_trap"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_j4x60"]
 
@@ -212,3 +213,13 @@ position = Vector2(1896, 4)
 
 [node name="Pslime2" parent="." instance=ExtResource("e_ps")]
 position = Vector2(2024, 5)
+
+[node name="ExtraTrap1" parent="." instance=ExtResource("e_trap")]
+position = Vector2(1608, 8)
+interval = 1.8
+start_delay = 0
+
+[node name="ExtraTrap2" parent="." instance=ExtResource("e_trap")]
+position = Vector2(2056, 8)
+interval = 1.6
+start_delay = 0.4

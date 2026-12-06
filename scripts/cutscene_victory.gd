@@ -112,7 +112,7 @@ func _walk_to_hill() -> void:
 	var t := create_tween()
 	t.tween_property(movi, "position:x", 220.0, 1.1)
 	t.tween_callback(movi.play.bind("jump"))
-	t.tween_property(movi, "position", Vector2(256, -12), 0.4).set_trans(Tween.TRANS_QUAD)
+	t.tween_property(movi, "position", Vector2(256, -28), 0.4).set_trans(Tween.TRANS_QUAD)
 	t.tween_callback(movi.play.bind("idle"))
 	create_tween().tween_property(cam, "position", Vector2(256, -40), 1.6).set_trans(Tween.TRANS_SINE)
 

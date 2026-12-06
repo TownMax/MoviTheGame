@@ -189,3 +189,13 @@ size = Vector2(80, 160)
 position = Vector2(1376, 16)
 left_limit = 1120
 right_limit = 1488
+
+[node name="ExtraTrap1" parent="." instance=ExtResource("e_trap")]
+position = Vector2(200, 8)
+interval = 2.2
+start_delay = 0
+
+[node name="ExtraTrap2" parent="." instance=ExtResource("e_trap")]
+position = Vector2(648, -8)
+interval = 1.8
+start_delay = 0.5

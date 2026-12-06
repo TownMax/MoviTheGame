@@ -5,29 +5,20 @@
 [ext_resource type="Texture2D" uid="uid://se8mclo33imh" path="res://assets/Touch_Controls/Sprites/Style A/Large (2×)/button_circle.png" id="3_6e4pk"]
 [ext_resource type="Texture2D" uid="uid://bv78co3xwuc0p" path="res://assets/Touch_Controls/Sprites/Icons/Large (2×)/icon_jump.png" id="4_notdv"]
 [ext_resource type="Script" path="res://scripts/touch_controls.gd" id="tc_script"]
+[ext_resource type="Script" path="res://scripts/virtual_joystick.gd" id="joy"]
 [ext_resource type="Texture2D" path="res://assets/Touch_Controls/Sprites/Icons/Large (2×)/icon_sword.png" id="sword_icon"]
 
 [node name="TouchControls" type="CanvasLayer" unique_id=1648301788]
 script = ExtResource("tc_script")
 
-[node name="LeftPad" type="Control" parent="." unique_id=1469188248]
-layout_mode = 3
-anchors_preset = 2
-anchor_top = 1.0
+[node name="Joystick" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-grow_vertical = 0
-
-[node name="Left" type="TouchScreenButton" parent="LeftPad" unique_id=682776384]
-position = Vector2(40, -168)
-texture_normal = ExtResource("1_6wx45")
-passby_press = true
-action = "move_left"
-
-[node name="Right" type="TouchScreenButton" parent="LeftPad" unique_id=629258261]
-position = Vector2(190, -168)
-texture_normal = ExtResource("2_n26gd")
-passby_press = true
-action = "move_right"
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("joy")
 
 [node name="RightPad" type="Control" parent="." unique_id=1587609605]
 layout_mode = 3
@@ -40,7 +31,8 @@ grow_horizontal = 0
 grow_vertical = 0
 
 [node name="Jump" type="TouchScreenButton" parent="RightPad" unique_id=368142065]
-position = Vector2(-168, -168)
+position = Vector2(-216, -216)
+scale = Vector2(1.45, 1.45)
 texture_normal = ExtResource("3_6e4pk")
 action = "jump"
 
@@ -49,7 +41,8 @@ position = Vector2(64, 64)
 texture = ExtResource("4_notdv")
 
 [node name="Attack" type="TouchScreenButton" parent="RightPad"]
-position = Vector2(-320, -130)
+position = Vector2(-410, -170)
+scale = Vector2(1.25, 1.25)
 texture_normal = ExtResource("3_6e4pk")
 action = "attack"
 

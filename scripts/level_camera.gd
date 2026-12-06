@@ -5,6 +5,8 @@ var shake_time := 0.0
 
 # Keeps the camera inside the level, so players never see past its edges.
 func _ready() -> void:
+	if Settings.is_phone():
+		zoom *= 1.3  # bigger world on small screens
 	var world: TileMapLayer = owner.get_node("World")
 	var rect := world.get_used_rect()
 	if rect.size == Vector2i.ZERO:

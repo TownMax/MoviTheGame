@@ -42,10 +42,12 @@ var lives := START_LIVES
 var checkpoint := NO_CHECKPOINT
 var level_time := 0.0  # keeps counting across deaths in the same attempt
 var in_tutorial := false
+var collected_coins: Array[String] = []  # coins taken this attempt (kept across deaths)
 
 # A fresh attempt at a level: full lives, no checkpoint, timer at zero.
 func start_level(index: int, skip_intro := false) -> void:
 	in_tutorial = false
+	collected_coins.clear()
 	current_level = index
 	current_world = index / BOSS_EVERY
 	# first level of a world: its opening film, the first time only
@@ -71,6 +73,7 @@ func restart_level() -> void:
 # The tutorial lives outside LEVELS, so level numbers don't shift.
 func start_tutorial() -> void:
 	in_tutorial = true
+	collected_coins.clear()
 	lives = START_LIVES
 	checkpoint = NO_CHECKPOINT
 	level_time = 0.0

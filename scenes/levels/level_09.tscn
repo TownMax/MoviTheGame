@@ -262,3 +262,18 @@ position = Vector2(2984, 5)
 
 [node name="Hog3" parent="." instance=ExtResource("e_hog")]
 position = Vector2(3080, 16)
+
+[node name="ExtraTrap1" parent="." instance=ExtResource("e_trap")]
+position = Vector2(904, 8)
+interval = 1.5
+start_delay = 0.3
+
+[node name="ExtraTrap2" parent="." instance=ExtResource("e_trap")]
+position = Vector2(2408, -8)
+interval = 1.3
+start_delay = 0
+
+[node name="ExtraTrap3" parent="." instance=ExtResource("e_trap")]
+position = Vector2(3016, 8)
+interval = 1.4
+start_delay = 0.6
