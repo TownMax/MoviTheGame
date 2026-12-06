@@ -136,11 +136,9 @@ func _firework() -> void:
 	AudioManager.play_sfx("coin")
 
 func _unlocked() -> void:
-	var w := LevelManager.current_world + 1
-	if w < LevelManager.WORLDS.size():
-		var l := banner(LevelManager.WORLDS[w].name.to_upper() + " UNLOCKED!", Color(1, 0.75, 0.3), 40, 190.0)
-		l.add_theme_color_override("font_color", Color(1, 0.85, 0.35))
-		say("...a new land awaits.", 2.0)
+	var next_unlock := LevelManager.current_level + 2
+	banner("LEVEL %d UNLOCKED!" % next_unlock, Color(1, 0.85, 0.35), 40, 190.0)
+	say("...but the Greenlands still need you.", 2.0)
 
 func _on_finished() -> void:
 	Engine.time_scale = 1.0

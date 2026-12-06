@@ -194,4 +194,9 @@ func _on_heart_tab_pressed() -> void:
 
 func _on_back_button_pressed() -> void:
 	AudioManager.play_sfx("tap")
+	if LevelManager.shop_return_level >= 0:   # came from the "visit the shop?" film
+		var lvl := LevelManager.shop_return_level
+		LevelManager.shop_return_level = -1
+		LevelManager.start_level(lvl)
+		return
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")

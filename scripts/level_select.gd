@@ -14,8 +14,31 @@ func _ready() -> void:
 	for i in world.levels:
 		got += SaveData.stars.get(i, 0)
 	%StarsTotal.text = "%d / %d" % [got, world.levels.size() * 3]
-	for i in world.levels:
-		%Grid.add_child(_make_level_button(i))
+	pages = ceili(world.levels.size() / 10.0)
+	page = clampi(mini(SaveData.unlocked_level, world.levels.back()) / 10 - world.levels[0] / 10, 0, pages - 1)
+	_build_page()
+	if pages > 1:   # "< Levels 1-10 >" bar
+		var bar := HBoxContainer.new()
+		bar.alignment = BoxContainer.ALIGNMENT_CENTER
+		bar.add_theme_constant_override("separation", 16)
+		var prev := Button.new()
+		prev.text = "<"
+		prev.custom_minimum_size = Vector2(64, 48)
+		prev.pressed.connect(_turn.bind(-1))
+		page_label = Label.new()
+		page_label.custom_minimum_size = Vector2(240, 0)
+		page_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		page_label.add_theme_font_size_override("font_size", 24)
+		var next := Button.new()
+		next.text = ">"
+		next.custom_minimum_size = Vector2(64, 48)
+		next.pressed.connect(_turn.bind(1))
+		bar.add_child(prev)
+		bar.add_child(page_label)
+		bar.add_child(next)
+		%Grid.get_parent().add_child(bar)
+		%Grid.get_parent().move_child(bar, %Grid.get_index())
+		_update_page_label()
 	# replay the tutorial any time
 	var tutorial := Button.new()
 	tutorial.text = "Tutorial"
@@ -23,13 +46,42 @@ func _ready() -> void:
 	tutorial.custom_minimum_size = Vector2(220, 56)
 	tutorial.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	tutorial.pressed.connect(LevelManager.start_tutorial)
-	%Grid.get_parent().add_child(tutorial)
-	%Grid.get_parent().move_child(tutorial, %Grid.get_index() + 1)
+	# Tutorial and Back side by side (saves height on short screens)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 20)
+	var back: Button = $Panel/VBox/BackButton
+	$Panel/VBox.add_child(row)
+	back.reparent(row)
+	back.custom_minimum_size.x = 220
+	row.add_child(tutorial)
+
+var page := 0
+var pages := 1
+var page_label: Label
+
+func _build_page() -> void:
+	for c in %Grid.get_children():
+		c.queue_free()
+	var world: Dictionary = LevelManager.WORLDS[LevelManager.current_world]
+	for i in world.levels.slice(page * 10, page * 10 + 10):
+		%Grid.add_child(_make_level_button(i))
+
+func _turn(dir: int) -> void:
+	page = wrapi(page + dir, 0, pages)
+	AudioManager.play_sfx("tap")
+	_build_page()
+	_update_page_label()
+
+func _update_page_label() -> void:
+	var world: Dictionary = LevelManager.WORLDS[LevelManager.current_world]
+	var first: int = world.levels[page * 10] + 1
+	page_label.text = "Levels %d - %d" % [first, mini(first + 9, world.levels.back() + 1)]
 
 # Builds one level button: number, 3 stars, best time.
 func _make_level_button(index: int) -> Button:
 	var button := Button.new()
-	button.custom_minimum_size = Vector2(170, 150)
+	button.custom_minimum_size = Vector2(170, 116)
 	button.theme_type_variation = &"CardButton"
 	button.disabled = index > SaveData.unlocked_level
 	button.pressed.connect(_on_level_pressed.bind(index))

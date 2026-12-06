@@ -34,6 +34,8 @@ var dashing := false       # Rogue: Shadow Dash (can't be hurt)
 var dash_time := 0.0
 var dash_dir := 1.0
 var weapon_index := 0
+var ladders := 0          # ladders we're touching
+var climbing := false
 const PROJECTILE := preload("res://scenes/player_projectile.tscn")
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -55,6 +57,8 @@ func _physics_process(delta: float) -> void:
 		# no collisions while dying: just fly up and fall off the screen
 		velocity += get_gravity() * delta
 		position += velocity * delta
+		return
+	if _handle_climb():
 		return
 	_apply_gravity(delta)
 	_handle_jump(delta)
@@ -292,3 +296,26 @@ func _use_weapon(w: String) -> void:
 			AudioManager.play_sfx("slash")
 		"hammer":
 			_area_damage(56.0, 28.0, Color(0.85, 0.75, 0.55))
+
+# ---------- Ladders: up/down (W/S, arrows, joystick) to climb, jump to let go ----------
+func _handle_climb() -> bool:
+	if ladders <= 0:
+		climbing = false
+		return false
+	if not climbing and (Input.get_action_strength("move_up") > 0.5 or (Input.get_action_strength("move_down") > 0.5 and not is_on_floor())):
+		climbing = true
+	if not climbing:
+		return false
+	if Input.is_action_just_pressed("jump"):
+		climbing = false
+		_jump(false)
+		return false
+	velocity.y = Input.get_axis("move_up", "move_down") * 90.0
+	velocity.x = Input.get_axis("move_left", "move_right") * 60.0
+	jumps_left = MAX_JUMPS
+	move_and_slide()
+	if sprite.animation != "idle":
+		sprite.play("idle")
+	if is_on_floor() and velocity.y > 0.0:
+		climbing = false
+	return true

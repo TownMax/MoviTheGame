@@ -11,22 +11,39 @@ const LEVELS := [
 	"res://scenes/levels/level_08.tscn",
 	"res://scenes/levels/level_09.tscn",
 	"res://scenes/levels/level_10.tscn",
+	"res://scenes/levels/level_11.tscn",
+	"res://scenes/levels/level_12.tscn",
+	"res://scenes/levels/level_13.tscn",
+	"res://scenes/levels/level_14.tscn",
+	"res://scenes/levels/level_15.tscn",
+	"res://scenes/levels/level_16.tscn",
+	"res://scenes/levels/level_17.tscn",
+	"res://scenes/levels/level_18.tscn",
+	"res://scenes/levels/level_19.tscn",
+	"res://scenes/levels/level_20.tscn",
 ]
 
 # Finish a level faster than this (seconds) to earn its 3rd star.
-const PAR_TIMES := [25.0, 40.0, 45.0, 50.0, 55.0, 95.0, 75.0, 75.0, 130.0, 110.0]
+const PAR_TIMES := [25.0, 40.0, 45.0, 50.0, 55.0, 95.0, 75.0, 75.0, 130.0, 110.0, 70.0, 75.0, 80.0, 80.0, 90.0, 85.0, 100.0, 110.0, 150.0, 120.0]
 
-const LEVEL_NAMES := ["First Steps", "Slime Hills", "Double Jump", "Spike Pits", "Bat Cave", "The Long Road", "Hedgehogs", "Falling Floors", "Arrow Gauntlet", "King Slime"]
-const LEVEL_FEATURES := ["Run & jump", "Purple slime", "Double jumps", "Spike pits", "Bats", "Long road", "Hedgehogs", "Falling floors", "Arrow traps", "BOSS"]
+const LEVEL_NAMES := ["First Steps", "Slime Hills", "Double Jump", "Spike Pits", "Bat Cave", "The Long Road", "Hedgehogs", "Falling Floors", "Arrow Gauntlet", "King Slime", "Return to the Village", "Beetle Bridge", "Ladder Cliffs", "Thorn Garden", "Crusher Caves", "Sky Steps", "Arrow Fortress", "Mixed Mayhem", "The Long March", "Toad Baron"]
+const LEVEL_FEATURES := ["Run & jump", "Purple slime", "Double jumps", "Spike pits", "Bats", "Long road", "Hedgehogs", "Falling floors", "Arrow traps", "BOSS", "Mystery boxes", "Beetles", "Ladders", "Thorn plants", "Crusher caves", "Sky steps", "Arrow fortress", "Everything!", "Long & hard", "BOSS"]
 # Worlds: a boss every 10 levels. Beat a world's boss OR pay to open the next world.
 const WORLDS := [
-	{"name": "Greenlands", "boss": "King Slime", "levels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "preview": "res://assets/sprites/world_greenlands.png", "intro": "res://scenes/cutscenes/intro_world1.tscn"},
+	{"name": "Greenlands", "boss": "King Slime, Toad Baron", "levels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "preview": "res://assets/sprites/world_greenlands.png", "intro": "res://scenes/cutscenes/intro_world1.tscn"},
 	{"name": "Sunnyvale Sands", "boss": "???", "levels": [], "preview": "res://assets/sprites/world_sunnyvale.png"},
 	{"name": "Autumnwood", "boss": "???", "levels": [], "preview": "res://assets/sprites/world_autumnwood.png"},
 	{"name": "Frostpeak", "boss": "???", "levels": [], "preview": "res://assets/sprites/world_frostpeak.png"},
 ]
 const FIRST_WORLD_PRICE := 30000   # doubles for every world after
 const BOSS_EVERY := 10
+const LEVELS_PER_WORLD := 30
+# story films: before a level (first time only), boss intros, boss victories, after a level
+const STORY_BEFORE := {10: "res://scenes/cutscenes/intro_level11.tscn"}
+const BOSS_INTRO := {19: "res://scenes/cutscenes/pre_boss_toad.tscn"}
+const BOSS_VICTORY := {19: "res://scenes/cutscenes/victory_toad.tscn"}
+const STORY_AFTER := {18: "res://scenes/cutscenes/shop_prompt.tscn"}
+var shop_return_level := -1   # set by the shop prompt film
 const PRE_BOSS_CUTSCENE := "res://scenes/cutscenes/pre_boss.tscn"
 const VICTORY_CUTSCENE := "res://scenes/cutscenes/victory.tscn"
 const WORLD_SELECT := "res://scenes/ui/world_select.tscn"
@@ -49,15 +66,19 @@ func start_level(index: int, skip_intro := false) -> void:
 	in_tutorial = false
 	collected_coins.clear()
 	current_level = index
-	current_world = index / BOSS_EVERY
+	current_world = index / LEVELS_PER_WORLD
 	# first level of a world: its opening film, the first time only
-	if index % BOSS_EVERY == 0 and not skip_intro and not current_world in SaveData.intros_seen:
+	if index % LEVELS_PER_WORLD == 0 and not skip_intro and not current_world in SaveData.intros_seen:
 		var intro: String = WORLDS[current_world].get("intro", "")
 		if intro != "":
 			get_tree().change_scene_to_file(intro)  # it calls start_level(index, true)
 			return
+	var story_key := "L%d" % index
+	if STORY_BEFORE.has(index) and not skip_intro and not story_key in SaveData.intros_seen:
+		get_tree().change_scene_to_file(STORY_BEFORE[index])
+		return
 	if is_boss(index) and not skip_intro:
-		get_tree().change_scene_to_file(PRE_BOSS_CUTSCENE)  # it calls start_level(index, true)
+		get_tree().change_scene_to_file(BOSS_INTRO.get(index, PRE_BOSS_CUTSCENE))  # it calls start_level(index, true)
 		return
 	lives = max_lives()
 	checkpoint = NO_CHECKPOINT
@@ -80,6 +101,9 @@ func start_tutorial() -> void:
 	get_tree().change_scene_to_file(TUTORIAL)
 
 func next_level() -> void:
+	if STORY_AFTER.has(current_level):
+		get_tree().change_scene_to_file(STORY_AFTER[current_level])
+		return
 	if current_level + 1 < LEVELS.size():
 		start_level(current_level + 1)
 	else:
@@ -102,13 +126,14 @@ func boss_defeated() -> void:
 	var coins: int = gm.score if gm else 0
 	var total: int = gm.total_coins if gm else 0
 	SaveData.complete_level(current_level, coins, total, level_time)
-	var world := current_level / BOSS_EVERY
-	if not world in SaveData.beaten_bosses:
-		SaveData.beaten_bosses.append(world)
-	if world + 1 < WORLDS.size() and not (world + 1) in SaveData.unlocked_worlds:
+	var world := current_level / LEVELS_PER_WORLD
+	if not current_level in SaveData.beaten_bosses:
+		SaveData.beaten_bosses.append(current_level)
+	# the next world opens after the world's FINAL boss (level 30, 60, ...)
+	if (current_level + 1) % LEVELS_PER_WORLD == 0 and world + 1 < WORLDS.size() and not (world + 1) in SaveData.unlocked_worlds:
 		SaveData.unlocked_worlds.append(world + 1)
 	SaveData.save_game()
-	get_tree().change_scene_to_file(VICTORY_CUTSCENE)
+	get_tree().change_scene_to_file(BOSS_VICTORY.get(current_level, VICTORY_CUTSCENE))
 
 # Hearts you can have: 3 + hearts bought in the shop (Part 3).
 func max_lives() -> int:

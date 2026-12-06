@@ -14,7 +14,7 @@ Movi, a small knight, sets out to free his village from the Slime King's army, o
 ## Features
 - **Tight platforming:** coyote time, jump buffering, variable jump height and double jump
 - **Combat:** stomp enemies, or swing your sword (hedgehogs can only be beaten with the sword!)
-- **10 levels in World 1 – Greenlands**, from easy to long and hard:
+- **20 levels in World 1 – Greenlands** (30 planned), from easy to long and hard:
   spike pits, crushers, closing spike walls, falling platforms, arrow traps, bats, hedgehogs
 - **Boss fight:** King Slime (5 hits, hops, calls for help)
 - **Story films:** a 15 s world intro, a 10 s pre-boss scene and a 20 s victory scene (all skippable)
@@ -53,7 +53,8 @@ docs/        build log and phase reports (how every feature works)
 ## Roadmap
 - [x] Core movement, enemies, coins, lives, stars
 - [x] Levels 1–10, boss, worlds, films, wooden UI theme, mobile layout
-- [ ] Shop: buy characters & weapons, upgrades, extra hearts
+- [x] Shop: buy characters & weapons, upgrades, extra hearts
+- [x] Levels 11–20, ladders, mystery boxes, Toad Baron boss
 - [ ] World 2: Sunnyvale Sands
 - [ ] More music, achievements, daily challenge
 - [ ] Windows & Android builds, v1.0

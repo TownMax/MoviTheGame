@@ -41,6 +41,7 @@ func setup(sky_top: Color, sky_bottom: Color) -> void:
 	caption_box.offset_top = -120
 	caption_box.offset_bottom = -40
 	caption_box.modulate.a = 0.0
+	caption_box.grow_vertical = Control.GROW_DIRECTION_BEGIN  # long lines grow upwards, never off-screen
 	ui.add_child(caption_box)
 	caption = Label.new()
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -176,3 +177,56 @@ func finish() -> void:
 
 func _on_finished() -> void:
 	pass
+
+# --- shared set pieces (village, castle, heroes) ---
+func hero(sheet: String, pos: Vector2, flip := false) -> Sprite2D:
+	var sp := Sprite2D.new()
+	var at := AtlasTexture.new()
+	at.atlas = load(sheet)
+	at.region = Rect2(0, 0, 32, 32)
+	sp.texture = at
+	sp.position = pos
+	sp.flip_h = flip
+	add_child(sp)
+	return sp
+
+func house(pos: Vector2, roof: Color) -> void:
+	for part in [[PackedVector2Array([Vector2(-18, 0), Vector2(18, 0), Vector2(18, -24), Vector2(-18, -24)]), Color(0.95, 0.88, 0.7)],
+			[PackedVector2Array([Vector2(-5, 0), Vector2(5, 0), Vector2(5, -12), Vector2(-5, -12)]), Color(0.5, 0.3, 0.12)],
+			[PackedVector2Array([Vector2(-24, -24), Vector2(24, -24), Vector2(0, -44)]), roof]]:
+		var p := Polygon2D.new()
+		p.polygon = part[0]
+		p.color = part[1]
+		p.position = pos
+		add_child(p)
+
+func sprite_strip(path: String, w: int, h: int, pos: Vector2, s: float) -> Sprite2D:
+	var sp := Sprite2D.new()
+	var at := AtlasTexture.new()
+	at.atlas = load(path)
+	at.region = Rect2(0, 0, w, h)
+	sp.texture = at
+	sp.position = pos
+	sp.scale = Vector2(s, s)
+	add_child(sp)
+	return sp
+
+func choice_buttons(options: Array) -> void:
+	var box := HBoxContainer.new()
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 32)
+	box.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	box.offset_left = -300
+	box.offset_right = 300
+	box.offset_top = -10
+	box.offset_bottom = 60
+	for o in options:
+		var b := Button.new()
+		b.text = o[0]
+		b.custom_minimum_size = Vector2(260, 64)
+		b.theme_type_variation = o[2]
+		b.add_theme_font_size_override("font_size", 24)
+		b.pressed.connect(o[1])
+		box.add_child(b)
+	ui.add_child(box)
+	ui.move_child(box, fader.get_index())

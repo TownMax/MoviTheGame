@@ -114,7 +114,7 @@ func _card(i: int) -> Control:
 		for l in w.levels:
 			stars += SaveData.stars.get(l, 0)
 		box.add_child(_label("Stars: %d / %d" % [stars, w.levels.size() * 3], 24, Color(0.78, 0.48, 0.04)))
-		box.add_child(_label("Boss: " + w.boss + ("  - beaten!" if i in SaveData.beaten_bosses else ""), 16, Color(0.5, 0.3, 0.1)))
+		box.add_child(_label("Bosses: " + w.boss, 16, Color(0.5, 0.3, 0.1)))
 		var play := Button.new()
 		play.text = "PLAY"
 		play.custom_minimum_size = Vector2(200, 52)
