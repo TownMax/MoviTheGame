@@ -35,6 +35,9 @@ var dash_time := 0.0
 var dash_dir := 1.0
 var weapon_index := 0
 var ladders := 0          # ladders we're touching
+var invulnerable := false  # blinking after a hit
+var last_safe := Vector2.ZERO   # last solid ground (for pit falls)
+var held: Sprite2D        # hammer / bow shown in hand
 var climbing := false
 const PROJECTILE := preload("res://scenes/player_projectile.tscn")
 
@@ -67,7 +70,10 @@ func _physics_process(delta: float) -> void:
 	_handle_power(delta)
 	move_and_slide()
 	if global_position.y > 900.0:
-		die()  # safety net: fell out of the world
+		fall_out()  # safety net: fell out of the world
+	# remember the last solid ground we stood on
+	if is_on_floor() and not climbing and get_slide_collision_count() > 0 and get_slide_collision(0).get_collider() is TileMapLayer:
+		last_safe = global_position
 	_check_landing()
 	_update_animation()
 
@@ -169,7 +175,7 @@ func _update_animation() -> void:
 		sprite.play("fall")
 
 func _on_sprite_animation_finished() -> void:
-	if sprite.animation == "attack":
+	if sprite.animation == "attack" or sprite.animation == "throw":
 		attacking = false
 
 # Called by enemies when we land on them.
@@ -180,8 +186,51 @@ func bounce() -> void:
 
 # Called by anything that kills the player (killzones, enemies).
 func die() -> void:
-	if is_dead or dashing:
+	if is_dead or dashing or invulnerable:
 		return
+	if LevelManager.in_tutorial or LevelManager.lives > 1:
+		_take_hit()
+		return
+	_final_death()
+
+# Falling out of the world: back to the last safe ground (costs a heart).
+func fall_out() -> void:
+	if is_dead:
+		return
+	if LevelManager.in_tutorial or LevelManager.lives > 1:
+		invulnerable = false
+		_take_hit()
+	else:
+		_final_death()
+
+func _take_hit() -> void:
+	if not LevelManager.in_tutorial:
+		LevelManager.lives -= 1
+	var hud := get_tree().current_scene.get_node_or_null("HUD")
+	if hud:
+		hud.set_lives(LevelManager.lives)
+	AudioManager.play_sfx("hurt")
+	Settings.vibrate(120)
+	var camera := get_node_or_null("Camera2D")
+	if camera and camera.has_method("shake"):
+		camera.shake(3.0, 0.2)
+	invulnerable = true
+	dashing = false
+	if last_safe != Vector2.ZERO and global_position.y > last_safe.y + 36.0:
+		global_position = last_safe + Vector2(0, -4)   # fell in a pit: back on solid ground
+		velocity = Vector2.ZERO
+	else:
+		velocity = Vector2((1.0 if sprite.flip_h else -1.0) * 150.0, -170.0)   # knock-back
+	var t := create_tween()
+	for i in 6:
+		t.tween_property(sprite, "modulate:a", 0.25, 0.1)
+		t.tween_property(sprite, "modulate:a", 1.0, 0.1)
+	t.tween_callback(_end_invulnerable)
+
+func _end_invulnerable() -> void:
+	invulnerable = false
+
+func _final_death() -> void:
 	is_dead = true
 	AudioManager.play_sfx("hurt")
 	Settings.vibrate(200)
@@ -204,8 +253,8 @@ func _load_character() -> void:
 	var lvl: int = SaveData.character_levels.get(char_id, 0)
 	speed_mult = c.speed + c.per_level.speed * lvl
 	jump_mult = c.jump + c.per_level.jump * lvl
+	var frames: SpriteFrames = sprite.sprite_frames.duplicate()
 	if char_id != "knight":   # same animations, recoloured sheets
-		var frames: SpriteFrames = sprite.sprite_frames.duplicate()
 		var sheet: Texture2D = load(c.sheet)
 		var attack_sheet: Texture2D = load(String(c.sheet).replace(".png", "_attack.png"))
 		for anim in frames.get_animation_names():
@@ -215,7 +264,22 @@ func _load_character() -> void:
 					var copy: AtlasTexture = tex.duplicate()
 					copy.atlas = attack_sheet if anim == "attack" else sheet
 					frames.set_frame(anim, i, copy, frames.get_frame_duration(anim, i))
-		sprite.sprite_frames = frames
+	# "throw": the lunge without a sword (boomerang, bow, hammer)
+	var empty_path := "res://assets/sprites/knight_attack_empty.png" if char_id == "knight" else String(c.sheet).replace(".png", "_attack_empty.png")
+	var empty: Texture2D = load(empty_path)
+	frames.add_animation("throw")
+	frames.set_animation_loop("throw", false)
+	frames.set_animation_speed("throw", 16.0)
+	for i in 4:
+		var at := AtlasTexture.new()
+		at.atlas = empty
+		at.region = Rect2(i * 48, 0, 48, 32)
+		frames.add_frame("throw", at)
+	sprite.sprite_frames = frames
+	held = Sprite2D.new()
+	held.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	held.hide()
+	add_child(held)
 	_show_weapon.call_deferred()
 
 # Rogue: Shadow Dash.  Mage: Fire Burst.  (Knight: stomp, Ranger: glide = automatic)
@@ -283,8 +347,21 @@ func _show_weapon() -> void:
 func _use_weapon(w: String) -> void:
 	attack_timer = GameData.WEAPONS[w].cooldown
 	attacking = true
-	sprite.play("attack")
+	sprite.play("throw")   # no sword in hand for other weapons
 	var facing := -1.0 if sprite.flip_h else 1.0
+	if w == "hammer" or w == "bow":
+		held.texture = load(GameData.WEAPONS[w].icon)
+		held.flip_h = facing < 0.0
+		held.position = Vector2(12.0 * facing, 2.0)
+		held.rotation = -1.8 * facing if w == "hammer" else 0.0
+		held.show()
+		var t := create_tween()
+		if w == "hammer":
+			t.tween_property(held, "rotation", 0.9 * facing, 0.16).set_trans(Tween.TRANS_BACK)
+			t.tween_interval(0.12)
+		else:
+			t.tween_interval(0.25)
+		t.tween_callback(held.hide)
 	match w:
 		"boomerang", "bow":
 			var p := PROJECTILE.instantiate()

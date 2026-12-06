@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://7728rv6r3qiq"]
 
-[ext_resource type="FontFile" uid="uid://dm58qjkkxqjox" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="1_font"]
+[ext_resource type="FontVariation" path="res://assets/fonts/fredoka.tres" id="1_font"]
 [ext_resource type="Texture2D" uid="uid://cdvyh13wos62f" path="res://assets/sprites/slider_grab.png" id="grab"]
 
 [sub_resource type="StyleBoxFlat" id="badge"]

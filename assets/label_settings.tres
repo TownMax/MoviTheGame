@@ -1,6 +1,6 @@
 [gd_resource type="LabelSettings" format=3]
 
-[ext_resource type="FontFile" uid="uid://dm58qjkkxqjox" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="1_font"]
+[ext_resource type="FontVariation" path="res://assets/fonts/fredoka.tres" id="1_font"]
 
 [resource]
 font = ExtResource("1_font")

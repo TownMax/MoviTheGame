@@ -144,13 +144,13 @@ func has_checkpoint() -> bool:
 	return checkpoint != NO_CHECKPOINT
 
 # Called by the player after the death animation.
+# Called when the LAST heart is lost.
 func player_died() -> void:
-	if not in_tutorial:  # no game over while learning
-		lives -= 1
-	if lives > 0:
-		get_tree().reload_current_scene()  # respawn (at the checkpoint, if any)
+	if has_checkpoint():
+		lives = max_lives()
+		get_tree().reload_current_scene()   # back to the checkpoint, collected coins stay
 	else:
-		get_tree().current_scene.get_node("GameOver").show_screen()
+		restart_level()                     # no checkpoint yet: start the level again
 
 func par_time(index: int) -> float:
 	return PAR_TIMES[index] if index < PAR_TIMES.size() else 60.0

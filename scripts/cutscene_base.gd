@@ -47,7 +47,7 @@ func setup(sky_top: Color, sky_bottom: Color) -> void:
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	caption.add_theme_font_size_override("font_size", 24)
+	caption.add_theme_font_size_override("font_size", 26)
 	caption_box.add_child(caption)
 	var skip := Button.new()
 	skip.text = "Skip >"

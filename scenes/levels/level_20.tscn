@@ -181,7 +181,7 @@ position = Vector2(1096, 4)
 
 [node name="Hint1" parent="." instance=ExtResource("e_hz")]
 position = Vector2(1056, 16)
-pc_text = "TOAD BARON! Dodge the gas, stomp or slash it 6 times."
+pc_text = "TOAD BARON! Dodge the gas, stomp or slash it 8 times."
 phone_text = ""
 size = Vector2(80, 160)
 

@@ -81,7 +81,7 @@ func _update_page_label() -> void:
 # Builds one level button: number, 3 stars, best time.
 func _make_level_button(index: int) -> Button:
 	var button := Button.new()
-	button.custom_minimum_size = Vector2(170, 116)
+	button.custom_minimum_size = Vector2(176, 132)
 	button.theme_type_variation = &"CardButton"
 	button.disabled = index > SaveData.unlocked_level
 	button.pressed.connect(_on_level_pressed.bind(index))
@@ -90,18 +90,20 @@ func _make_level_button(index: int) -> Button:
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_theme_constant_override("separation", 0)
 	button.add_child(box)
 
 	var number := Label.new()
 	number.text = str(index + 1)
 	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	number.add_theme_font_size_override("font_size", 28)
 	if button.disabled:
 		number.modulate = Color(1, 1, 1, 0.35)
 	box.add_child(number)
 
 	var feature := Label.new()   # what's new in this level
 	feature.text = LevelManager.LEVEL_FEATURES[index]
-	feature.add_theme_font_size_override("font_size", 16)
+	feature.add_theme_font_size_override("font_size", 18)
 	feature.add_theme_color_override("font_color", Color(0.72, 0.42, 0.04) if not button.disabled else Color(0.55, 0.5, 0.45))
 	feature.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	feature.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -124,14 +126,14 @@ func _make_level_button(index: int) -> Button:
 	for s in 3:
 		var star := TextureRect.new()
 		star.texture = star_full if s < earned else star_empty
-		star.custom_minimum_size = Vector2(24, 24)
+		star.custom_minimum_size = Vector2(20, 20)
 		star.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		star.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		star_row.add_child(star)
 	box.add_child(star_row)
 
 	var best := Label.new()
-	best.add_theme_font_size_override("font_size", 16)
+	best.add_theme_font_size_override("font_size", 18)
 	best.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	best.text = LevelManager.format_time(SaveData.best_times[index]) if SaveData.best_times.has(index) else "--"
 	box.add_child(best)

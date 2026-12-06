@@ -171,7 +171,7 @@ position = Vector2(1224, 16)
 
 [node name="Spikes1" parent="." instance=ExtResource("e_spk")]
 position = Vector2(1296, 64)
-count = 15
+count = 14
 
 [node name="Fplat4" parent="." instance=ExtResource("e_fp")]
 position = Vector2(1336, 4)

@@ -41,7 +41,7 @@ func _boss_warning(show_it: bool) -> void:
 		warning.name = "BossWarning"
 		warning.text = "BOSS LEVEL NEXT!\nMax out your character\nand skills first!"
 		warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		warning.add_theme_font_size_override("font_size", 16)
+		warning.add_theme_font_size_override("font_size", 18)
 		warning.add_theme_color_override("font_color", Color(1, 0.35, 0.3))
 		warning.add_theme_color_override("font_outline_color", Color(0.15, 0, 0))
 		warning.add_theme_constant_override("outline_size", 4)

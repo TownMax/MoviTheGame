@@ -17,6 +17,7 @@ Movi, a small knight, sets out to free his village from the Slime King's army, o
 - **20 levels in World 1 – Greenlands** (30 planned), from easy to long and hard:
   spike pits, crushers, closing spike walls, falling platforms, arrow traps, bats, hedgehogs
 - **Boss fight:** King Slime (5 hits, hops, calls for help)
+- **Hearts system:** a hit costs a heart; only losing the last heart sends you back to the checkpoint
 - **Story films:** a 15 s world intro, a 10 s pre-boss scene and a 20 s victory scene (all skippable)
 - **World map:** a swipeable carousel. Unlock new worlds by beating the boss or with coins.
   Sunnyvale Sands, Autumnwood and Frostpeak are coming soon.
@@ -62,7 +63,7 @@ docs/        build log and phase reports (how every feature works)
 ## Credits
 - **Game art & music:** [Brackeys](https://brackeysgames.itch.io/brackeys-platformer-bundle) platformer asset pack
 - **Touch controls:** [Kenney](https://kenney.nl) Mobile Controls (CC0)
-- **Font:** PixelOperator by Jayvee Enaguas (CC0)
+- **Font:** [Fredoka](https://github.com/hafontia/Fredoka-One) (SIL Open Font License, see `assets/fonts/Fredoka_OFL.txt`)
 - Extra sprites (sword swing, enemies, traps, world previews, heroes) made for this project
 - Built with [Godot Engine](https://godotengine.org)
 
