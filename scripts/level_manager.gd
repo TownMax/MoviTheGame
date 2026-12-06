@@ -59,7 +59,7 @@ func start_level(index: int, skip_intro := false) -> void:
 	if is_boss(index) and not skip_intro:
 		get_tree().change_scene_to_file(PRE_BOSS_CUTSCENE)  # it calls start_level(index, true)
 		return
-	lives = START_LIVES
+	lives = max_lives()
 	checkpoint = NO_CHECKPOINT
 	level_time = 0.0
 	get_tree().change_scene_to_file(LEVELS[index])
@@ -74,7 +74,7 @@ func restart_level() -> void:
 func start_tutorial() -> void:
 	in_tutorial = true
 	collected_coins.clear()
-	lives = START_LIVES
+	lives = max_lives()
 	checkpoint = NO_CHECKPOINT
 	level_time = 0.0
 	get_tree().change_scene_to_file(TUTORIAL)
@@ -112,7 +112,8 @@ func boss_defeated() -> void:
 
 # Hearts you can have: 3 + hearts bought in the shop (Part 3).
 func max_lives() -> int:
-	return START_LIVES + SaveData.bonus_hearts
+	var c: Dictionary = GameData.CHARACTERS.get(SaveData.selected_character, GameData.CHARACTERS["knight"])
+	return int(c.hearts) + SaveData.bonus_hearts
 
 func has_checkpoint() -> bool:
 	return checkpoint != NO_CHECKPOINT

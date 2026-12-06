@@ -220,6 +220,24 @@ theme_override_styles/disabled = SubResource("btn_d")
 theme_override_styles/focus = SubResource("btn_h")
 text = "WEAPONS"
 
+[node name="HeartTab" type="Button" parent="Frame/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.2, 0.02, 1)
+theme_override_constants/outline_size = 4
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("btn")
+theme_override_styles/hover = SubResource("btn_h")
+theme_override_styles/hover_pressed = SubResource("btn_p")
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_styles/pressed = SubResource("btn_p")
+theme_override_styles/disabled = SubResource("btn_d")
+theme_override_styles/focus = SubResource("btn_h")
+text = "HEARTS"
+
 [node name="Left" type="PanelContainer" parent="Frame"]
 layout_mode = 0
 offset_left = 96.0
@@ -498,3 +516,5 @@ text = "Total coins: 0"
 [connection signal="pressed" from="Frame/Tabs/WeaponTab" to="." method="_on_weapon_tab_pressed"]
 [connection signal="pressed" from="Frame/Bottom/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="Frame/Bottom/ActionButton" to="." method="_on_action_pressed"]
+[connection signal="pressed" from="Frame/Tabs/HeartTab" to="." method="_on_heart_tab_pressed"]
+[connection signal="pressed" from="Frame/Bottom/UpgradeButton" to="." method="_on_upgrade_pressed"]

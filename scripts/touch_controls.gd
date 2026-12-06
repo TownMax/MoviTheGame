@@ -6,3 +6,6 @@ extends CanvasLayer
 
 func _ready() -> void:
 	visible = show_on_pc or OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
+	# only show buttons that do something for the chosen character / weapons
+	$RightPad/Power.visible = SaveData.selected_character in ["rogue", "mage"]
+	$RightPad/Swap.visible = SaveData.equipped_weapons.size() > 1

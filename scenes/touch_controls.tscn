@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://bv78co3xwuc0p" path="res://assets/Touch_Controls/Sprites/Icons/Large (2×)/icon_jump.png" id="4_notdv"]
 [ext_resource type="Script" path="res://scripts/touch_controls.gd" id="tc_script"]
 [ext_resource type="Script" path="res://scripts/virtual_joystick.gd" id="joy"]
+[ext_resource type="Texture2D" path="res://assets/Touch_Controls/Sprites/Icons/Large (2×)/icon_fire.png" id="i_power"]
+[ext_resource type="Texture2D" path="res://assets/Touch_Controls/Sprites/Icons/Large (2×)/icon_arrow_rotate.png" id="i_swap"]
 [ext_resource type="Texture2D" path="res://assets/Touch_Controls/Sprites/Icons/Large (2×)/icon_sword.png" id="sword_icon"]
 
 [node name="TouchControls" type="CanvasLayer" unique_id=1648301788]
@@ -49,3 +51,23 @@ action = "attack"
 [node name="Sprite2D" type="Sprite2D" parent="RightPad/Attack"]
 position = Vector2(64, 64)
 texture = ExtResource("sword_icon")
+
+[node name="Power" type="TouchScreenButton" parent="RightPad"]
+position = Vector2(-200, -390)
+scale = Vector2(0.95, 0.95)
+texture_normal = ExtResource("3_6e4pk")
+action = "power"
+
+[node name="Sprite2D" type="Sprite2D" parent="RightPad/Power"]
+position = Vector2(64, 64)
+texture = ExtResource("i_power")
+
+[node name="Swap" type="TouchScreenButton" parent="RightPad"]
+position = Vector2(-380, -330)
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("3_6e4pk")
+action = "switch_weapon"
+
+[node name="Sprite2D" type="Sprite2D" parent="RightPad/Swap"]
+position = Vector2(64, 64)
+texture = ExtResource("i_swap")

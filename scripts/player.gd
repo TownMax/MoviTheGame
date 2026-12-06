@@ -25,6 +25,16 @@ var is_dead := false
 var attack_timer := 0.0   # cooldown left
 var attack_active := 0.0  # hit window left
 var attacking := false    # true while the swing animation plays
+# --- chosen character (Shop) ---
+var char_id := "knight"
+var speed_mult := 1.0
+var jump_mult := 1.0
+var power_timer := 0.0     # power cooldown
+var dashing := false       # Rogue: Shadow Dash (can't be hurt)
+var dash_time := 0.0
+var dash_dir := 1.0
+var weapon_index := 0
+const PROJECTILE := preload("res://scenes/player_projectile.tscn")
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var dust: CPUParticles2D = $Dust
@@ -32,6 +42,7 @@ var attacking := false    # true while the swing animation plays
 
 func _ready() -> void:
 	sprite.animation_finished.connect(_on_sprite_animation_finished)
+	_load_character()
 	# Came back after dying? Start at the last checkpoint.
 	if LevelManager.has_checkpoint():
 		global_position = LevelManager.checkpoint + Vector2(0, -16)
@@ -49,7 +60,10 @@ func _physics_process(delta: float) -> void:
 	_handle_jump(delta)
 	_handle_run(delta)
 	_handle_attack(delta)
+	_handle_power(delta)
 	move_and_slide()
+	if global_position.y > 900.0:
+		die()  # safety net: fell out of the world
 	_check_landing()
 	_update_animation()
 
@@ -65,6 +79,9 @@ func _apply_gravity(delta: float) -> void:
 			gravity *= FALL_GRAVITY
 		velocity += gravity * delta
 		velocity.y = minf(velocity.y, MAX_FALL_SPEED)
+		# Ranger: Glide - hold jump while falling to float
+		if char_id == "ranger" and velocity.y > 55.0 and Input.is_action_pressed("jump"):
+			velocity.y = 55.0
 
 func _handle_jump(delta: float) -> void:
 	buffer_timer -= delta
@@ -80,7 +97,7 @@ func _handle_jump(delta: float) -> void:
 		velocity.y *= JUMP_CUT
 
 func _jump(in_air: bool) -> void:
-	velocity.y = JUMP_VELOCITY
+	velocity.y = JUMP_VELOCITY * jump_mult
 	buffer_timer = 0.0
 	coyote_timer = 0.0
 	if in_air:
@@ -98,13 +115,20 @@ func _handle_run(delta: float) -> void:
 	var accel := ACCELERATION if is_on_floor() else AIR_ACCELERATION
 	if direction == 0.0 and is_on_floor():
 		accel = FRICTION
-	velocity.x = move_toward(velocity.x, direction * SPEED, accel * delta)
+	velocity.x = move_toward(velocity.x, direction * SPEED * speed_mult, accel * delta)
 	if direction != 0.0:
 		sprite.flip_h = direction < 0.0
 
 # ---------- Sword slash ----------
 func _handle_attack(delta: float) -> void:
 	attack_timer -= delta
+	if Input.is_action_just_pressed("switch_weapon") and SaveData.equipped_weapons.size() > 1:
+		weapon_index += 1
+		AudioManager.play_sfx("tap")
+		_show_weapon()
+	if Input.is_action_just_pressed("attack") and attack_timer <= 0.0 and current_weapon() != "sword":
+		_use_weapon(current_weapon())
+		return
 	if Input.is_action_just_pressed("attack") and attack_timer <= 0.0:
 		attack_timer = ATTACK_COOLDOWN
 		attack_active = ATTACK_ACTIVE
@@ -152,7 +176,7 @@ func bounce() -> void:
 
 # Called by anything that kills the player (killzones, enemies).
 func die() -> void:
-	if is_dead:
+	if is_dead or dashing:
 		return
 	is_dead = true
 	AudioManager.play_sfx("hurt")
@@ -168,3 +192,103 @@ func die() -> void:
 	await get_tree().create_timer(0.9, true, false, true).timeout
 	Engine.time_scale = 1.0
 	LevelManager.player_died()
+
+# ---------- Characters from the Shop ----------
+func _load_character() -> void:
+	char_id = SaveData.selected_character
+	var c: Dictionary = GameData.CHARACTERS.get(char_id, GameData.CHARACTERS["knight"])
+	var lvl: int = SaveData.character_levels.get(char_id, 0)
+	speed_mult = c.speed + c.per_level.speed * lvl
+	jump_mult = c.jump + c.per_level.jump * lvl
+	if char_id != "knight":   # same animations, recoloured sheets
+		var frames: SpriteFrames = sprite.sprite_frames.duplicate()
+		var sheet: Texture2D = load(c.sheet)
+		var attack_sheet: Texture2D = load(String(c.sheet).replace(".png", "_attack.png"))
+		for anim in frames.get_animation_names():
+			for i in frames.get_frame_count(anim):
+				var tex := frames.get_frame_texture(anim, i)
+				if tex is AtlasTexture:
+					var copy: AtlasTexture = tex.duplicate()
+					copy.atlas = attack_sheet if anim == "attack" else sheet
+					frames.set_frame(anim, i, copy, frames.get_frame_duration(anim, i))
+		sprite.sprite_frames = frames
+	_show_weapon.call_deferred()
+
+# Rogue: Shadow Dash.  Mage: Fire Burst.  (Knight: stomp, Ranger: glide = automatic)
+func _handle_power(delta: float) -> void:
+	power_timer -= delta
+	if dashing:
+		dash_time -= delta
+		velocity = Vector2(dash_dir * 340.0, 0.0)
+		if dash_time <= 0.0:
+			dashing = false
+			modulate.a = 1.0
+	if not Input.is_action_just_pressed("power") or power_timer > 0.0:
+		return
+	match char_id:
+		"rogue":
+			dashing = true
+			dash_time = 0.25
+			dash_dir = -1.0 if sprite.flip_h else 1.0
+			power_timer = 1.5
+			modulate.a = 0.45
+			AudioManager.play_sfx("slash")
+		"mage":
+			power_timer = 4.0
+			_area_damage(80.0, 80.0, Color(1, 0.55, 0.15))
+
+# Hurt every enemy close by (Fire Burst, Hammer).
+func _area_damage(width: float, height: float, color: Color) -> void:
+	for n in get_tree().current_scene.get_children():
+		if n.has_method("hurt") and n is Node2D:
+			var d: Vector2 = (n as Node2D).global_position - global_position
+			if absf(d.x) < width and absf(d.y) < height:
+				n.hurt()
+	var burst := CPUParticles2D.new()
+	burst.one_shot = true
+	burst.explosiveness = 1.0
+	burst.amount = 40
+	burst.lifetime = 0.5
+	burst.spread = 180.0
+	burst.initial_velocity_min = 120.0
+	burst.initial_velocity_max = 200.0
+	burst.gravity = Vector2.ZERO
+	burst.scale_amount_max = 3.0
+	burst.color = color
+	burst.global_position = global_position
+	get_parent().add_child(burst)
+	burst.emitting = true
+	burst.finished.connect(burst.queue_free)
+	var camera := get_node_or_null("Camera2D")
+	if camera and camera.has_method("shake"):
+		camera.shake(2.5, 0.25)
+	AudioManager.play_sfx("stomp")
+
+# ---------- Weapons from the Shop (switch with Q / L) ----------
+func current_weapon() -> String:
+	var eq: Array = SaveData.equipped_weapons
+	if eq.is_empty():
+		return "sword"
+	return eq[weapon_index % eq.size()]
+
+func _show_weapon() -> void:
+	var hud := get_tree().current_scene.get_node_or_null("HUD")
+	if hud and hud.has_method("set_weapon"):
+		hud.set_weapon(current_weapon())
+
+func _use_weapon(w: String) -> void:
+	attack_timer = GameData.WEAPONS[w].cooldown
+	attacking = true
+	sprite.play("attack")
+	var facing := -1.0 if sprite.flip_h else 1.0
+	match w:
+		"boomerang", "bow":
+			var p := PROJECTILE.instantiate()
+			p.mode = w
+			p.direction = facing
+			p.owner_player = self
+			p.global_position = global_position + Vector2(facing * 10.0, 2.0)
+			get_parent().add_child(p)
+			AudioManager.play_sfx("slash")
+		"hammer":
+			_area_damage(56.0, 28.0, Color(0.85, 0.75, 0.55))

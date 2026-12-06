@@ -5,6 +5,7 @@ extends RefCounted
 # stats are multipliers on the knight's base values (1.0 = same).
 
 const MAX_EQUIPPED_WEAPONS := 3
+const HEART_PRICES := [1500, 3000]   # heart containers: up to 2 extra hearts
 
 const CHARACTERS := {
 	"knight": {
