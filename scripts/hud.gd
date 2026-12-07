@@ -21,15 +21,34 @@ func _on_pause_button_pressed() -> void:
 
 # Small icon under the hearts showing the weapon in hand.
 func set_weapon(weapon: String) -> void:
-	var icon: TextureRect = get_node_or_null("WeaponIcon")
-	if icon == null:
-		icon = TextureRect.new()
-		icon.name = "WeaponIcon"
-		icon.position = Vector2(26, 128)
-		icon.custom_minimum_size = Vector2(36, 36)
-		icon.size = Vector2(36, 36)
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		add_child(icon)
-	icon.texture = load(GameData.WEAPONS[weapon].icon)
-	icon.visible = SaveData.equipped_weapons.size() > 1 or weapon != "sword"
+	var btn: Button = get_node_or_null("WeaponButton")
+	if btn == null:   # small wooden badge under the hearts: tap it to swap weapons
+		btn = Button.new()
+		btn.name = "WeaponButton"
+		btn.position = Vector2(20, 122)
+		btn.custom_minimum_size = Vector2(52, 52)
+		btn.size = Vector2(52, 52)
+		btn.focus_mode = Control.FOCUS_NONE
+		btn.theme_type_variation = &"CardButton"
+		btn.expand_icon = true
+		btn.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		btn.pressed.connect(_swap_weapon)
+		add_child(btn)
+		var tip := Label.new()
+		tip.name = "Tip"
+		tip.text = "SWAP"
+		tip.theme_type_variation = &"LightLabel"
+		tip.add_theme_font_size_override("font_size", 14)
+		tip.position = Vector2(6, 52)
+		btn.add_child(tip)
+	btn.icon = load(GameData.WEAPONS[weapon].icon)
+	var player := get_tree().current_scene.get_node_or_null("Player")
+	var count: int = player.weapons().size() if player and player.has_method("weapons") else SaveData.equipped_weapons.size()
+	btn.visible = count > 1
+	btn.get_node("Tip").visible = count > 1
+
+func _swap_weapon() -> void:
+	Input.action_press("switch_weapon")
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	Input.action_release("switch_weapon")

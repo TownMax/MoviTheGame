@@ -18,3 +18,8 @@ func _shoot() -> void:
 	arrow.direction = direction
 	arrow.position = position + Vector2(direction * 16, 0)
 	get_parent().add_child(arrow)
+
+# Movi never respawns next to anything in this group.
+func _enter_tree() -> void:
+	if not Engine.is_editor_hint():
+		add_to_group("hazard")

@@ -36,7 +36,8 @@ var dash_dir := 1.0
 var weapon_index := 0
 var ladders := 0          # ladders we're touching
 var invulnerable := false  # blinking after a hit
-var last_safe := Vector2.ZERO   # last solid ground (for pit falls)
+var safe_points: Array[Vector2] = []   # recent spots on wide, safe ground
+var safe_timer := 0.0
 var held: Sprite2D        # hammer / bow shown in hand
 var climbing := false
 const PROJECTILE := preload("res://scenes/player_projectile.tscn")
@@ -48,6 +49,7 @@ const PROJECTILE := preload("res://scenes/player_projectile.tscn")
 func _ready() -> void:
 	sprite.animation_finished.connect(_on_sprite_animation_finished)
 	_load_character()
+	safe_points.append(global_position)   # the start is safe
 	# Came back after dying? Start at the last checkpoint.
 	if LevelManager.has_checkpoint():
 		global_position = LevelManager.checkpoint + Vector2(0, -16)
@@ -71,9 +73,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	if global_position.y > 900.0:
 		fall_out()  # safety net: fell out of the world
-	# remember the last solid ground we stood on
-	if is_on_floor() and not climbing and get_slide_collision_count() > 0 and get_slide_collision(0).get_collider() is TileMapLayer:
-		last_safe = global_position
+	_track_safe(delta)
 	_check_landing()
 	_update_animation()
 
@@ -132,7 +132,7 @@ func _handle_run(delta: float) -> void:
 # ---------- Sword slash ----------
 func _handle_attack(delta: float) -> void:
 	attack_timer -= delta
-	if Input.is_action_just_pressed("switch_weapon") and SaveData.equipped_weapons.size() > 1:
+	if Input.is_action_just_pressed("switch_weapon") and weapons().size() > 1:
 		weapon_index += 1
 		AudioManager.play_sfx("tap")
 		_show_weapon()
@@ -216,13 +216,14 @@ func _take_hit() -> void:
 		camera.shake(3.0, 0.2)
 	invulnerable = true
 	dashing = false
-	if last_safe != Vector2.ZERO and global_position.y > last_safe.y + 36.0:
-		global_position = last_safe + Vector2(0, -4)   # fell in a pit: back on solid ground
+	var safe := _safe_point()
+	if safe != Vector2.INF and global_position.y > safe.y + 30.0:
+		global_position = safe        # in a pit / spike pit: back on wide, safe ground
 		velocity = Vector2.ZERO
 	else:
-		velocity = Vector2((1.0 if sprite.flip_h else -1.0) * 150.0, -170.0)   # knock-back
+		velocity = Vector2(_away_from_danger() * 160.0, -180.0)   # knocked AWAY from what hit us
 	var t := create_tween()
-	for i in 6:
+	for i in 8:
 		t.tween_property(sprite, "modulate:a", 0.25, 0.1)
 		t.tween_property(sprite, "modulate:a", 1.0, 0.1)
 	t.tween_callback(_end_invulnerable)
@@ -333,8 +334,11 @@ func _area_damage(width: float, height: float, color: Color) -> void:
 	AudioManager.play_sfx("stomp")
 
 # ---------- Weapons from the Shop (switch with Q / L) ----------
+func weapons() -> Array:
+	return ["sword", "bow"] if LevelManager.in_tutorial else SaveData.equipped_weapons
+
 func current_weapon() -> String:
-	var eq: Array = SaveData.equipped_weapons
+	var eq: Array = weapons()
 	if eq.is_empty():
 		return "sword"
 	return eq[weapon_index % eq.size()]
@@ -396,3 +400,60 @@ func _handle_climb() -> bool:
 	if is_on_floor() and velocity.y > 0.0:
 		climbing = false
 	return true
+
+# ---------- Safe respawn points ----------
+# A spot is remembered only after standing still-ish on it for a moment, with solid
+# ground about 2 blocks to BOTH sides (so never at a pit edge) and no danger nearby.
+func _track_safe(delta: float) -> void:
+	if is_on_floor() and not climbing and not invulnerable and _wide_ground() and not _near_hazard(global_position):
+		safe_timer += delta
+		if safe_timer >= 0.3:
+			safe_timer = 0.0
+			if safe_points.is_empty() or safe_points.back().distance_to(global_position) > 20.0:
+				safe_points.append(global_position)
+				if safe_points.size() > 8:
+					safe_points.pop_front()
+	else:
+		safe_timer = 0.0
+
+func _wide_ground() -> bool:
+	var space := get_world_2d().direct_space_state
+	for dx in [-40.0, -16.0, 16.0, 40.0]:
+		var from := global_position + Vector2(dx, 6.0)
+		var hit := space.intersect_ray(PhysicsRayQueryParameters2D.create(from, from + Vector2(0, 16), 1))
+		if hit.is_empty() or not hit.collider is TileMapLayer:
+			return false
+	return true
+
+func _hazard_distance(h: Node2D, pos: Vector2) -> float:
+	var half := 0.0
+	var hx := h.global_position.x
+	if "count" in h:   # a row of spikes
+		half = h.count * 8.0
+		hx += half
+	return Vector2(maxf(absf(hx - pos.x) - half, 0.0), absf(h.global_position.y - pos.y)).length()
+
+func _near_hazard(pos: Vector2, radius := 64.0) -> bool:
+	for h in get_tree().get_nodes_in_group("hazard"):
+		if h is Node2D and _hazard_distance(h, pos) < radius:
+			return true
+	return false
+
+# Newest remembered spot that is still clear of danger (enemies move!).
+func _safe_point() -> Vector2:
+	for i in range(safe_points.size() - 1, -1, -1):
+		if not _near_hazard(safe_points[i]):
+			return safe_points[i]
+	return safe_points[0] if not safe_points.is_empty() else Vector2.INF
+
+func _away_from_danger() -> float:
+	var best := INF
+	var dir := 1.0 if sprite.flip_h else -1.0
+	for h in get_tree().get_nodes_in_group("hazard"):
+		if h is Node2D:
+			var d := _hazard_distance(h, global_position)
+			if d < best:
+				best = d
+				var hx: float = h.global_position.x + (h.count * 8.0 if "count" in h else 0.0)
+				dir = 1.0 if global_position.x >= hx else -1.0
+	return dir

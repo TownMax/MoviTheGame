@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bjkwp61ueq7o5"]
 
+[ext_resource type="Script" path="res://scripts/fit_to_screen.gd" id="fit_s"]
 [ext_resource type="Script" path="res://scripts/settings_menu.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/Touch_Controls/Sprites/Icons/Large (2×)/icon_sound.png" id="i_sound"]
 [ext_resource type="Texture2D" path="res://assets/Touch_Controls/Sprites/Icons/Large (2×)/icon_music.png" id="i_music"]
@@ -764,6 +765,11 @@ theme_override_font_sizes/font_size = 40
 text = "SETTINGS"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+
+[node name="Fit" type="Node" parent="Board"]
+script = ExtResource("fit_s")
+followers = Array[NodePath]([NodePath("../../Sign")])
 
 [connection signal="value_changed" from="Board/VBox/Sliders/MasterSlider" to="." method="_on_master_slider_value_changed"]
 [connection signal="value_changed" from="Board/VBox/Sliders/MusicSlider" to="." method="_on_music_slider_value_changed"]

@@ -12,7 +12,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func _rest_pos() -> Vector2:
-	return Vector2(180, size.y - 170)
+	return Vector2(170, size.y - 150)
 
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
@@ -49,6 +49,7 @@ func _set_action(action: String, strength: float) -> void:
 func _draw() -> void:
 	var c := base if touch != -1 else _rest_pos()
 	draw_circle(c, radius, Color(1, 1, 1, 0.12))
-	draw_arc(c, radius, 0, TAU, 64, Color(0.25, 0.25, 0.3, 0.75), 8.0, true)
-	draw_circle(c + knob, 40.0, Color(0.3, 0.3, 0.35, 0.8))
-	draw_circle(c + knob, 32.0, Color(0.85, 0.85, 0.88, 0.85))
+	draw_arc(c, radius, 0, TAU, 64, Color(0.2, 0.35, 0.1, 0.8), 10.0, true)
+	draw_circle(c + knob, 40.0, Color(0.15, 0.3, 0.08, 0.85))
+	draw_circle(c + knob, 33.0, Color(0.45, 0.78, 0.2, 0.95) if touch != -1 else Color(0.85, 0.9, 0.82, 0.9))
+	draw_circle(c + knob + Vector2(-9, -10), 9.0, Color(1, 1, 1, 0.35))

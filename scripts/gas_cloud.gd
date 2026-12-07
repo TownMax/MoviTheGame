@@ -13,3 +13,8 @@ func _ready() -> void:
 func _on_body(b: Node2D) -> void:
 	if b.has_method("die"):
 		b.die()
+
+# Movi never respawns next to anything in this group.
+func _enter_tree() -> void:
+	if not Engine.is_editor_hint():
+		add_to_group("hazard")

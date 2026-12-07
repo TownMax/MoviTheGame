@@ -28,11 +28,12 @@ func _ready() -> void:
 # Places every card around the chosen one. animate = slide smoothly.
 func _layout(animate := true) -> void:
 	var center := Vector2(%Track.size.x / 2.0, %Track.size.y / 2.0)
+	var fit := minf(1.0, (%Track.size.y - 8.0) / CARD.y)   # short screens: smaller cards
 	for i in cards.size():
 		var card := cards[i]
 		var rel := i - index
-		var target_pos := center + Vector2(rel * SPACING + drag_offset, 0) - CARD / 2.0
-		var target_scale := Vector2.ONE * (1.0 if rel == 0 else 0.82)
+		var target_pos := center + Vector2(rel * SPACING * fit + drag_offset, 0) - CARD / 2.0
+		var target_scale := Vector2.ONE * (1.0 if rel == 0 else 0.82) * fit
 		var target_alpha := 1.0 if rel == 0 else (0.55 if absi(rel) == 1 else 0.0)
 		card.z_index = 10 - absi(rel)
 		if animate:

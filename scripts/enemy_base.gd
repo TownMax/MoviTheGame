@@ -55,6 +55,7 @@ func _on_damaged() -> void:
 
 func _die() -> void:
 	dead = true
+	remove_from_group("hazard")
 	AudioManager.play_sfx("stomp")
 	Settings.vibrate(60)
 	$Hitbox.set_deferred("monitoring", false)
@@ -63,3 +64,8 @@ func _die() -> void:
 	tween.tween_property(sprite, "scale", sprite.scale * Vector2(1.5, 0.3), 0.08)
 	tween.tween_property(sprite, "modulate:a", 0.0, 0.3)
 	tween.tween_callback(queue_free)
+
+# Movi never respawns next to anything in this group.
+func _enter_tree() -> void:
+	if not Engine.is_editor_hint():
+		add_to_group("hazard")

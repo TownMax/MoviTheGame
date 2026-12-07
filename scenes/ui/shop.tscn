@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/fit_to_screen.gd" id="fit_s"]
 [ext_resource type="Script" path="res://scripts/shop.gd" id="1"]
 [ext_resource type="Theme" path="res://assets/ui_theme.tres" id="2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/padlock.png" id="3"]
@@ -509,6 +510,10 @@ offset_right = 1056.0
 offset_bottom = 148.0
 horizontal_alignment = 2
 text = "Total coins: 0"
+
+
+[node name="Fit" type="Node" parent="Frame"]
+script = ExtResource("fit_s")
 
 [connection signal="pressed" from="Frame/Left/Stage/Prev" to="." method="_on_prev_pressed"]
 [connection signal="pressed" from="Frame/Left/Stage/Next" to="." method="_on_next_pressed"]

@@ -28,3 +28,8 @@ func _start_loop(start: Vector2, dir: Vector2) -> void:
 func _on_kill_area_body_entered(body: Node2D) -> void:
 	if body.has_method("die"):
 		body.die()
+
+# Movi never respawns next to anything in this group.
+func _enter_tree() -> void:
+	if not Engine.is_editor_hint():
+		add_to_group("hazard")

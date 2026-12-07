@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/fit_to_screen.gd" id="fit_s"]
 [ext_resource type="Script" path="res://scripts/level_select.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu_background.tscn" id="bg"]
 [ext_resource type="Texture2D" path="res://assets/sprites/star.png" id="star"]
@@ -79,5 +80,9 @@ custom_minimum_size = Vector2(220, 56)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Back"
+
+
+[node name="Fit" type="Node" parent="Panel"]
+script = ExtResource("fit_s")
 
 [connection signal="pressed" from="Panel/VBox/BackButton" to="." method="_on_back_button_pressed"]

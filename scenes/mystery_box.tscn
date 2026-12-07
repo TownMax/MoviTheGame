@@ -7,7 +7,7 @@
 size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="bump"]
-size = Vector2(12, 4)
+size = Vector2(14, 10)
 
 [node name="MysteryBox" type="StaticBody2D"]
 script = ExtResource("1")
@@ -25,5 +25,5 @@ collision_layer = 4
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bump"]
-position = Vector2(0, 10)
+position = Vector2(0, 12)
 shape = SubResource("bump")

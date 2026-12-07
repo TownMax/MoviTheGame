@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/fit_to_screen.gd" id="fit_s"]
 [ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="settings"]
 
@@ -63,6 +64,10 @@ text = "Menu"
 
 [node name="SettingsMenu" parent="." instance=ExtResource("settings")]
 visible = false
+
+
+[node name="Fit" type="Node" parent="Panel"]
+script = ExtResource("fit_s")
 
 [connection signal="pressed" from="Panel/VBox/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="Panel/VBox/RestartButton" to="." method="_on_restart_button_pressed"]

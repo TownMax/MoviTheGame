@@ -7,6 +7,7 @@ var fullscreen := false
 var vibration := true
 
 func _ready() -> void:
+	apply_ui_scale.call_deferred()
 	var config := ConfigFile.new()
 	if config.load(PATH) == OK:
 		for bus in volumes:
@@ -48,8 +49,34 @@ func set_vibration(on: bool) -> void:
 	vibration = on
 	save()
 
+# Any touch device: phone/tablet apps AND phone/tablet browsers.
 func is_phone() -> bool:
-	return OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
+	if device_override != "":
+		return device_override != "pc"
+	return OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios") \
+		or (OS.has_feature("web") and DisplayServer.is_touchscreen_available())
+
+var device_override := ""   # "phone" / "tablet" / "pc" - for testing
+var ui_factor := 1.0
+
+# "phone", "tablet" or "pc", from the real screen size.
+func device_kind() -> String:
+	if device_override != "":
+		return device_override
+	if not is_phone():
+		return "pc"
+	var short_side := 0.0   # in phone "dp" units (a phone is < 600)
+	if OS.has_feature("web"):
+		short_side = float(JavaScriptBridge.eval("Math.min(screen.width, screen.height)", true))
+	else:
+		var size := DisplayServer.screen_get_size()
+		short_side = minf(size.x, size.y) / maxf(DisplayServer.screen_get_dpi(), 1.0) * 160.0
+	return "phone" if short_side < 600.0 else "tablet"
+
+# Small screens get everything bigger: world, HUD, buttons, menus.
+func apply_ui_scale() -> void:
+	ui_factor = {"phone": 1.4, "tablet": 1.18}.get(device_kind(), 1.0)
+	get_tree().root.content_scale_factor = ui_factor
 
 # Buzz the phone (does nothing on PC, or if vibration is switched off).
 func vibrate(milliseconds: int) -> void:

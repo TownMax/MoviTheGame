@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/fit_to_screen.gd" id="fit_s"]
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu_background.tscn" id="bg"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="settings"]
@@ -455,6 +456,11 @@ text = "v0.6"
 [node name="SettingsMenu" parent="." instance=ExtResource("settings")]
 visible = false
 layout_mode = 1
+
+
+[node name="Fit" type="Node" parent="Buttons"]
+script = ExtResource("fit_s")
+followers = Array[NodePath]([NodePath("../../ButtonBar")])
 
 [connection signal="pressed" from="Buttons/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Buttons/LevelsButton" to="." method="_on_levels_button_pressed"]

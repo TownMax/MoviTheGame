@@ -25,3 +25,8 @@ func _resize() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("die"):
 		body.die()
+
+# Movi never respawns next to anything in this group.
+func _enter_tree() -> void:
+	if not Engine.is_editor_hint():
+		add_to_group("hazard")

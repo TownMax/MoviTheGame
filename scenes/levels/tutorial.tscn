@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/mystery_box.tscn" id="tut_box"]
 [ext_resource type="TileSet" uid="uid://bowisgduavlfk" path="res://assets/world_tileset.tres" id="1_j81xe"]
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="2_qvykx"]
 [ext_resource type="PackedScene" uid="uid://dhq0pa6na6p7k" path="res://scenes/killzone.tscn" id="4_hq32h"]
@@ -113,19 +114,19 @@ position = Vector2(1608, 8)
 [node name="Hint1" parent="Hints" instance=ExtResource("hz_1")]
 position = Vector2(-144, 16)
 pc_text = "Move with A and D (or the arrow keys)"
-phone_text = "Hold the left / right buttons to move"
+phone_text = "Push the joystick left or right to move"
 size = Vector2(224, 160)
 
 [node name="Hint2" parent="Hints" instance=ExtResource("hz_1")]
 position = Vector2(144, 16)
 pc_text = "Press SPACE to jump over the gap"
-phone_text = "Tap the jump button to jump over the gap"
+phone_text = "Tap the green jump button to jump over the gap"
 size = Vector2(96, 160)
 
 [node name="Hint3" parent="Hints" instance=ExtResource("hz_1")]
 position = Vector2(304, 16)
 pc_text = "Hold SPACE longer to jump higher"
-phone_text = "Hold the jump button longer to jump higher"
+phone_text = "Hold the green jump button longer to jump higher"
 size = Vector2(96, 160)
 
 [node name="Hint4" parent="Hints" instance=ExtResource("hz_1")]
@@ -136,7 +137,7 @@ size = Vector2(96, 160)
 
 [node name="Hint5" parent="Hints" instance=ExtResource("hz_1")]
 position = Vector2(688, 16)
-pc_text = "Grab every coin - it earns you a star!"
+pc_text = "Grab every coin - and hit the ? box from below 3 times for a prize!"
 phone_text = ""
 size = Vector2(96, 160)
 
@@ -149,24 +150,24 @@ size = Vector2(144, 160)
 [node name="Hint7" parent="Hints" instance=ExtResource("hz_1")]
 position = Vector2(960, 16)
 pc_text = "Press J (or X) to swing your sword!"
-phone_text = "Tap the sword button to swing your sword!"
-size = Vector2(160, 160)
+phone_text = "Tap the orange sword button to swing your sword!"
+size = Vector2(96, 160)
 
 [node name="Hint8" parent="Hints" instance=ExtResource("hz_1")]
 position = Vector2(1152, 16)
-pc_text = "Spikes are deadly - jump over them!"
+pc_text = "Spikes cost a heart - jump over them!"
 phone_text = ""
 size = Vector2(80, 160)
 
 [node name="Hint9" parent="Hints" instance=ExtResource("hz_1")]
 position = Vector2(1296, 16)
-pc_text = "Crushers slam down. Wait, then dash under!"
+pc_text = "Crushers slam down. Wait, then run under!"
 phone_text = ""
 size = Vector2(64, 160)
 
 [node name="Hint10" parent="Hints" instance=ExtResource("hz_1")]
 position = Vector2(1424, 16)
-pc_text = "Touch a flag to save your progress"
+pc_text = "Touch a flag: lose all your hearts and you restart here"
 phone_text = ""
 size = Vector2(64, 160)
 
@@ -214,3 +215,12 @@ rise_time = 1.2
 
 [node name="Checkpoint" parent="." instance=ExtResource("cp_1")]
 position = Vector2(1496, 16)
+
+[node name="MysteryBox" parent="." instance=ExtResource("tut_box")]
+position = Vector2(744, -24)
+
+[node name="HintSwap" parent="Hints" instance=ExtResource("hz_1")]
+position = Vector2(1056, 16)
+pc_text = "Press Q to swap to the bow, then J to shoot!"
+phone_text = "Tap the weapon icon under your hearts to swap to the bow, then shoot!"
+size = Vector2(96, 160)

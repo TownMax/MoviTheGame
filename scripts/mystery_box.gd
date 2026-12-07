@@ -10,6 +10,22 @@ var opened := false
 
 func _ready() -> void:
 	$Bump.body_entered.connect(_on_bump)
+	# gentle float so players see it's special
+	var bob := create_tween().set_loops()
+	bob.tween_property($Sprite2D, "offset:y", -1.5, 0.7).set_trans(Tween.TRANS_SINE)
+	bob.tween_property($Sprite2D, "offset:y", 1.0, 0.7).set_trans(Tween.TRANS_SINE)
+	var sparkle := CPUParticles2D.new()
+	sparkle.amount = 3
+	sparkle.lifetime = 1.2
+	sparkle.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	sparkle.emission_rect_extents = Vector2(9, 9)
+	sparkle.gravity = Vector2(0, -10)
+	sparkle.initial_velocity_max = 4.0
+	sparkle.scale_amount_min = 1.0
+	sparkle.scale_amount_max = 2.0
+	sparkle.color = Color(1, 0.95, 0.6, 0.9)
+	sparkle.name = "Sparkle"
+	add_child(sparkle)
 
 func _process(delta: float) -> void:
 	cooldown -= delta
@@ -27,10 +43,14 @@ func hurt() -> void:
 	var spr: Sprite2D = $Sprite2D
 	var t := create_tween()
 	t.tween_property(spr, "modulate", Color(2.2, 2.2, 2.2), 0.04)          # white flash
-	t.parallel().tween_property(spr, "scale", Vector2(1.25, 0.8), 0.06)     # squash
-	for i in 3:                                                           # shake
-		t.tween_property(spr, "position", Vector2(2, -3), 0.03)
-		t.tween_property(spr, "position", Vector2(-2, -1), 0.03)
+	t.parallel().tween_property(spr, "position", Vector2(0, -7), 0.06)      # pops up
+	t.parallel().tween_property(spr, "scale", Vector2(1.3, 0.75), 0.06)     # squash
+	for i in 4:                                                           # shake + wobble
+		t.tween_property(spr, "position", Vector2(3, -4), 0.03)
+		t.parallel().tween_property(spr, "rotation", 0.15, 0.03)
+		t.tween_property(spr, "position", Vector2(-3, -2), 0.03)
+		t.parallel().tween_property(spr, "rotation", -0.15, 0.03)
+	t.tween_property(spr, "rotation", 0.0, 0.03)
 	t.tween_property(spr, "position", Vector2.ZERO, 0.03)
 	t.parallel().tween_property(spr, "scale", Vector2.ONE, 0.08)
 	t.parallel().tween_property(spr, "modulate", Color.WHITE, 0.08)
@@ -51,6 +71,7 @@ func _burst() -> void:
 	_puff(Color.WHITE, 14, 150.0, coin)
 	_puff(Color(0.7, 0.45, 0.2), 16, 130.0)      # wooden bits
 	$Sprite2D.hide()
+	$Sparkle.emitting = false
 	$CollisionShape2D.set_deferred("disabled", true)
 	var label := Label.new()
 	label.text = "+%d coins" % prize
