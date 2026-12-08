@@ -53,3 +53,19 @@ func _draw() -> void:
 	draw_circle(c + knob, 40.0, Color(0.15, 0.3, 0.08, 0.85))
 	draw_circle(c + knob, 33.0, Color(0.45, 0.78, 0.2, 0.95) if touch != -1 else Color(0.85, 0.9, 0.82, 0.9))
 	draw_circle(c + knob + Vector2(-9, -10), 9.0, Color(1, 1, 1, 0.35))
+
+# Let go of everything when the joystick disappears or the game pauses
+# (level complete, new level, pause menu, films) - otherwise Movi keeps walking.
+func _release_all() -> void:
+	touch = -1
+	knob = Vector2.ZERO
+	for a in ["move_left", "move_right", "move_up", "move_down"]:
+		Input.action_release(a)
+	queue_redraw()
+
+func _exit_tree() -> void:
+	_release_all()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED or what == NOTIFICATION_VISIBILITY_CHANGED:
+		_release_all()

@@ -146,7 +146,7 @@ position = Vector2(960, 4)
 position = Vector2(984, 4)
 
 [node name="Killzone" parent="." unique_id=1876105720 instance=ExtResource("4_hq32h")]
-position = Vector2(57, 36)
+position = Vector2(57, 150)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1264136811]
 scale = Vector2(32.36, 1)

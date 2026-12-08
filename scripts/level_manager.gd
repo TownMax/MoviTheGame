@@ -62,7 +62,15 @@ var in_tutorial := false
 var collected_coins: Array[String] = []  # coins taken this attempt (kept across deaths)
 
 # A fresh attempt at a level: full lives, no checkpoint, timer at zero.
+# Fresh start for every level: nothing held, normal speed, not paused.
+func reset_inputs() -> void:
+	for a in ["move_left", "move_right", "move_up", "move_down", "jump", "attack", "power", "switch_weapon"]:
+		Input.action_release(a)
+	Engine.time_scale = 1.0
+	get_tree().paused = false
+
 func start_level(index: int, skip_intro := false) -> void:
+	reset_inputs()
 	in_tutorial = false
 	collected_coins.clear()
 	current_level = index
@@ -93,6 +101,7 @@ func restart_level() -> void:
 
 # The tutorial lives outside LEVELS, so level numbers don't shift.
 func start_tutorial() -> void:
+	reset_inputs()
 	in_tutorial = true
 	collected_coins.clear()
 	lives = max_lives()

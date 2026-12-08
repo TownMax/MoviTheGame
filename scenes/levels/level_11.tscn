@@ -268,3 +268,9 @@ position = Vector2(1864, -24)
 
 [node name="Pslime1" parent="." instance=ExtResource("e_ps")]
 position = Vector2(1928, 5)
+
+[node name="HintDouble" parent="." instance=ExtResource("e_hz")]
+position = Vector2(560, 16)
+pc_text = "Big jump! Press SPACE again in mid-air to double jump"
+phone_text = "Big jump! Tap jump again in mid-air to double jump"
+size = Vector2(80, 160)

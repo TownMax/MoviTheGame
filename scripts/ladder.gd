@@ -15,6 +15,7 @@ func _ready() -> void:
 func _on_enter(b: Node2D) -> void:
 	if "ladders" in b:
 		b.ladders += 1
+		b.current_ladder = self
 
 func _on_exit(b: Node2D) -> void:
 	if "ladders" in b:
@@ -28,3 +29,10 @@ func _resize() -> void:
 	shape.size = Vector2(10, 16 * height)
 	$CollisionShape2D.shape = shape
 	$CollisionShape2D.position = Vector2(7, 8 * height)
+
+func _enter_tree() -> void:
+	if not Engine.is_editor_hint():
+		add_to_group("ladder")
+
+func center_x() -> float:
+	return global_position.x + 7.0

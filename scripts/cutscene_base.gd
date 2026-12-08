@@ -49,6 +49,14 @@ func setup(sky_top: Color, sky_bottom: Color) -> void:
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	caption.add_theme_font_size_override("font_size", 26)
 	caption_box.add_child(caption)
+	if Settings.ui_factor > 1.0:   # phones / tablets: slim strip at the very bottom
+		caption_box.offset_top = -70
+		caption_box.offset_bottom = -8
+		caption_box.offset_left = -330
+		caption_box.offset_right = 330
+		caption.add_theme_font_size_override("font_size", 18)
+		cam.offset = Vector2(0, 22)   # lift the scene so characters sit above the subtitle
+		cam.zoom = Vector2(2.3, 2.3)
 	var skip := Button.new()
 	skip.text = "Skip >"
 	skip.focus_mode = Control.FOCUS_NONE

@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/hint_zone.tscn" id="hz_dbl"]
 [ext_resource type="TileSet" uid="uid://bowisgduavlfk" path="res://assets/world_tileset.tres" id="1_j81xe"]
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="2_qvykx"]
 [ext_resource type="PackedScene" uid="uid://dhq0pa6na6p7k" path="res://scenes/killzone.tscn" id="4_hq32h"]
@@ -240,3 +241,9 @@ position = Vector2(2904, 4)
 
 [node name="Coin5" parent="coins" instance=ExtResource("e_coin")]
 position = Vector2(2920, 4)
+
+[node name="HintDouble" parent="." instance=ExtResource("hz_dbl")]
+position = Vector2(1056, 16)
+pc_text = "Big jump! Press SPACE again in mid-air to double jump"
+phone_text = "Big jump! Tap jump again in mid-air to double jump"
+size = Vector2(80, 160)

@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://yicge48108e0"]
 
+[ext_resource type="PackedScene" path="res://scenes/hint_zone.tscn" id="hz_dbl"]
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="TileSet" uid="uid://bowisgduavlfk" path="res://assets/world_tileset.tres" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://cpsebg2lxc8ax" path="res://scenes/coin.tscn" id="3_lnu2h"]
@@ -141,7 +142,7 @@ position = Vector2(263, -51)
 position = Vector2(280, -50)
 
 [node name="Killzone" parent="." unique_id=1876105720 instance=ExtResource("4_lbhrr")]
-position = Vector2(57, 36)
+position = Vector2(57, 150)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1264136811]
 scale = Vector2(32.36, 1)
@@ -173,3 +174,9 @@ position = Vector2(440, -8)
 [node name="PauseMenu" parent="." unique_id=633765409 instance=ExtResource("pm_1")]
 
 [node name="GameOver" parent="." unique_id=875821080 instance=ExtResource("go_1")]
+
+[node name="HintDouble" parent="." instance=ExtResource("hz_dbl")]
+position = Vector2(112, 0)
+pc_text = "Big jump! Press SPACE again in mid-air to double jump"
+phone_text = "Big jump! Tap jump again in mid-air to double jump"
+size = Vector2(80, 160)

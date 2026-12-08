@@ -40,6 +40,9 @@ var safe_points: Array[Vector2] = []   # recent spots on wide, safe ground
 var safe_timer := 0.0
 var held: Sprite2D        # hammer / bow shown in hand
 var climbing := false
+var climb_dir := 0.0
+var current_ladder: Node2D
+var last_ground := Vector2.INF   # where we last stood on solid tiles
 const PROJECTILE := preload("res://scenes/player_projectile.tscn")
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -49,6 +52,7 @@ const PROJECTILE := preload("res://scenes/player_projectile.tscn")
 func _ready() -> void:
 	sprite.animation_finished.connect(_on_sprite_animation_finished)
 	_load_character()
+	LevelManager.reset_inputs()   # after a respawn too
 	safe_points.append(global_position)   # the start is safe
 	# Came back after dying? Start at the last checkpoint.
 	if LevelManager.has_checkpoint():
@@ -74,6 +78,8 @@ func _physics_process(delta: float) -> void:
 	if global_position.y > 900.0:
 		fall_out()  # safety net: fell out of the world
 	_track_safe(delta)
+	if is_on_floor() and not climbing and _surface_below(global_position) != INF:
+		last_ground = global_position
 	_check_landing()
 	_update_animation()
 
@@ -199,9 +205,12 @@ func fall_out() -> void:
 		return
 	if LevelManager.in_tutorial or LevelManager.lives > 1:
 		invulnerable = false
+		force_respawn = true
 		_take_hit()
 	else:
 		_final_death()
+
+var force_respawn := false
 
 func _take_hit() -> void:
 	if not LevelManager.in_tutorial:
@@ -216,9 +225,10 @@ func _take_hit() -> void:
 		camera.shake(3.0, 0.2)
 	invulnerable = true
 	dashing = false
-	var safe := _safe_point()
-	if safe != Vector2.INF and global_position.y > safe.y + 30.0:
-		global_position = safe        # in a pit / spike pit: back on wide, safe ground
+	var ref := last_ground if last_ground != Vector2.INF else _safe_point()
+	if force_respawn or (ref != Vector2.INF and global_position.y > ref.y + 30.0):
+		force_respawn = false
+		global_position = _edge_respawn()   # fell in a ditch: back at its edge
 		velocity = Vector2.ZERO
 	else:
 		velocity = Vector2(_away_from_danger() * 160.0, -180.0)   # knocked AWAY from what hit us
@@ -380,26 +390,61 @@ func _use_weapon(w: String) -> void:
 
 # ---------- Ladders: up/down (W/S, arrows, joystick) to climb, jump to let go ----------
 func _handle_climb() -> bool:
+	var up := Input.get_action_strength("move_up") > 0.35
+	var down := Input.get_action_strength("move_down") > 0.35
 	if ladders <= 0:
+		if climbing and climb_dir < 0.0:
+			_top_out()             # climbed past the top: step onto the ledge
 		climbing = false
+		if down and is_on_floor():
+			_grab_ladder_below()   # standing next to a ladder top: climb down
 		return false
-	if not climbing and (Input.get_action_strength("move_up") > 0.5 or (Input.get_action_strength("move_down") > 0.5 and not is_on_floor())):
+	if not climbing and (up or (down and not is_on_floor())):
 		climbing = true
+		if current_ladder:
+			global_position.x = current_ladder.center_x()
 	if not climbing:
 		return false
 	if Input.is_action_just_pressed("jump"):
 		climbing = false
 		_jump(false)
 		return false
-	velocity.y = Input.get_axis("move_up", "move_down") * 90.0
-	velocity.x = Input.get_axis("move_left", "move_right") * 60.0
+	climb_dir = -1.0 if up else (1.0 if down else 0.0)
+	velocity.y = climb_dir * 95.0
+	velocity.x = 0.0 if climb_dir != 0.0 else Input.get_axis("move_left", "move_right") * 60.0
 	jumps_left = MAX_JUMPS
 	move_and_slide()
 	if sprite.animation != "idle":
 		sprite.play("idle")
-	if is_on_floor() and velocity.y > 0.0:
-		climbing = false
+	if is_on_floor() and climb_dir > 0.0:
+		climbing = false   # reached the bottom
 	return true
+
+# At the top of a ladder: land on whichever side has ground.
+func _top_out() -> void:
+	if current_ladder == null:
+		return
+	var space := get_world_2d().direct_space_state
+	for side in [1.0, -1.0] if not sprite.flip_h else [-1.0, 1.0]:
+		var from := Vector2(current_ladder.center_x() + side * 18.0, global_position.y - 8.0)
+		var hit := space.intersect_ray(PhysicsRayQueryParameters2D.create(from, from + Vector2(0, 40), 1))
+		if not hit.is_empty():
+			global_position = Vector2(from.x, hit.position.y - 13.0)
+			velocity = Vector2.ZERO
+			return
+
+# Pressing down at a ledge next to a ladder grabs it (no more falling past it).
+func _grab_ladder_below() -> void:
+	var feet := global_position.y + 12.0
+	for l in get_tree().get_nodes_in_group("ladder"):
+		var lx: float = l.center_x()
+		if absf(lx - global_position.x) < 26.0 and l.global_position.y >= feet - 20.0 and l.global_position.y <= feet + 8.0:
+			global_position = Vector2(lx, l.global_position.y + 14.0)
+			climbing = true
+			climb_dir = 1.0
+			current_ladder = l
+			velocity = Vector2.ZERO
+			return
 
 # ---------- Safe respawn points ----------
 # A spot is remembered only after standing still-ish on it for a moment, with solid
@@ -457,3 +502,24 @@ func _away_from_danger() -> float:
 				var hx: float = h.global_position.x + (h.count * 8.0 if "count" in h else 0.0)
 				dir = 1.0 if global_position.x >= hx else -1.0
 	return dir
+
+# Solid tile directly under this point's centre (not just a corner)? Returns its top y.
+func _surface_below(pos: Vector2) -> float:
+	var from := pos + Vector2(0, -6)
+	var hit := get_world_2d().direct_space_state.intersect_ray(PhysicsRayQueryParameters2D.create(from, from + Vector2(0, 30), 1))
+	if hit.is_empty() or not hit.collider is TileMapLayer:
+		return INF
+	return hit.position.y
+
+# The edge we jumped/fell from, moved one tile back from the drop, if it's solid and
+# not next to danger; otherwise the newest safe spot.
+func _edge_respawn() -> Vector2:
+	if last_ground != Vector2.INF:
+		var away := -1.0 if global_position.x > last_ground.x else 1.0
+		for back in [16.0, 28.0, 40.0]:
+			var p := last_ground + Vector2(away * back, 0)
+			var top := _surface_below(p)
+			if top != INF and not _near_hazard(p, 28.0):
+				return Vector2(p.x, top - 13.0)
+	var safe := _safe_point()
+	return safe if safe != Vector2.INF else global_position

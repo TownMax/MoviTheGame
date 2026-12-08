@@ -207,3 +207,9 @@ position = Vector2(1608, 5)
 [node name="Bat8" parent="." instance=ExtResource("e_bat")]
 position = Vector2(1656, -16)
 range_x = 48
+
+[node name="HintDouble" parent="." instance=ExtResource("e_hz")]
+position = Vector2(256, 16)
+pc_text = "Big jump! Press SPACE again in mid-air to double jump"
+phone_text = "Big jump! Tap jump again in mid-air to double jump"
+size = Vector2(80, 160)

@@ -256,3 +256,9 @@ position = Vector2(2024, -108)
 
 [node name="Box3" parent="." instance=ExtResource("e_box")]
 position = Vector2(2024, -136)
+
+[node name="HintDouble" parent="." instance=ExtResource("e_hz")]
+position = Vector2(288, 16)
+pc_text = "Big jump! Press SPACE again in mid-air to double jump"
+phone_text = "Big jump! Tap jump again in mid-air to double jump"
+size = Vector2(80, 160)
