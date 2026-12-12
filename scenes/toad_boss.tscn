@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cjbipis0lvqr7"]
 
-[ext_resource type="Script" path="res://scripts/toad_boss.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/toad.png" id="2"]
-[ext_resource type="Theme" path="res://assets/ui_theme.tres" id="3"]
+[ext_resource type="Script" uid="uid://dl8vrpl114shc" path="res://scripts/toad_boss.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c3plngx7xa1" path="res://assets/sprites/toad.png" id="2"]
+[ext_resource type="Theme" uid="uid://7728rv6r3qiq" path="res://assets/ui_theme.tres" id="3"]
 
 [sub_resource type="AtlasTexture" id="f0"]
 atlas = ExtResource("2")
@@ -21,7 +21,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("f1")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 0.0
 }]
@@ -32,35 +32,35 @@ size = Vector2(72, 40)
 [sub_resource type="RectangleShape2D" id="stomp"]
 size = Vector2(84, 20)
 
-[node name="ToadBoss" type="Node2D"]
+[node name="ToadBoss" type="Node2D" unique_id=520974031]
 script = ExtResource("1")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1491169584]
 position = Vector2(0, -33)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("frames")
 autoplay = "default"
 speed_scale = 0.0
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=653085179]
 collision_layer = 4
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=583303002]
 position = Vector2(0, -22)
 shape = SubResource("hit")
 
-[node name="StompZone" type="Area2D" parent="."]
+[node name="StompZone" type="Area2D" parent="." unique_id=256231526]
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StompZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StompZone" unique_id=7252537]
 position = Vector2(0, -50)
 shape = SubResource("stomp")
 
-[node name="BossBar" type="CanvasLayer" parent="."]
+[node name="BossBar" type="CanvasLayer" parent="." unique_id=1417761321]
 
-[node name="VBox" type="VBoxContainer" parent="BossBar"]
+[node name="VBox" type="VBoxContainer" parent="BossBar" unique_id=1962178543]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -71,7 +71,7 @@ offset_bottom = 134.0
 grow_horizontal = 2
 theme = ExtResource("3")
 
-[node name="Name" type="Label" parent="BossBar/VBox"]
+[node name="Name" type="Label" parent="BossBar/VBox" unique_id=1737111020]
 layout_mode = 2
 theme_type_variation = &"LightLabel"
 theme_override_colors/font_color = Color(0.8, 0.5, 1, 1)
@@ -79,7 +79,7 @@ theme_override_font_sizes/font_size = 24
 text = "TOAD BARON"
 horizontal_alignment = 1
 
-[node name="HealthBar" type="ProgressBar" parent="BossBar/VBox"]
+[node name="HealthBar" type="ProgressBar" parent="BossBar/VBox" unique_id=1465881092]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 22)
 layout_mode = 2

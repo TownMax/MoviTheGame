@@ -3,61 +3,16 @@
 [ext_resource type="TileSet" uid="uid://bowisgduavlfk" path="res://assets/world_tileset.tres" id="1_j81xe"]
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="2_qvykx"]
 [ext_resource type="PackedScene" uid="uid://dhq0pa6na6p7k" path="res://scenes/killzone.tscn" id="4_hq32h"]
-[ext_resource type="PackedScene" uid="uid://cgqpg3bl07ghk" path="res://scenes/platform.tscn" id="5_a381f"]
-[ext_resource type="PackedScene" uid="uid://dg4n7tp4d7q1y" path="res://scenes/slime.tscn" id="6_g1ai2"]
 [ext_resource type="Script" uid="uid://duj0falcbfd1q" path="res://scripts/game_manager.gd" id="7_fwulr"]
 [ext_resource type="PackedScene" uid="uid://gbb2jmdreuxe" path="res://scenes/touch_controls.tscn" id="8_i403b"]
-
-[ext_resource type="LabelSettings" path="res://assets/label_settings.tres" id="ls_1"]
-
-[ext_resource type="PackedScene" path="res://scenes/goal.tscn" id="goal_1"]
-
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud_1"]
-
-[ext_resource type="PackedScene" path="res://scenes/ui/level_complete.tscn" id="lc_1"]
-[ext_resource type="Script" path="res://scripts/level_camera.gd" id="cam_1"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pm_1"]
+[ext_resource type="Script" uid="uid://bg4m561hqgby1" path="res://scripts/level_camera.gd" id="cam_1"]
+[ext_resource type="PackedScene" uid="uid://bw0wktmkkte30" path="res://scenes/goal.tscn" id="goal_1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/game_over.tscn" id="go_1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud_1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_complete.tscn" id="lc_1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pm_1"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_j4x60"]
-
-[sub_resource type="Animation" id="Animation_iywne"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(167, -2)]
-}
-
-[sub_resource type="Animation" id="Animation_p57ef"]
-resource_name = "move"
-length = 3.0
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(167, -2), Vector2(199, -2)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_u5sy4"]
-_data = {
-&"RESET": SubResource("Animation_iywne"),
-&"move": SubResource("Animation_p57ef")
-}
 
 [node name="game" type="Node2D" unique_id=1777057774]
 
@@ -71,9 +26,9 @@ tile_set = ExtResource("1_j81xe")
 [node name="Player" parent="." unique_id=1166210053 instance=ExtResource("2_qvykx")]
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1289201733]
-script = ExtResource("cam_1")
 zoom = Vector2(2.4, 2.4)
 position_smoothing_enabled = true
+script = ExtResource("cam_1")
 
 [node name="coins" type="Node2D" parent="." unique_id=1290152472]
 
@@ -90,13 +45,13 @@ script = ExtResource("7_fwulr")
 
 [node name="TouchControls" parent="." unique_id=1648301788 instance=ExtResource("8_i403b")]
 
-[node name="Goal" parent="." instance=ExtResource("goal_1")]
+[node name="Goal" parent="." unique_id=634272537 instance=ExtResource("goal_1")]
 position = Vector2(200, -8)
 
-[node name="HUD" parent="." instance=ExtResource("hud_1")]
+[node name="HUD" parent="." unique_id=710413065 instance=ExtResource("hud_1")]
 
-[node name="LevelComplete" parent="." instance=ExtResource("lc_1")]
+[node name="LevelComplete" parent="." unique_id=9054255 instance=ExtResource("lc_1")]
 
-[node name="PauseMenu" parent="." instance=ExtResource("pm_1")]
+[node name="PauseMenu" parent="." unique_id=1233765744 instance=ExtResource("pm_1")]
 
-[node name="GameOver" parent="." instance=ExtResource("go_1")]
+[node name="GameOver" parent="." unique_id=764892257 instance=ExtResource("go_1")]

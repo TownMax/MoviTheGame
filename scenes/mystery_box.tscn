@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bpv2a1wu13kus"]
 
-[ext_resource type="Script" path="res://scripts/mystery_box.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/mystery_box.png" id="2"]
+[ext_resource type="Script" uid="uid://cbbfk4hj26nh2" path="res://scripts/mystery_box.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://b7jfbe8w0p2aa" path="res://assets/sprites/mystery_box.png" id="2"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(16, 16)
@@ -9,21 +9,21 @@ size = Vector2(16, 16)
 [sub_resource type="RectangleShape2D" id="bump"]
 size = Vector2(14, 10)
 
-[node name="MysteryBox" type="StaticBody2D"]
+[node name="MysteryBox" type="StaticBody2D" unique_id=1721886306]
 script = ExtResource("1")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=128363962]
 texture = ExtResource("2")
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 16)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1167069519]
 shape = SubResource("body")
 
-[node name="Bump" type="Area2D" parent="."]
+[node name="Bump" type="Area2D" parent="." unique_id=115829885]
 collision_layer = 4
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bump"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bump" unique_id=443256065]
 position = Vector2(0, 12)
 shape = SubResource("bump")

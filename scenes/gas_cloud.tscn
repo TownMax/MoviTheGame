@@ -1,16 +1,16 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bjfux0bcis0ip"]
 
-[ext_resource type="Script" path="res://scripts/gas_cloud.gd" id="1"]
+[ext_resource type="Script" uid="uid://bc6ed4faerrvf" path="res://scripts/gas_cloud.gd" id="1"]
 
 [sub_resource type="CircleShape2D" id="c"]
 radius = 14.0
 
-[node name="GasCloud" type="Area2D"]
+[node name="GasCloud" type="Area2D" unique_id=1113730922]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1")
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1985760501]
 amount = 24
 lifetime = 1.2
 emission_shape = 1
@@ -24,5 +24,5 @@ scale_amount_min = 4.0
 scale_amount_max = 7.0
 color = Color(0.55, 0.9, 0.35, 0.55)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1623154981]
 shape = SubResource("c")

@@ -71,19 +71,19 @@ target_position = Vector2(10, 0)
 position = Vector2(1, 7)
 target_position = Vector2(-10, 0)
 
-[node name="StompZone" type="Area2D" parent="."]
+[node name="StompZone" type="Area2D" parent="." unique_id=118776058]
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StompZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StompZone" unique_id=638268028]
 position = Vector2(1, 1)
 shape = SubResource("stomp_shape")
 
-[node name="FloorCheckRight" type="RayCast2D" parent="."]
+[node name="FloorCheckRight" type="RayCast2D" parent="." unique_id=1215958625]
 position = Vector2(8, 7)
 target_position = Vector2(0, 8)
 
-[node name="FloorCheckLeft" type="RayCast2D" parent="."]
+[node name="FloorCheckLeft" type="RayCast2D" parent="." unique_id=861116296]
 position = Vector2(-6, 7)
 target_position = Vector2(0, 8)
 

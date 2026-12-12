@@ -7,14 +7,14 @@
 [ext_resource type="PackedScene" uid="uid://gbb2jmdreuxe" path="res://scenes/touch_controls.tscn" id="8_i403b"]
 [ext_resource type="Script" uid="uid://bg4m561hqgby1" path="res://scripts/level_camera.gd" id="cam_1"]
 [ext_resource type="PackedScene" uid="uid://cpsebg2lxc8ax" path="res://scenes/coin.tscn" id="coin_1"]
-[ext_resource type="PackedScene" path="res://scenes/checkpoint.tscn" id="cp_1"]
-[ext_resource type="PackedScene" path="res://scenes/goal.tscn" id="goal_1"]
+[ext_resource type="PackedScene" uid="uid://cy5uukow8ngdw" path="res://scenes/checkpoint.tscn" id="cp_1"]
+[ext_resource type="PackedScene" uid="uid://bw0wktmkkte30" path="res://scenes/goal.tscn" id="goal_1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/game_over.tscn" id="go_1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud_1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/level_complete.tscn" id="lc_1"]
 [ext_resource type="PackedScene" uid="uid://cgqpg3bl07ghk" path="res://scenes/platform.tscn" id="plat_1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pm_1"]
-[ext_resource type="PackedScene" path="res://scenes/purple_slime.tscn" id="ps_1"]
+[ext_resource type="PackedScene" uid="uid://bbobopqeco7fn" path="res://scenes/purple_slime.tscn" id="ps_1"]
 [ext_resource type="PackedScene" uid="uid://dg4n7tp4d7q1y" path="res://scenes/slime.tscn" id="slime_1"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_j4x60"]
@@ -162,8 +162,8 @@ script = ExtResource("7_fwulr")
 position = Vector2(232, 20)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatform" unique_id=789855448]
-libraries/ = SubResource("AnimationLibrary_lvl2")
 callback_mode_process = 0
+libraries/ = SubResource("AnimationLibrary_lvl2")
 autoplay = &"move"
 
 [node name="Platform2" parent="." unique_id=163848862 instance=ExtResource("plat_1")]

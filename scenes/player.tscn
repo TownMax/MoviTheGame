@@ -2,7 +2,47 @@
 
 [ext_resource type="Texture2D" uid="uid://cwf1bm76xv78p" path="res://assets/sprites/knight.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://c3ubxpp10k6x6" path="res://scripts/player.gd" id="1_g2els"]
-[ext_resource type="Texture2D" path="res://assets/sprites/knight_attack.png" id="atk_tex"]
+[ext_resource type="Texture2D" uid="uid://bw5p5y23f887s" path="res://assets/sprites/knight_attack.png" id="atk_tex"]
+
+[sub_resource type="AtlasTexture" id="atk_0"]
+atlas = ExtResource("atk_tex")
+region = Rect2(0, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="atk_1"]
+atlas = ExtResource("atk_tex")
+region = Rect2(48, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="atk_2"]
+atlas = ExtResource("atk_tex")
+region = Rect2(96, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="atk_3"]
+atlas = ExtResource("atk_tex")
+region = Rect2(144, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="pk_death0"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(0, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pk_death1"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(32, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pk_death2"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(64, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pk_death3"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(96, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pk_fall0"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pk_fall1"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(128, 64, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -51,6 +91,14 @@ region = Rect2(192, 160, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_jej6c"]
 atlas = ExtResource("1_3vyb7")
 region = Rect2(224, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pk_rise0"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(32, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="pk_rise1"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(64, 160, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f1ej7"]
 atlas = ExtResource("1_3vyb7")
@@ -116,54 +164,6 @@ region = Rect2(192, 96, 32, 32)
 atlas = ExtResource("1_3vyb7")
 region = Rect2(224, 96, 32, 32)
 
-[sub_resource type="AtlasTexture" id="pk_rise0"]
-atlas = ExtResource("1_3vyb7")
-region = Rect2(32, 160, 32, 32)
-
-[sub_resource type="AtlasTexture" id="pk_rise1"]
-atlas = ExtResource("1_3vyb7")
-region = Rect2(64, 160, 32, 32)
-
-[sub_resource type="AtlasTexture" id="pk_fall0"]
-atlas = ExtResource("1_3vyb7")
-region = Rect2(0, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="pk_fall1"]
-atlas = ExtResource("1_3vyb7")
-region = Rect2(128, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="pk_death0"]
-atlas = ExtResource("1_3vyb7")
-region = Rect2(0, 224, 32, 32)
-
-[sub_resource type="AtlasTexture" id="pk_death1"]
-atlas = ExtResource("1_3vyb7")
-region = Rect2(32, 224, 32, 32)
-
-[sub_resource type="AtlasTexture" id="pk_death2"]
-atlas = ExtResource("1_3vyb7")
-region = Rect2(64, 224, 32, 32)
-
-[sub_resource type="AtlasTexture" id="pk_death3"]
-atlas = ExtResource("1_3vyb7")
-region = Rect2(96, 224, 32, 32)
-
-[sub_resource type="AtlasTexture" id="atk_0"]
-atlas = ExtResource("atk_tex")
-region = Rect2(0, 0, 48, 32)
-
-[sub_resource type="AtlasTexture" id="atk_1"]
-atlas = ExtResource("atk_tex")
-region = Rect2(48, 0, 48, 32)
-
-[sub_resource type="AtlasTexture" id="atk_2"]
-atlas = ExtResource("atk_tex")
-region = Rect2(96, 0, 48, 32)
-
-[sub_resource type="AtlasTexture" id="atk_3"]
-atlas = ExtResource("atk_tex")
-region = Rect2(144, 0, 48, 32)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_j4x60"]
 animations = [{
 "frames": [{
@@ -179,9 +179,37 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("atk_3")
 }],
-"loop": false,
+"loop": 0,
 "name": &"attack",
 "speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pk_death0")
+}, {
+"duration": 1.0,
+"texture": SubResource("pk_death1")
+}, {
+"duration": 1.0,
+"texture": SubResource("pk_death2")
+}, {
+"duration": 1.0,
+"texture": SubResource("pk_death3")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pk_fall0")
+}, {
+"duration": 1.0,
+"texture": SubResource("pk_fall1")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -225,9 +253,20 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jej6c")
 }],
-"loop": false,
+"loop": 0,
 "name": &"jump",
 "speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pk_rise0")
+}, {
+"duration": 1.0,
+"texture": SubResource("pk_rise1")
+}],
+"loop": 0,
+"name": &"rise",
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -281,45 +320,6 @@ animations = [{
 "loop": 1,
 "name": &"run",
 "speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("pk_rise0")
-}, {
-"duration": 1.0,
-"texture": SubResource("pk_rise1")
-}],
-"loop": false,
-"name": &"rise",
-"speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("pk_fall0")
-}, {
-"duration": 1.0,
-"texture": SubResource("pk_fall1")
-}],
-"loop": true,
-"name": &"fall",
-"speed": 6.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("pk_death0")
-}, {
-"duration": 1.0,
-"texture": SubResource("pk_death1")
-}, {
-"duration": 1.0,
-"texture": SubResource("pk_death2")
-}, {
-"duration": 1.0,
-"texture": SubResource("pk_death3")
-}],
-"loop": false,
-"name": &"death",
-"speed": 8.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gogf3"]
@@ -342,10 +342,9 @@ autoplay = "idle"
 position = Vector2(0, 4)
 shape = SubResource("CapsuleShape2D_gogf3")
 
-[node name="Dust" type="CPUParticles2D" parent="."]
+[node name="Dust" type="CPUParticles2D" parent="." unique_id=1972257730]
 position = Vector2(0, 12)
 emitting = false
-amount = 8
 lifetime = 0.35
 one_shot = true
 explosiveness = 1.0
@@ -354,14 +353,13 @@ spread = 80.0
 gravity = Vector2(0, 120)
 initial_velocity_min = 20.0
 initial_velocity_max = 45.0
-scale_amount_min = 1.0
 scale_amount_max = 2.0
 color = Color(0.95, 0.92, 0.85, 0.9)
 
-[node name="Slash" type="Area2D" parent="."]
+[node name="Slash" type="Area2D" parent="." unique_id=357199893]
 collision_layer = 0
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Slash"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Slash" unique_id=1680608292]
 position = Vector2(18, 2)
 shape = SubResource("slash_shape")

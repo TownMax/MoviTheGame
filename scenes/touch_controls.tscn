@@ -1,27 +1,25 @@
 [gd_scene format=3 uid="uid://gbb2jmdreuxe"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/btn_blue_pressed.png" id="bbp"]
-[ext_resource type="Texture2D" path="res://assets/sprites/btn_blue.png" id="bb"]
-[ext_resource type="Texture2D" path="res://assets/sprites/btn_purple_pressed.png" id="bpp"]
-[ext_resource type="Texture2D" path="res://assets/sprites/btn_purple.png" id="bp"]
-[ext_resource type="Texture2D" path="res://assets/sprites/btn_orange_pressed.png" id="bop"]
-[ext_resource type="Texture2D" path="res://assets/sprites/btn_orange.png" id="bo"]
-[ext_resource type="Texture2D" path="res://assets/sprites/btn_green_pressed.png" id="bgp"]
-[ext_resource type="Texture2D" path="res://assets/sprites/btn_green.png" id="bg"]
-[ext_resource type="Texture2D" uid="uid://c1fuekbkgaegx" path="res://assets/Touch_Controls/Sprites/Style A/Large (2×)/direction_left.png" id="1_6wx45"]
-[ext_resource type="Texture2D" uid="uid://b0kufmjhdpurj" path="res://assets/Touch_Controls/Sprites/Style A/Large (2×)/direction_right.png" id="2_n26gd"]
-[ext_resource type="Texture2D" uid="uid://se8mclo33imh" path="res://assets/Touch_Controls/Sprites/Style A/Large (2×)/button_circle.png" id="3_6e4pk"]
 [ext_resource type="Texture2D" uid="uid://bv78co3xwuc0p" path="res://assets/Touch_Controls/Sprites/Icons/Large (2×)/icon_jump.png" id="4_notdv"]
-[ext_resource type="Script" path="res://scripts/touch_controls.gd" id="tc_script"]
-[ext_resource type="Script" path="res://scripts/virtual_joystick.gd" id="joy"]
-[ext_resource type="Texture2D" path="res://assets/Touch_Controls/Sprites/Icons/Large (2×)/icon_fire.png" id="i_power"]
-[ext_resource type="Texture2D" path="res://assets/Touch_Controls/Sprites/Icons/Large (2×)/icon_arrow_rotate.png" id="i_swap"]
-[ext_resource type="Texture2D" path="res://assets/Touch_Controls/Sprites/Icons/Large (2×)/icon_sword.png" id="sword_icon"]
+[ext_resource type="Texture2D" uid="uid://djsn8fwujfcls" path="res://assets/sprites/btn_blue.png" id="bb"]
+[ext_resource type="Texture2D" uid="uid://dcid18j72m4da" path="res://assets/sprites/btn_blue_pressed.png" id="bbp"]
+[ext_resource type="Texture2D" uid="uid://dxcyn5at88v4g" path="res://assets/sprites/btn_green.png" id="bg"]
+[ext_resource type="Texture2D" uid="uid://ccvll37jcyurg" path="res://assets/sprites/btn_green_pressed.png" id="bgp"]
+[ext_resource type="Texture2D" uid="uid://w2b2t2xsfsrt" path="res://assets/sprites/btn_orange.png" id="bo"]
+[ext_resource type="Texture2D" uid="uid://bmcnushpm2aqf" path="res://assets/sprites/btn_orange_pressed.png" id="bop"]
+[ext_resource type="Texture2D" uid="uid://bcg8ljcicjtuy" path="res://assets/sprites/btn_purple.png" id="bp"]
+[ext_resource type="Texture2D" uid="uid://c8knpenevud63" path="res://assets/sprites/btn_purple_pressed.png" id="bpp"]
+[ext_resource type="Texture2D" uid="uid://df4pxgwt0ql87" path="res://assets/Touch_Controls/Sprites/Icons/Large (2×)/icon_fire.png" id="i_power"]
+[ext_resource type="Texture2D" uid="uid://6wnvsrwyedpr" path="res://assets/Touch_Controls/Sprites/Icons/Large (2×)/icon_arrow_rotate.png" id="i_swap"]
+[ext_resource type="Script" uid="uid://ckqnlhqe6rou0" path="res://scripts/virtual_joystick.gd" id="joy"]
+[ext_resource type="Texture2D" uid="uid://d0u5etd3nbjdk" path="res://assets/Touch_Controls/Sprites/Icons/Large (2×)/icon_sword.png" id="sword_icon"]
+[ext_resource type="Script" uid="uid://busrmd8yofhth" path="res://scripts/touch_controls.gd" id="tc_script"]
 
 [node name="TouchControls" type="CanvasLayer" unique_id=1648301788]
 script = ExtResource("tc_script")
 
-[node name="Joystick" type="Control" parent="."]
+[node name="Joystick" type="Control" parent="." unique_id=1531021050]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -51,35 +49,35 @@ action = "jump"
 position = Vector2(64, 64)
 texture = ExtResource("4_notdv")
 
-[node name="Attack" type="TouchScreenButton" parent="RightPad"]
+[node name="Attack" type="TouchScreenButton" parent="RightPad" unique_id=1845883935]
 position = Vector2(-262, -108)
 scale = Vector2(0.72, 0.72)
 texture_normal = ExtResource("bo")
 texture_pressed = ExtResource("bop")
 action = "attack"
 
-[node name="Sprite2D" type="Sprite2D" parent="RightPad/Attack"]
+[node name="Sprite2D" type="Sprite2D" parent="RightPad/Attack" unique_id=539490800]
 position = Vector2(64, 64)
 texture = ExtResource("sword_icon")
 
-[node name="Power" type="TouchScreenButton" parent="RightPad"]
+[node name="Power" type="TouchScreenButton" parent="RightPad" unique_id=110478618]
 position = Vector2(-116, -250)
 scale = Vector2(0.58, 0.58)
 texture_normal = ExtResource("bp")
 texture_pressed = ExtResource("bpp")
 action = "power"
 
-[node name="Sprite2D" type="Sprite2D" parent="RightPad/Power"]
+[node name="Sprite2D" type="Sprite2D" parent="RightPad/Power" unique_id=377756780]
 position = Vector2(64, 64)
 texture = ExtResource("i_power")
 
-[node name="Swap" type="TouchScreenButton" parent="RightPad"]
+[node name="Swap" type="TouchScreenButton" parent="RightPad" unique_id=1867972136]
 position = Vector2(-300, -258)
 scale = Vector2(0.6, 0.6)
 texture_normal = ExtResource("bb")
 texture_pressed = ExtResource("bbp")
 action = "switch_weapon"
 
-[node name="Sprite2D" type="Sprite2D" parent="RightPad/Swap"]
+[node name="Sprite2D" type="Sprite2D" parent="RightPad/Swap" unique_id=536089452]
 position = Vector2(64, 64)
 texture = ExtResource("i_swap")

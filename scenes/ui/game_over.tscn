@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cueaudhffk8rh"]
 
-[ext_resource type="Script" path="res://scripts/fit_to_screen.gd" id="fit_s"]
-[ext_resource type="Script" path="res://scripts/game_over.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://d0l5n6bsu81yl" path="res://scripts/game_over.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://1t00da715051" path="res://scripts/fit_to_screen.gd" id="fit_s"]
 
-[node name="GameOver" type="CanvasLayer"]
+[node name="GameOver" type="CanvasLayer" unique_id=61162165]
 process_mode = 3
 layer = 10
 visible = false
 script = ExtResource("1_script")
 
-[node name="Dim" type="ColorRect" parent="."]
+[node name="Dim" type="ColorRect" parent="." unique_id=676323292]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -17,7 +17,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.15, 0, 0.05, 0.65)
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="." unique_id=666320157]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -26,38 +26,37 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="Panel"]
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=1283686176]
 custom_minimum_size = Vector2(340, 0)
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="Panel/VBox"]
-theme_type_variation = &"TitleLabel"
+[node name="Title" type="Label" parent="Panel/VBox" unique_id=363369802]
 layout_mode = 2
+theme_type_variation = &"TitleLabel"
 theme_override_colors/font_color = Color(0.92, 0.3, 0.25, 1)
 theme_override_font_sizes/font_size = 48
 text = "Game Over"
 horizontal_alignment = 1
 
-[node name="Info" type="Label" parent="Panel/VBox"]
+[node name="Info" type="Label" parent="Panel/VBox" unique_id=1378977819]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Out of lives!"
 horizontal_alignment = 1
 
-[node name="RetryButton" type="Button" parent="Panel/VBox"]
+[node name="RetryButton" type="Button" parent="Panel/VBox" unique_id=1265616865]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "Retry"
 
-[node name="MenuButton" type="Button" parent="Panel/VBox"]
-theme_type_variation = &"RedButton"
+[node name="MenuButton" type="Button" parent="Panel/VBox" unique_id=822859065]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
+theme_type_variation = &"RedButton"
 text = "Menu"
 
-
-[node name="Fit" type="Node" parent="Panel"]
+[node name="Fit" type="Node" parent="Panel" unique_id=1416433895]
 script = ExtResource("fit_s")
 
 [connection signal="pressed" from="Panel/VBox/RetryButton" to="." method="_on_retry_button_pressed"]

@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bbobopqeco7fn"]
 
 [ext_resource type="PackedScene" uid="uid://dg4n7tp4d7q1y" path="res://scenes/slime.tscn" id="1_slime"]
-[ext_resource type="Texture2D" path="res://assets/sprites/slime_purple.png" id="2_tex"]
+[ext_resource type="Texture2D" uid="uid://dqgydyx76eogq" path="res://assets/sprites/slime_purple.png" id="2_tex"]
 
 [sub_resource type="AtlasTexture" id="ps0"]
 atlas = ExtResource("2_tex")
@@ -34,13 +34,14 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("ps3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 12.0
 }]
 
-[node name="PurpleSlime" instance=ExtResource("1_slime")]
+[node name="PurpleSlime" unique_id=1268880050 instance=ExtResource("1_slime")]
 speed = 100.0
 
-[node name="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=212112562]
 sprite_frames = SubResource("purple_frames")
+frame_progress = 0.0

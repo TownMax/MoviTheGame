@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cy5uukow8ngdw"]
 
-[ext_resource type="Script" path="res://scripts/checkpoint.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/checkpoint.png" id="2_tex"]
+[ext_resource type="Script" uid="uid://dkv78engqbrwp" path="res://scripts/checkpoint.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://b2jk3ex8j0poq" path="res://assets/sprites/checkpoint.png" id="2_tex"]
 
 [sub_resource type="AtlasTexture" id="cp0"]
 atlas = ExtResource("2_tex")
@@ -29,7 +29,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("cp0")
 }],
-"loop": false,
+"loop": 0,
 "name": &"down",
 "speed": 1.0
 }, {
@@ -46,7 +46,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("cp4")
 }],
-"loop": true,
+"loop": 1,
 "name": &"up",
 "speed": 8.0
 }]
@@ -54,21 +54,21 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="cp_shape"]
 size = Vector2(12, 32)
 
-[node name="Checkpoint" type="Area2D"]
+[node name="Checkpoint" type="Area2D" unique_id=1956164550]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_script")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=227930901]
 position = Vector2(5.5, -16)
 sprite_frames = SubResource("cp_frames")
 animation = &"down"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=595623579]
 position = Vector2(0, -16)
 shape = SubResource("cp_shape")
 
-[node name="Sparkle" type="CPUParticles2D" parent="."]
+[node name="Sparkle" type="CPUParticles2D" parent="." unique_id=706719141]
 position = Vector2(8, -24)
 emitting = false
 amount = 12
@@ -79,7 +79,6 @@ spread = 180.0
 gravity = Vector2(0, 80)
 initial_velocity_min = 30.0
 initial_velocity_max = 60.0
-scale_amount_min = 1.0
 scale_amount_max = 2.0
 color = Color(0.5, 1, 0.6, 1)
 

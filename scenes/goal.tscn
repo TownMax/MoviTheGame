@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bw0wktmkkte30"]
 
-[ext_resource type="Script" path="res://scripts/goal.gd" id="1_goal"]
-[ext_resource type="Texture2D" path="res://assets/sprites/flag.png" id="2_flag"]
+[ext_resource type="Script" uid="uid://dm018fuiswntu" path="res://scripts/goal.gd" id="1_goal"]
+[ext_resource type="Texture2D" uid="uid://dkr0764120o2j" path="res://assets/sprites/flag.png" id="2_flag"]
 
 [sub_resource type="AtlasTexture" id="fl0"]
 atlas = ExtResource("2_flag")
@@ -34,7 +34,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("fl3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"wave",
 "speed": 8.0
 }]
@@ -42,22 +42,22 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
 size = Vector2(14, 28)
 
-[node name="Goal" type="Area2D"]
+[node name="Goal" type="Area2D" unique_id=1243145098]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_goal")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1102665697]
 position = Vector2(5.5, -8)
 sprite_frames = SubResource("flag_frames")
 animation = &"wave"
 autoplay = "wave"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=122719168]
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_goal")
 
-[node name="Sparkle" type="CPUParticles2D" parent="."]
+[node name="Sparkle" type="CPUParticles2D" parent="." unique_id=436140614]
 position = Vector2(10, -16)
 emitting = false
 amount = 12
@@ -68,7 +68,6 @@ spread = 180.0
 gravity = Vector2(0, 80)
 initial_velocity_min = 30.0
 initial_velocity_max = 60.0
-scale_amount_min = 1.0
 scale_amount_max = 2.0
 color = Color(0.98, 0.78, 0.25, 1)
 

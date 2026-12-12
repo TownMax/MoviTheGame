@@ -1,22 +1,22 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cnbuq6lelxr7k"]
 
-[ext_resource type="Script" path="res://scripts/arrow_trap.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/arrow_trap.png" id="2"]
+[ext_resource type="Script" uid="uid://buju174cen0xk" path="res://scripts/arrow_trap.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dyssfe0ou2e6w" path="res://assets/sprites/arrow_trap.png" id="2"]
 
 [sub_resource type="RectangleShape2D" id="shape"]
 size = Vector2(16, 16)
 
-[node name="ArrowTrap" type="StaticBody2D"]
+[node name="ArrowTrap" type="StaticBody2D" unique_id=553175337]
 script = ExtResource("1")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1369025044]
 texture = ExtResource("2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2054040368]
 shape = SubResource("shape")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=1597443453]
 one_shot = true
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1079413044]
 rect = Rect2(-24, -16, 48, 32)

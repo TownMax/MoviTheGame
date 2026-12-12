@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cs5vhr8fdaw64"]
 
-[ext_resource type="Script" path="res://scripts/cutscene_shop_prompt.gd" id="1"]
+[ext_resource type="Script" uid="uid://trgjq5bc5gpm" path="res://scripts/cutscene_shop_prompt.gd" id="1"]
 
-[node name="Cutscene" type="Node2D"]
+[node name="Cutscene" type="Node2D" unique_id=1161959765]
 script = ExtResource("1")

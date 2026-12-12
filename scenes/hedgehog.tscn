@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c5sglxvkpmugo"]
 
-[ext_resource type="Script" path="res://scripts/hedgehog.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/hedgehog.png" id="2"]
+[ext_resource type="Script" uid="uid://c6i65lf2y448s" path="res://scripts/hedgehog.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://g8ytkbkse3ln" path="res://assets/sprites/hedgehog.png" id="2"]
 
 [sub_resource type="AtlasTexture" id="f0"]
 atlas = ExtResource("2")
@@ -20,7 +20,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("f1")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 6.0
 }]
@@ -28,34 +28,34 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="hit"]
 size = Vector2(12, 9)
 
-[node name="Hedgehog" type="Node2D"]
+[node name="Hedgehog" type="Node2D" unique_id=567100132]
 script = ExtResource("1")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2021192924]
 position = Vector2(0, -8)
 sprite_frames = SubResource("frames")
 autoplay = "default"
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=261905372]
 collision_layer = 4
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1826293881]
 position = Vector2(0, -5)
 shape = SubResource("hit")
 
-[node name="WallRight" type="RayCast2D" parent="."]
+[node name="WallRight" type="RayCast2D" parent="." unique_id=923282927]
 position = Vector2(0, -5)
 target_position = Vector2(9, 0)
 
-[node name="WallLeft" type="RayCast2D" parent="."]
+[node name="WallLeft" type="RayCast2D" parent="." unique_id=539654190]
 position = Vector2(0, -5)
 target_position = Vector2(-9, 0)
 
-[node name="FloorRight" type="RayCast2D" parent="."]
+[node name="FloorRight" type="RayCast2D" parent="." unique_id=2020070092]
 position = Vector2(7, -2)
 target_position = Vector2(0, 6)
 
-[node name="FloorLeft" type="RayCast2D" parent="."]
+[node name="FloorLeft" type="RayCast2D" parent="." unique_id=1763214900]
 position = Vector2(-7, -2)
 target_position = Vector2(0, 6)

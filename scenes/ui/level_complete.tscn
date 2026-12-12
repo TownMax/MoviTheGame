@@ -1,13 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dv0rqtx62my3l"]
 
-[ext_resource type="Script" path="res://scripts/fit_to_screen.gd" id="fit_s"]
-[ext_resource type="Script" path="res://scripts/level_complete.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/coin.png" id="coin"]
-[ext_resource type="Texture2D" path="res://assets/sprites/star.png" id="star"]
-
-[sub_resource type="AtlasTexture" id="coin_icon"]
-atlas = ExtResource("coin")
-region = Rect2(0, 0, 16, 16)
+[ext_resource type="Script" uid="uid://l2yg1nkvuv0h" path="res://scripts/level_complete.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://b30r3u15pdkd3" path="res://assets/sprites/coin.png" id="coin"]
+[ext_resource type="Script" uid="uid://1t00da715051" path="res://scripts/fit_to_screen.gd" id="fit_s"]
+[ext_resource type="Texture2D" uid="uid://bbbll3oab5iim" path="res://assets/sprites/star.png" id="star"]
 
 [sub_resource type="AtlasTexture" id="star_full"]
 atlas = ExtResource("star")
@@ -17,7 +13,11 @@ region = Rect2(0, 0, 16, 16)
 atlas = ExtResource("star")
 region = Rect2(16, 0, 16, 16)
 
-[node name="LevelComplete" type="CanvasLayer"]
+[sub_resource type="AtlasTexture" id="coin_icon"]
+atlas = ExtResource("coin")
+region = Rect2(0, 0, 16, 16)
+
+[node name="LevelComplete" type="CanvasLayer" unique_id=976391735]
 process_mode = 3
 layer = 10
 visible = false
@@ -25,7 +25,7 @@ script = ExtResource("1_script")
 star_full = SubResource("star_full")
 star_empty = SubResource("star_empty")
 
-[node name="Dim" type="ColorRect" parent="."]
+[node name="Dim" type="ColorRect" parent="." unique_id=103950642]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -33,7 +33,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.55)
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="." unique_id=529434496]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -42,51 +42,51 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="Panel"]
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=746166471]
 custom_minimum_size = Vector2(380, 0)
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="Panel/VBox"]
-theme_type_variation = &"TitleLabel"
+[node name="Title" type="Label" parent="Panel/VBox" unique_id=967401129]
 layout_mode = 2
+theme_type_variation = &"TitleLabel"
 theme_override_font_sizes/font_size = 48
 text = "Level Complete!"
 horizontal_alignment = 1
 
-[node name="Stars" type="HBoxContainer" parent="Panel/VBox"]
+[node name="Stars" type="HBoxContainer" parent="Panel/VBox" unique_id=1253951326]
 unique_name_in_owner = true
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 8
-
-[node name="Star1" type="TextureRect" parent="Panel/VBox/Stars"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = SubResource("star_full")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Star2" type="TextureRect" parent="Panel/VBox/Stars"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = SubResource("star_full")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Star3" type="TextureRect" parent="Panel/VBox/Stars"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = SubResource("star_full")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Coins" type="HBoxContainer" parent="Panel/VBox"]
-layout_mode = 2
 alignment = 1
-theme_override_constants/separation = 12
 
-[node name="Icon" type="TextureRect" parent="Panel/VBox/Coins"]
+[node name="Star1" type="TextureRect" parent="Panel/VBox/Stars" unique_id=1097102651]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = SubResource("star_full")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="Panel/VBox/Stars" unique_id=1638846246]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = SubResource("star_full")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="Panel/VBox/Stars" unique_id=1026665684]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = SubResource("star_full")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Coins" type="HBoxContainer" parent="Panel/VBox" unique_id=2048931032]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Panel/VBox/Coins" unique_id=1197799567]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_vertical = 4
@@ -94,24 +94,24 @@ texture = SubResource("coin_icon")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="CoinsLabel" type="Label" parent="Panel/VBox/Coins"]
+[node name="CoinsLabel" type="Label" parent="Panel/VBox/Coins" unique_id=1232105596]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.78, 0.48, 0.04, 1)
 text = "0 / 0"
 
-[node name="Time" type="HBoxContainer" parent="Panel/VBox"]
+[node name="Time" type="HBoxContainer" parent="Panel/VBox" unique_id=795462201]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 12
+alignment = 1
 
-[node name="TimeLabel" type="Label" parent="Panel/VBox/Time"]
+[node name="TimeLabel" type="Label" parent="Panel/VBox/Time" unique_id=875665551]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.42, 0.22, 0.07, 1)
 text = "0:00.0"
 
-[node name="BestLabel" type="Label" parent="Panel/VBox"]
+[node name="BestLabel" type="Label" parent="Panel/VBox" unique_id=436509440]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.2, 0.6, 0.2, 1)
@@ -119,7 +119,7 @@ theme_override_font_sizes/font_size = 24
 text = "New best time!"
 horizontal_alignment = 1
 
-[node name="ParLabel" type="Label" parent="Panel/VBox"]
+[node name="ParLabel" type="Label" parent="Panel/VBox" unique_id=62500601]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5, 0.38, 0.25, 1)
@@ -127,20 +127,19 @@ theme_override_font_sizes/font_size = 18
 text = "3rd star: under 0:25.0"
 horizontal_alignment = 1
 
-[node name="NextButton" type="Button" parent="Panel/VBox"]
+[node name="NextButton" type="Button" parent="Panel/VBox" unique_id=52427548]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "Next"
 
-[node name="MenuButton" type="Button" parent="Panel/VBox"]
-theme_type_variation = &"RedButton"
+[node name="MenuButton" type="Button" parent="Panel/VBox" unique_id=1314459921]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
+theme_type_variation = &"RedButton"
 text = "Menu"
 
-
-[node name="Fit" type="Node" parent="Panel"]
+[node name="Fit" type="Node" parent="Panel" unique_id=690998400]
 script = ExtResource("fit_s")
 
 [connection signal="pressed" from="Panel/VBox/NextButton" to="." method="_on_next_button_pressed"]

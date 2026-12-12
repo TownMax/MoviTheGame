@@ -1,13 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cyed2xloy50fs"]
 
-[ext_resource type="Script" path="res://scripts/sky_hint.gd" id="1"]
-[ext_resource type="Theme" path="res://assets/ui_theme.tres" id="2"]
+[ext_resource type="Script" uid="uid://cgyut62pa0k7d" path="res://scripts/sky_hint.gd" id="1"]
+[ext_resource type="Theme" uid="uid://7728rv6r3qiq" path="res://assets/ui_theme.tres" id="2"]
 
-[node name="SkyHint" type="CanvasLayer"]
+[node name="SkyHint" type="CanvasLayer" unique_id=2066769113]
 layer = 5
 script = ExtResource("1")
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="." unique_id=1014347133]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -19,7 +19,7 @@ grow_horizontal = 2
 mouse_filter = 2
 theme = ExtResource("2")
 
-[node name="Label" type="Label" parent="Panel"]
+[node name="Label" type="Label" parent="Panel" unique_id=580708020]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24

@@ -1,69 +1,25 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://b3f6d1ojfju8"]
 
-[ext_resource type="PackedScene" path="res://scenes/mystery_box.tscn" id="tut_box"]
 [ext_resource type="TileSet" uid="uid://bowisgduavlfk" path="res://assets/world_tileset.tres" id="1_j81xe"]
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="2_qvykx"]
 [ext_resource type="PackedScene" uid="uid://dhq0pa6na6p7k" path="res://scenes/killzone.tscn" id="4_hq32h"]
-[ext_resource type="PackedScene" uid="uid://cgqpg3bl07ghk" path="res://scenes/platform.tscn" id="5_a381f"]
 [ext_resource type="PackedScene" uid="uid://dg4n7tp4d7q1y" path="res://scenes/slime.tscn" id="6_g1ai2"]
 [ext_resource type="Script" uid="uid://duj0falcbfd1q" path="res://scripts/game_manager.gd" id="7_fwulr"]
 [ext_resource type="PackedScene" uid="uid://gbb2jmdreuxe" path="res://scenes/touch_controls.tscn" id="8_i403b"]
-
-[ext_resource type="LabelSettings" path="res://assets/label_settings.tres" id="ls_1"]
-
-[ext_resource type="PackedScene" path="res://scenes/goal.tscn" id="goal_1"]
-
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud_1"]
-
-[ext_resource type="PackedScene" path="res://scenes/ui/level_complete.tscn" id="lc_1"]
-[ext_resource type="Script" path="res://scripts/level_camera.gd" id="cam_1"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pm_1"]
-[ext_resource type="PackedScene" path="res://scenes/ui/game_over.tscn" id="go_1"]
+[ext_resource type="Script" uid="uid://bg4m561hqgby1" path="res://scripts/level_camera.gd" id="cam_1"]
 [ext_resource type="PackedScene" uid="uid://cpsebg2lxc8ax" path="res://scenes/coin.tscn" id="coin_1"]
-[ext_resource type="PackedScene" path="res://scenes/checkpoint.tscn" id="cp_1"]
-[ext_resource type="PackedScene" path="res://scenes/spikes.tscn" id="spk_1"]
-[ext_resource type="PackedScene" path="res://scenes/crusher.tscn" id="cr_1"]
-[ext_resource type="PackedScene" path="res://scenes/hint_zone.tscn" id="hz_1"]
+[ext_resource type="PackedScene" uid="uid://cy5uukow8ngdw" path="res://scenes/checkpoint.tscn" id="cp_1"]
+[ext_resource type="PackedScene" uid="uid://by081aox6p6ly" path="res://scenes/crusher.tscn" id="cr_1"]
+[ext_resource type="PackedScene" uid="uid://bw0wktmkkte30" path="res://scenes/goal.tscn" id="goal_1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_over.tscn" id="go_1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud_1"]
+[ext_resource type="PackedScene" uid="uid://b54ae0lyvqy6" path="res://scenes/hint_zone.tscn" id="hz_1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_complete.tscn" id="lc_1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pm_1"]
+[ext_resource type="PackedScene" uid="uid://ddl8vq4pnilws" path="res://scenes/spikes.tscn" id="spk_1"]
+[ext_resource type="PackedScene" uid="uid://bpv2a1wu13kus" path="res://scenes/mystery_box.tscn" id="tut_box"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_j4x60"]
-
-[sub_resource type="Animation" id="Animation_iywne"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(167, -2)]
-}
-
-[sub_resource type="Animation" id="Animation_p57ef"]
-resource_name = "move"
-length = 3.0
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(167, -2), Vector2(199, -2)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_u5sy4"]
-_data = {
-&"RESET": SubResource("Animation_iywne"),
-&"move": SubResource("Animation_p57ef")
-}
 
 [node name="game" type="Node2D" unique_id=1777057774]
 
@@ -79,13 +35,100 @@ tile_set = ExtResource("1_j81xe")
 position = Vector2(-96, 0)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1289201733]
-script = ExtResource("cam_1")
 zoom = Vector2(2.4, 2.4)
 position_smoothing_enabled = true
+script = ExtResource("cam_1")
 
 [node name="coins" type="Node2D" parent="." unique_id=1290152472]
 
-[node name="Hints" type="Node2D" parent="."]
+[node name="Coin1" parent="coins" unique_id=967157201 instance=ExtResource("coin_1")]
+position = Vector2(712, 4)
+
+[node name="Coin2" parent="coins" unique_id=595436599 instance=ExtResource("coin_1")]
+position = Vector2(728, 4)
+
+[node name="Coin3" parent="coins" unique_id=1209843700 instance=ExtResource("coin_1")]
+position = Vector2(744, 4)
+
+[node name="Coin4" parent="coins" unique_id=1520907214 instance=ExtResource("coin_1")]
+position = Vector2(760, 4)
+
+[node name="Coin5" parent="coins" unique_id=803857440 instance=ExtResource("coin_1")]
+position = Vector2(776, 4)
+
+[node name="Coin6" parent="coins" unique_id=141447134 instance=ExtResource("coin_1")]
+position = Vector2(440, -36)
+
+[node name="Coin7" parent="coins" unique_id=1555023666 instance=ExtResource("coin_1")]
+position = Vector2(632, -40)
+
+[node name="Hints" type="Node2D" parent="." unique_id=1235303249]
+
+[node name="Hint1" parent="Hints" unique_id=493181779 instance=ExtResource("hz_1")]
+position = Vector2(-144, 16)
+pc_text = "Move with A and D (or the arrow keys)"
+phone_text = "Push the joystick left or right to move"
+size = Vector2(224, 160)
+
+[node name="Hint2" parent="Hints" unique_id=520426434 instance=ExtResource("hz_1")]
+position = Vector2(144, 16)
+pc_text = "Press SPACE to jump over the gap"
+phone_text = "Tap the green jump button to jump over the gap"
+size = Vector2(96, 160)
+
+[node name="Hint3" parent="Hints" unique_id=1536419843 instance=ExtResource("hz_1")]
+position = Vector2(304, 16)
+pc_text = "Hold SPACE longer to jump higher"
+phone_text = "Hold the green jump button longer to jump higher"
+size = Vector2(96, 160)
+
+[node name="Hint4" parent="Hints" unique_id=1853836231 instance=ExtResource("hz_1")]
+position = Vector2(496, 16)
+pc_text = "Press SPACE again in mid-air to double jump!"
+phone_text = "Tap jump again in mid-air to double jump!"
+size = Vector2(96, 160)
+
+[node name="Hint5" parent="Hints" unique_id=1630278572 instance=ExtResource("hz_1")]
+position = Vector2(688, 16)
+pc_text = "Grab every coin - and hit the ? box from below 3 times for a prize!"
+size = Vector2(96, 160)
+
+[node name="Hint6" parent="Hints" unique_id=1715757700 instance=ExtResource("hz_1")]
+position = Vector2(784, 16)
+pc_text = "Land on top of a slime to squash it"
+size = Vector2(144, 160)
+
+[node name="Hint7" parent="Hints" unique_id=1536161073 instance=ExtResource("hz_1")]
+position = Vector2(960, 16)
+pc_text = "Press J (or X) to swing your sword!"
+phone_text = "Tap the orange sword button to swing your sword!"
+size = Vector2(96, 160)
+
+[node name="Hint8" parent="Hints" unique_id=186679484 instance=ExtResource("hz_1")]
+position = Vector2(1152, 16)
+pc_text = "Spikes cost a heart - jump over them!"
+size = Vector2(80, 160)
+
+[node name="Hint9" parent="Hints" unique_id=19710335 instance=ExtResource("hz_1")]
+position = Vector2(1296, 16)
+pc_text = "Crushers slam down. Wait, then run under!"
+size = Vector2(64, 160)
+
+[node name="Hint10" parent="Hints" unique_id=192445162 instance=ExtResource("hz_1")]
+position = Vector2(1424, 16)
+pc_text = "Touch a flag: lose all your hearts and you restart here"
+size = Vector2(64, 160)
+
+[node name="Hint11" parent="Hints" unique_id=2069324167 instance=ExtResource("hz_1")]
+position = Vector2(1520, 16)
+pc_text = "Reach the red flag to finish!"
+size = Vector2(64, 160)
+
+[node name="HintSwap" parent="Hints" unique_id=157975546 instance=ExtResource("hz_1")]
+position = Vector2(1056, 16)
+pc_text = "Press Q to swap to the bow, then J to shoot!"
+phone_text = "Tap the weapon icon under your hearts to swap to the bow, then shoot!"
+size = Vector2(96, 160)
 
 [node name="Killzone" parent="." unique_id=1876105720 instance=ExtResource("4_hq32h")]
 position = Vector2(57, 150)
@@ -100,127 +143,34 @@ script = ExtResource("7_fwulr")
 
 [node name="TouchControls" parent="." unique_id=1648301788 instance=ExtResource("8_i403b")]
 
-[node name="Goal" parent="." instance=ExtResource("goal_1")]
+[node name="Goal" parent="." unique_id=141750559 instance=ExtResource("goal_1")]
 position = Vector2(1608, 8)
 
-[node name="HUD" parent="." instance=ExtResource("hud_1")]
+[node name="HUD" parent="." unique_id=907201047 instance=ExtResource("hud_1")]
 
-[node name="LevelComplete" parent="." instance=ExtResource("lc_1")]
+[node name="LevelComplete" parent="." unique_id=1260224194 instance=ExtResource("lc_1")]
 
-[node name="PauseMenu" parent="." instance=ExtResource("pm_1")]
+[node name="PauseMenu" parent="." unique_id=126978429 instance=ExtResource("pm_1")]
 
-[node name="GameOver" parent="." instance=ExtResource("go_1")]
+[node name="GameOver" parent="." unique_id=1231937024 instance=ExtResource("go_1")]
 
-[node name="Hint1" parent="Hints" instance=ExtResource("hz_1")]
-position = Vector2(-144, 16)
-pc_text = "Move with A and D (or the arrow keys)"
-phone_text = "Push the joystick left or right to move"
-size = Vector2(224, 160)
-
-[node name="Hint2" parent="Hints" instance=ExtResource("hz_1")]
-position = Vector2(144, 16)
-pc_text = "Press SPACE to jump over the gap"
-phone_text = "Tap the green jump button to jump over the gap"
-size = Vector2(96, 160)
-
-[node name="Hint3" parent="Hints" instance=ExtResource("hz_1")]
-position = Vector2(304, 16)
-pc_text = "Hold SPACE longer to jump higher"
-phone_text = "Hold the green jump button longer to jump higher"
-size = Vector2(96, 160)
-
-[node name="Hint4" parent="Hints" instance=ExtResource("hz_1")]
-position = Vector2(496, 16)
-pc_text = "Press SPACE again in mid-air to double jump!"
-phone_text = "Tap jump again in mid-air to double jump!"
-size = Vector2(96, 160)
-
-[node name="Hint5" parent="Hints" instance=ExtResource("hz_1")]
-position = Vector2(688, 16)
-pc_text = "Grab every coin - and hit the ? box from below 3 times for a prize!"
-phone_text = ""
-size = Vector2(96, 160)
-
-[node name="Hint6" parent="Hints" instance=ExtResource("hz_1")]
-position = Vector2(784, 16)
-pc_text = "Land on top of a slime to squash it"
-phone_text = ""
-size = Vector2(144, 160)
-
-[node name="Hint7" parent="Hints" instance=ExtResource("hz_1")]
-position = Vector2(960, 16)
-pc_text = "Press J (or X) to swing your sword!"
-phone_text = "Tap the orange sword button to swing your sword!"
-size = Vector2(96, 160)
-
-[node name="Hint8" parent="Hints" instance=ExtResource("hz_1")]
-position = Vector2(1152, 16)
-pc_text = "Spikes cost a heart - jump over them!"
-phone_text = ""
-size = Vector2(80, 160)
-
-[node name="Hint9" parent="Hints" instance=ExtResource("hz_1")]
-position = Vector2(1296, 16)
-pc_text = "Crushers slam down. Wait, then run under!"
-phone_text = ""
-size = Vector2(64, 160)
-
-[node name="Hint10" parent="Hints" instance=ExtResource("hz_1")]
-position = Vector2(1424, 16)
-pc_text = "Touch a flag: lose all your hearts and you restart here"
-phone_text = ""
-size = Vector2(64, 160)
-
-[node name="Hint11" parent="Hints" instance=ExtResource("hz_1")]
-position = Vector2(1520, 16)
-pc_text = "Reach the red flag to finish!"
-phone_text = ""
-size = Vector2(64, 160)
-
-[node name="Coin1" parent="coins" instance=ExtResource("coin_1")]
-position = Vector2(712, 4)
-
-[node name="Coin2" parent="coins" instance=ExtResource("coin_1")]
-position = Vector2(728, 4)
-
-[node name="Coin3" parent="coins" instance=ExtResource("coin_1")]
-position = Vector2(744, 4)
-
-[node name="Coin4" parent="coins" instance=ExtResource("coin_1")]
-position = Vector2(760, 4)
-
-[node name="Coin5" parent="coins" instance=ExtResource("coin_1")]
-position = Vector2(776, 4)
-
-[node name="Coin6" parent="coins" instance=ExtResource("coin_1")]
-position = Vector2(440, -36)
-
-[node name="Coin7" parent="coins" instance=ExtResource("coin_1")]
-position = Vector2(632, -40)
-
-[node name="Slime1" parent="." instance=ExtResource("6_g1ai2")]
+[node name="Slime1" parent="." unique_id=495743270 instance=ExtResource("6_g1ai2")]
 position = Vector2(888, 5)
 
-[node name="Slime2" parent="." instance=ExtResource("6_g1ai2")]
+[node name="Slime2" parent="." unique_id=391833046 instance=ExtResource("6_g1ai2")]
 position = Vector2(1080, 5)
 
-[node name="Spikes" parent="." instance=ExtResource("spk_1")]
+[node name="Spikes" parent="." unique_id=566763514 instance=ExtResource("spk_1")]
 position = Vector2(1232, 16)
 count = 3
 
-[node name="Crusher" parent="." instance=ExtResource("cr_1")]
+[node name="Crusher" parent="." unique_id=1665407030 instance=ExtResource("cr_1")]
 position = Vector2(1384, -52)
 wait_open = 1.6
 rise_time = 1.2
 
-[node name="Checkpoint" parent="." instance=ExtResource("cp_1")]
+[node name="Checkpoint" parent="." unique_id=1064967703 instance=ExtResource("cp_1")]
 position = Vector2(1496, 16)
 
-[node name="MysteryBox" parent="." instance=ExtResource("tut_box")]
+[node name="MysteryBox" parent="." unique_id=908355470 instance=ExtResource("tut_box")]
 position = Vector2(744, -24)
-
-[node name="HintSwap" parent="Hints" instance=ExtResource("hz_1")]
-position = Vector2(1056, 16)
-pc_text = "Press Q to swap to the bow, then J to shoot!"
-phone_text = "Tap the weapon icon under your hearts to swap to the bow, then shoot!"
-size = Vector2(96, 160)
