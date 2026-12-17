@@ -69,3 +69,6 @@ docs/        build log and phase reports (how every feature works)
 
 ## Author
 Made by **TownMax** as a learning project.
+
+### World 1 complete
+Levels 21–30 add bombers, bomb bats, brutes, arrow wheels, lava and geysers, a secret chest, and the final boss **Krishku, the World Conqueror** (adaptive AI). See `docs/PHASE7_LEVELS_21_30_KRISHKU.md`.

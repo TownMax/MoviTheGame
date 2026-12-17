@@ -80,7 +80,7 @@ func ground(x0: int, x1: int, top := 1, tint := Color.WHITE) -> void:
 	layer.modulate = tint
 	for x in range(x0, x1 + 1):
 		layer.set_cell(Vector2i(x, top), 0, Vector2i(0, 0))
-		for y in range(top + 1, top + 8):
+		for y in range(top + 1, top + 16):   # deep enough for 4:3 tablets
 			layer.set_cell(Vector2i(x, y), 0, Vector2i(0, 1))
 	add_child(layer)
 
@@ -97,6 +97,21 @@ func make_movi(pos: Vector2) -> AnimatedSprite2D:
 	var p := PLAYER.instantiate()
 	var spr: AnimatedSprite2D = p.get_node("AnimatedSprite2D").duplicate()
 	p.free()
+	# the films star whoever you play as
+	var id: String = SaveData.selected_character
+	if id != "knight" and GameData.CHARACTERS.has(id):
+		var sheet_path: String = GameData.CHARACTERS[id].sheet
+		var sheet: Texture2D = load(sheet_path)
+		var attack_sheet: Texture2D = load(sheet_path.replace(".png", "_attack.png"))
+		var frames: SpriteFrames = spr.sprite_frames.duplicate()
+		for anim in frames.get_animation_names():
+			for i in frames.get_frame_count(anim):
+				var tex := frames.get_frame_texture(anim, i)
+				if tex is AtlasTexture:
+					var copy: AtlasTexture = tex.duplicate()
+					copy.atlas = attack_sheet if anim == "attack" else sheet
+					frames.set_frame(anim, i, copy, frames.get_frame_duration(anim, i))
+		spr.sprite_frames = frames
 	spr.position = pos
 	add_child(spr)
 	spr.play("idle")
@@ -113,8 +128,12 @@ func make_slime(pos: Vector2, s: float) -> Sprite2D:
 	add_child(sp)
 	return sp
 
+func hero_name() -> String:
+	return GameData.HERO_NAMES.get(SaveData.selected_character, "Movi")
+
+# captions name the hero you play as ("Movi" is swapped for your character's name)
 func say(text: String, hold := 2.0) -> void:
-	caption.text = text
+	caption.text = text.replace("Movi", hero_name())
 	var t := create_tween()
 	t.tween_property(caption_box, "modulate:a", 1.0, 0.25)
 	t.tween_interval(hold)

@@ -21,16 +21,26 @@ const LEVELS := [
 	"res://scenes/levels/level_18.tscn",
 	"res://scenes/levels/level_19.tscn",
 	"res://scenes/levels/level_20.tscn",
+	"res://scenes/levels/level_21.tscn",
+	"res://scenes/levels/level_22.tscn",
+	"res://scenes/levels/level_23.tscn",
+	"res://scenes/levels/level_24.tscn",
+	"res://scenes/levels/level_25.tscn",
+	"res://scenes/levels/level_26.tscn",
+	"res://scenes/levels/level_27.tscn",
+	"res://scenes/levels/level_28.tscn",
+	"res://scenes/levels/level_29.tscn",
+	"res://scenes/levels/level_30.tscn",
 ]
 
 # Finish a level faster than this (seconds) to earn its 3rd star.
-const PAR_TIMES := [25.0, 40.0, 45.0, 50.0, 55.0, 95.0, 75.0, 75.0, 130.0, 110.0, 70.0, 75.0, 80.0, 80.0, 90.0, 85.0, 100.0, 110.0, 150.0, 120.0]
+const PAR_TIMES := [25.0, 40.0, 45.0, 50.0, 55.0, 95.0, 75.0, 75.0, 130.0, 110.0, 70.0, 75.0, 80.0, 80.0, 90.0, 85.0, 100.0, 110.0, 150.0, 120.0, 150.0, 150.0, 160.0, 160.0, 170.0, 170.0, 170.0, 190.0, 230.0, 200.0]
 
-const LEVEL_NAMES := ["First Steps", "Slime Hills", "Double Jump", "Spike Pits", "Bat Cave", "The Long Road", "Hedgehogs", "Falling Floors", "Arrow Gauntlet", "King Slime", "Return to the Village", "Beetle Bridge", "Ladder Cliffs", "Thorn Garden", "Crusher Caves", "Sky Steps", "Arrow Fortress", "Mixed Mayhem", "The Long March", "Toad Baron"]
-const LEVEL_FEATURES := ["Run & jump", "Purple slime", "Double jumps", "Spike pits", "Bats", "Long road", "Hedgehogs", "Falling floors", "Arrow traps", "BOSS", "Mystery boxes", "Beetles", "Ladders", "Thorn plants", "Crusher caves", "Sky steps", "Arrow fortress", "Everything!", "Long & hard", "BOSS"]
+const LEVEL_NAMES := ["First Steps", "Slime Hills", "Double Jump", "Spike Pits", "Bat Cave", "The Long Road", "Hedgehogs", "Falling Floors", "Arrow Gauntlet", "King Slime", "Return to the Village", "Beetle Bridge", "Ladder Cliffs", "Thorn Garden", "Crusher Caves", "Sky Steps", "Arrow Fortress", "Mixed Mayhem", "The Long March", "Toad Baron", "The Alliance", "Bomb Valley", "Brute Force", "Wheel of Arrows", "Lava Fields", "Crusher Fortress", "Sky Gauntlet", "Alliance Strikes", "Road to Krishku", "Krishku"]
+const LEVEL_FEATURES := ["Run & jump", "Purple slime", "Double jumps", "Spike pits", "Bats", "Long road", "Hedgehogs", "Falling floors", "Arrow traps", "BOSS", "Mystery boxes", "Beetles", "Ladders", "Thorn plants", "Crusher caves", "Sky steps", "Arrow fortress", "Everything!", "Long & hard", "BOSS", "Bombers", "Bomb bats", "Brutes", "Arrow wheels", "Lava!", "Fortress", "Sky gauntlet", "Everything", "Very long", "FINAL BOSS"]
 # Worlds: a boss every 10 levels. Beat a world's boss OR pay to open the next world.
 const WORLDS := [
-	{"name": "Greenlands", "boss": "King Slime, Toad Baron", "levels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "preview": "res://assets/sprites/world_greenlands.png", "intro": "res://scenes/cutscenes/intro_world1.tscn"},
+	{"name": "Greenlands", "boss": "King Slime, Toad Baron, Krishku", "levels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29], "preview": "res://assets/sprites/world_greenlands.png", "intro": "res://scenes/cutscenes/intro_world1.tscn"},
 	{"name": "Sunnyvale Sands", "boss": "???", "levels": [], "preview": "res://assets/sprites/world_sunnyvale.png"},
 	{"name": "Autumnwood", "boss": "???", "levels": [], "preview": "res://assets/sprites/world_autumnwood.png"},
 	{"name": "Frostpeak", "boss": "???", "levels": [], "preview": "res://assets/sprites/world_frostpeak.png"},
@@ -39,10 +49,10 @@ const FIRST_WORLD_PRICE := 30000   # doubles for every world after
 const BOSS_EVERY := 10
 const LEVELS_PER_WORLD := 30
 # story films: before a level (first time only), boss intros, boss victories, after a level
-const STORY_BEFORE := {10: "res://scenes/cutscenes/intro_level11.tscn"}
-const BOSS_INTRO := {19: "res://scenes/cutscenes/pre_boss_toad.tscn"}
-const BOSS_VICTORY := {19: "res://scenes/cutscenes/victory_toad.tscn"}
-const STORY_AFTER := {18: "res://scenes/cutscenes/shop_prompt.tscn"}
+const STORY_BEFORE := {10: "res://scenes/cutscenes/intro_level11.tscn", 20: "res://scenes/cutscenes/intro_level21.tscn"}
+const BOSS_INTRO := {19: "res://scenes/cutscenes/pre_boss_toad.tscn", 29: "res://scenes/cutscenes/pre_boss_krishku.tscn"}
+const BOSS_VICTORY := {19: "res://scenes/cutscenes/victory_toad.tscn", 29: "res://scenes/cutscenes/victory_krishku.tscn"}
+const STORY_AFTER := {18: "res://scenes/cutscenes/shop_prompt.tscn", 28: "res://scenes/cutscenes/rally_level29.tscn"}
 var shop_return_level := -1   # set by the shop prompt film
 const PRE_BOSS_CUTSCENE := "res://scenes/cutscenes/pre_boss.tscn"
 const VICTORY_CUTSCENE := "res://scenes/cutscenes/victory.tscn"
@@ -136,6 +146,8 @@ func boss_defeated() -> void:
 	var total: int = gm.total_coins if gm else 0
 	SaveData.complete_level(current_level, coins, total, level_time)
 	var world := current_level / LEVELS_PER_WORLD
+	if current_level == LEVELS_PER_WORLD - 1 and not current_level in SaveData.beaten_bosses:
+		SaveData.total_coins += 25000   # the Greenlands are free!
 	if not current_level in SaveData.beaten_bosses:
 		SaveData.beaten_bosses.append(current_level)
 	# the next world opens after the world's FINAL boss (level 30, 60, ...)

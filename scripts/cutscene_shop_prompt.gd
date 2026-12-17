@@ -27,12 +27,12 @@ func _ask() -> void:
 
 func _go_shop() -> void:
 	AudioManager.play_sfx("tap")
-	LevelManager.shop_return_level = 19
+	LevelManager.shop_return_level = LevelManager.current_level + 1
 	get_tree().change_scene_to_file("res://scenes/ui/shop.tscn")
 
 func _continue() -> void:
 	AudioManager.play_sfx("tap")
-	LevelManager.start_level(19)
+	LevelManager.start_level(LevelManager.current_level + 1)   # next_boss
 
 func _on_finished() -> void:
 	_ask()   # skipping jumps straight to the choice

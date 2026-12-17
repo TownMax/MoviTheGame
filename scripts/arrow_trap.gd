@@ -5,6 +5,7 @@ const ARROW := preload("res://scenes/arrow.tscn")
 @export var interval := 2.0
 @export var start_delay := 0.0
 @export var direction := -1
+@export var arrow_speed := 150.0
 
 func _ready() -> void:
 	$Timer.timeout.connect(_shoot)
@@ -16,6 +17,7 @@ func _shoot() -> void:
 		return   # only shoot when the player can see it (fair!)
 	var arrow := ARROW.instantiate()
 	arrow.direction = direction
+	arrow.speed = arrow_speed
 	arrow.position = position + Vector2(direction * 16, 0)
 	get_parent().add_child(arrow)
 

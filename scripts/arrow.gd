@@ -1,17 +1,21 @@
 extends Area2D
-const SPEED := 150.0
-var direction := -1
+# Arrow: flies in a straight line (any direction). Hits Movi or a wall and is gone.
+var direction := -1          # old traps: -1 = left, 1 = right
+var dir := Vector2.ZERO      # wheels: any direction
+var speed := 150.0
 
 func _ready() -> void:
-	$Sprite2D.flip_h = direction > 0
+	if dir == Vector2.ZERO:
+		dir = Vector2(direction, 0)
+	rotation = dir.angle() + PI   # the sprite points left
 	body_entered.connect(_on_body_entered)
 
 func _physics_process(delta: float) -> void:
-	position.x += direction * SPEED * delta
+	position += dir * speed * delta
 	if absf(position.x) > 100000.0:
 		queue_free()
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("die"):
 		body.die()
-	queue_free()   # hit the player or a wall: gone
+	queue_free()

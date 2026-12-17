@@ -7,6 +7,8 @@ extends RefCounted
 const MAX_EQUIPPED_WEAPONS := 3
 const HEART_PRICES := [1500, 3000]   # heart containers: up to 2 extra hearts
 
+const HERO_NAMES := {"knight": "Movi", "rogue": "Shadow Rogue", "mage": "Ember Mage", "ranger": "Leaf Ranger"}   # used in films
+
 const CHARACTERS := {
 	"knight": {
 		"sheet": "res://assets/sprites/knight.png",
