@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/lava.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lava.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lava_f0.png" id="2"]
 
 [sub_resource type="RectangleShape2D" id="s"]
 size = Vector2(48, 12)
@@ -13,10 +13,11 @@ script = ExtResource("1")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_repeat = 2
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("2")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 48, 16)
+region_rect = Rect2(0, 0, 96, 32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(24, 8)

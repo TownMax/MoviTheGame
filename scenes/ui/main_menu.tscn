@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cdhkkgdcesi17"]
 
 [ext_resource type="Script" uid="uid://brchm5l7nkr3" path="res://scripts/main_menu.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://scenes/ui/menu_background.tscn" id="bg"]
+[ext_resource type="PackedScene" uid="uid://hxh8k3c4r1po" path="res://scenes/ui/menu_background.tscn" id="bg"]
 [ext_resource type="Texture2D" uid="uid://b30r3u15pdkd3" path="res://assets/sprites/coin.png" id="coin"]
 [ext_resource type="Script" uid="uid://1t00da715051" path="res://scripts/fit_to_screen.gd" id="fit_s"]
-[ext_resource type="FontVariation" path="res://assets/fonts/fredoka.tres" id="font_reg"]
+[ext_resource type="FontVariation" uid="uid://dx5ir8ngnmjbk" path="res://assets/fonts/fredoka.tres" id="font_reg"]
 [ext_resource type="PackedScene" uid="uid://bjkwp61ueq7o5" path="res://scenes/ui/settings_menu.tscn" id="settings"]
 [ext_resource type="Texture2D" uid="uid://bbbll3oab5iim" path="res://assets/sprites/star.png" id="star"]
 

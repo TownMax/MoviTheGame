@@ -7,6 +7,7 @@ extends EnemyBase
 @export var left_limit := 0.0
 @export var right_limit := 400.0
 const BALL := preload("res://scenes/slime_ball.tscn")
+const LAVA_BALL := preload("res://assets/sprites/lava_ball.png")
 const GEYSER := preload("res://scenes/geyser.tscn")
 const APPLE := preload("res://scenes/heart_pickup.tscn")
 const MINIONS := [preload("res://scenes/bomber.tscn"), preload("res://scenes/beetle.tscn"), preload("res://scenes/brute.tscn")]
@@ -152,7 +153,12 @@ func _attack(kind: String) -> void:
 			var n := 2 if hp > MAX_HP / 2 else 4
 			for i in n:
 				var b := BALL.instantiate()
-				b.modulate = Color(1.6, 0.6, 0.2)
+				var spr: Sprite2D = b.get_node("Sprite2D")
+				var at := AtlasTexture.new()
+				at.atlas = LAVA_BALL
+				at.region = Rect2(24 * (i % 2), 0, 24, 24)
+				spr.texture = at
+				spr.scale = Vector2(0.5, 0.5)
 				b.position = position + Vector2(0, -80)
 				var dx: float = p.global_position.x - global_position.x + (i - n / 2.0) * 22.0
 				b.velocity = Vector2(dx / (1.0 + i * 0.15), -260.0)

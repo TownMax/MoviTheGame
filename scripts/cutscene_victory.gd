@@ -142,4 +142,8 @@ func _unlocked() -> void:
 
 func _on_finished() -> void:
 	Engine.time_scale = 1.0
-	get_tree().change_scene_to_file(LevelManager.WORLD_SELECT)
+	# straight on to the next level (its story film plays first, the first time)
+	if LevelManager.current_level + 1 < LevelManager.LEVELS.size():
+		LevelManager.start_level(LevelManager.current_level + 1)
+	else:
+		get_tree().change_scene_to_file(LevelManager.WORLD_SELECT)

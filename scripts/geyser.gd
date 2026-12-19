@@ -20,6 +20,7 @@ func _ready() -> void:
 	$CollisionShape2D.position = Vector2(0, -height / 2.0)
 	$Column.emission_rect_extents = Vector2(5, height / 2.0)
 	$Column.position = Vector2(0, -height / 2.0)
+	$Erupt.frame = 0   # rocks + a small bubble: you can always see where a geyser is
 
 func _burn(b: Node2D) -> void:
 	if b.has_method("die"):
@@ -39,6 +40,8 @@ func _physics_process(delta: float) -> void:
 				state = "fire"
 				$Bubbles.emitting = false
 				$Column.emitting = true
+				_show(1)
+				get_tree().create_timer(0.12).timeout.connect(_show.bind(2))
 				set_deferred("monitoring", true)
 				AudioManager.play_sfx("stomp")
 		"fire":
@@ -46,6 +49,14 @@ func _physics_process(delta: float) -> void:
 				timer = 0.0
 				state = "idle"
 				$Column.emitting = false
+				_show(0)
 				set_deferred("monitoring", false)
 				if one_shot:
 					queue_free()
+
+func _show(f: int) -> void:
+	if not is_inside_tree():
+		return
+	$Erupt.frame = f
+	# the full column is stretched to the geyser's height (art is 64 units tall)
+	$Erupt.scale = Vector2(0.5, 0.5 * (maxf(height, 64.0) / 64.0 if f == 2 else 1.0))

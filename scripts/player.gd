@@ -35,6 +35,7 @@ var dash_time := 0.0
 var dash_dir := 1.0
 var weapon_index := 0
 var ladders := 0          # ladders we're touching
+var wind_push := 0.0   # sideways push from wind (Chapter 2)
 var invulnerable := false  # blinking after a hit
 var safe_points: Array[Vector2] = []   # recent spots on wide, safe ground
 var safe_timer := 0.0
@@ -131,7 +132,8 @@ func _handle_run(delta: float) -> void:
 	var accel := ACCELERATION if is_on_floor() else AIR_ACCELERATION
 	if direction == 0.0 and is_on_floor():
 		accel = FRICTION
-	velocity.x = move_toward(velocity.x, direction * SPEED * speed_mult, accel * delta)
+	velocity.x = move_toward(velocity.x, direction * SPEED * speed_mult + wind_push, accel * delta)
+	wind_push = 0.0   # wind gusts / puff clouds set this every frame
 	if direction != 0.0:
 		sprite.flip_h = direction < 0.0
 
@@ -351,7 +353,8 @@ func current_weapon() -> String:
 	var eq: Array = weapons()
 	if eq.is_empty():
 		return "sword"
-	return eq[weapon_index % eq.size()]
+	var w: String = eq[weapon_index % eq.size()]
+	return w if GameData.WEAPONS.has(w) else "sword"   # never return a weapon the game doesn't know
 
 func _show_weapon() -> void:
 	var hud := get_tree().current_scene.get_node_or_null("HUD")

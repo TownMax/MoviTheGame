@@ -70,3 +70,19 @@ func load_game() -> void:
 	for key in ["tutorial_done", "owned_characters", "selected_character", "character_levels",
 			"owned_weapons", "equipped_weapons", "bonus_hearts", "unlocked_worlds", "beaten_bosses", "intros_seen", "secret_chest_found"]:
 		set(key, config.get_value("meta", key, get(key)))
+	_clean_up()
+
+# Old saves can name weapons or heroes the game no longer has (e.g. a removed test weapon).
+# Drop those so weapon switching and the shop never look up something that doesn't exist.
+func _clean_up() -> void:
+	owned_weapons = owned_weapons.filter(func(w): return GameData.WEAPONS.has(w))
+	equipped_weapons = equipped_weapons.filter(func(w): return GameData.WEAPONS.has(w) and w in owned_weapons)
+	if not "sword" in owned_weapons:
+		owned_weapons.push_front("sword")
+	if equipped_weapons.is_empty():
+		equipped_weapons = ["sword"]
+	owned_characters = owned_characters.filter(func(c): return GameData.CHARACTERS.has(c))
+	if not "knight" in owned_characters:
+		owned_characters.push_front("knight")
+	if not selected_character in owned_characters:
+		selected_character = "knight"

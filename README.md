@@ -72,3 +72,12 @@ Made by **TownMax** as a learning project.
 
 ### World 1 complete
 Levels 21–30 add bombers, bomb bats, brutes, arrow wheels, lava and geysers, a secret chest, and the final boss **Krishku, the World Conqueror** (adaptive AI). See `docs/PHASE7_LEVELS_21_30_KRISHKU.md`.
+
+### Chapter 2: The Grasslands Kingdom (levels 31–40)
+Pip, six new monsters, wind, hay bales, crumbling bridges and the boss Captain Cluck. See `docs/PHASE8_CHAPTER2_LEVELS_31_40.md`.
+
+### Chapter 2, part 2: The Forgotten Castle (levels 41–50)
+Rust Guards, Candle Wisps, Shade's crystal barriers, Film 04 (the messenger's secret) and the Puppet King. See `docs/PHASE9_CHAPTER2_LEVELS_41_50.md`.
+
+### Castle makeover and shortcuts
+Stone castle tiles and a throne-hall backdrop for levels 41–50, real shortcuts (cracked walls, one-way doors, lever drawbridges, trapdoor tunnels) and windmill backdrops for 35–39. See `docs/PHASE10_CASTLE_ART_SHORTCUTS.md`.

@@ -83,7 +83,7 @@ func _make_level_button(index: int) -> Button:
 	var button := Button.new()
 	button.custom_minimum_size = Vector2(176, 132)
 	button.theme_type_variation = &"CardButton"
-	button.disabled = index > SaveData.unlocked_level
+	button.disabled = index > SaveData.unlocked_level and not (index % LevelManager.LEVELS_PER_WORLD == 0 and LevelManager.world_unlocked(index / LevelManager.LEVELS_PER_WORLD))
 	button.pressed.connect(_on_level_pressed.bind(index))
 
 	var box := VBoxContainer.new()

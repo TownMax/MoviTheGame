@@ -31,27 +31,56 @@ const LEVELS := [
 	"res://scenes/levels/level_28.tscn",
 	"res://scenes/levels/level_29.tscn",
 	"res://scenes/levels/level_30.tscn",
+	"res://scenes/levels/level_31.tscn",
+	"res://scenes/levels/level_32.tscn",
+	"res://scenes/levels/level_33.tscn",
+	"res://scenes/levels/level_34.tscn",
+	"res://scenes/levels/level_35.tscn",
+	"res://scenes/levels/level_36.tscn",
+	"res://scenes/levels/level_37.tscn",
+	"res://scenes/levels/level_38.tscn",
+	"res://scenes/levels/level_39.tscn",
+	"res://scenes/levels/level_40.tscn",
+	"res://scenes/levels/level_41.tscn",
+	"res://scenes/levels/level_42.tscn",
+	"res://scenes/levels/level_43.tscn",
+	"res://scenes/levels/level_44.tscn",
+	"res://scenes/levels/level_45.tscn",
+	"res://scenes/levels/level_46.tscn",
+	"res://scenes/levels/level_47.tscn",
+	"res://scenes/levels/level_48.tscn",
+	"res://scenes/levels/level_49.tscn",
+	"res://scenes/levels/level_50.tscn",
+	"res://scenes/levels/level_51.tscn",
+	"res://scenes/levels/level_52.tscn",
+	"res://scenes/levels/level_53.tscn",
+	"res://scenes/levels/level_54.tscn",
+	"res://scenes/levels/level_55.tscn",
+	"res://scenes/levels/level_56.tscn",
+	"res://scenes/levels/level_57.tscn",
+	"res://scenes/levels/level_58.tscn",
+	"res://scenes/levels/level_59.tscn",
+	"res://scenes/levels/level_60.tscn",
 ]
 
 # Finish a level faster than this (seconds) to earn its 3rd star.
-const PAR_TIMES := [25.0, 40.0, 45.0, 50.0, 55.0, 95.0, 75.0, 75.0, 130.0, 110.0, 70.0, 75.0, 80.0, 80.0, 90.0, 85.0, 100.0, 110.0, 150.0, 120.0, 150.0, 150.0, 160.0, 160.0, 170.0, 170.0, 170.0, 190.0, 230.0, 200.0]
+const PAR_TIMES := [25.0, 40.0, 45.0, 50.0, 55.0, 95.0, 75.0, 75.0, 130.0, 110.0, 70.0, 75.0, 80.0, 80.0, 90.0, 85.0, 100.0, 110.0, 150.0, 120.0, 150.0, 150.0, 160.0, 160.0, 170.0, 170.0, 170.0, 190.0, 230.0, 200.0, 140.0, 150.0, 160.0, 160.0, 170.0, 170.0, 180.0, 190.0, 200.0, 150.0, 170.0, 170.0, 180.0, 190.0, 190.0, 190.0, 200.0, 200.0, 220.0, 170.0, 170.0, 190.0, 190.0, 180.0, 190.0, 200.0, 200.0, 210.0, 230.0, 170.0]
 
-const LEVEL_NAMES := ["First Steps", "Slime Hills", "Double Jump", "Spike Pits", "Bat Cave", "The Long Road", "Hedgehogs", "Falling Floors", "Arrow Gauntlet", "King Slime", "Return to the Village", "Beetle Bridge", "Ladder Cliffs", "Thorn Garden", "Crusher Caves", "Sky Steps", "Arrow Fortress", "Mixed Mayhem", "The Long March", "Toad Baron", "The Alliance", "Bomb Valley", "Brute Force", "Wheel of Arrows", "Lava Fields", "Crusher Fortress", "Sky Gauntlet", "Alliance Strikes", "Road to Krishku", "Krishku"]
-const LEVEL_FEATURES := ["Run & jump", "Purple slime", "Double jumps", "Spike pits", "Bats", "Long road", "Hedgehogs", "Falling floors", "Arrow traps", "BOSS", "Mystery boxes", "Beetles", "Ladders", "Thorn plants", "Crusher caves", "Sky steps", "Arrow fortress", "Everything!", "Long & hard", "BOSS", "Bombers", "Bomb bats", "Brutes", "Arrow wheels", "Lava!", "Fortress", "Sky gauntlet", "Everything", "Very long", "FINAL BOSS"]
+const LEVEL_NAMES := ["First Steps", "Slime Hills", "Double Jump", "Spike Pits", "Bat Cave", "The Long Road", "Hedgehogs", "Falling Floors", "Arrow Gauntlet", "King Slime", "Return to the Village", "Beetle Bridge", "Ladder Cliffs", "Thorn Garden", "Crusher Caves", "Sky Steps", "Arrow Fortress", "Mixed Mayhem", "The Long March", "Toad Baron", "The Alliance", "Bomb Valley", "Brute Force", "Wheel of Arrows", "Lava Fields", "Crusher Fortress", "Sky Gauntlet", "Alliance Strikes", "Road to Krishku", "Krishku", "Welcome to Trouble", "Butterfly Meadows", "Winds of Trouble", "Bunny Business", "Sunflower Showdown", "Hay Day", "Digging for Answers", "Cloudy with Trouble", "The Broken Road", "Fowl Play", "Castle Gates", "The Great Hall", "The Armory", "The Royal Library", "Throne Corridor", "Royal Kitchens", "The Tower Stairs", "Shade's Crystals", "Hall of Echoes", "The Puppet King", "Frostpeak Foothills", "Snowball Slope", "Howling Pass", "Icicle Caves", "Frozen Bridges", "Archer's Ridge", "Shade's Watchtowers", "The Long Climb", "Peak of Shadows", "The Hollow Hero"]
+const LEVEL_FEATURES := ["Run & jump", "Purple slime", "Double jumps", "Spike pits", "Bats", "Long road", "Hedgehogs", "Falling floors", "Arrow traps", "BOSS", "Mystery boxes", "Beetles", "Ladders", "Thorn plants", "Crusher caves", "Sky steps", "Arrow fortress", "Everything!", "Long & hard", "BOSS", "Bombers", "Bomb bats", "Brutes", "Arrow wheels", "Lava!", "Fortress", "Sky gauntlet", "Everything", "Very long", "FINAL BOSS", "Rumble Roots", "Loop Moths", "Wind gusts", "Spring Buns", "Seed Spitters", "Hay bales", "Diggy moles", "Puff Clouds", "Crumbling bridges", "BOSS", "Rust Guards", "Candle Wisps", "Fast arrows", "Climbing", "Crumbling floors", "Rolling barrels", "The messenger", "Shade crystals", "Everything", "BOSS", "Snowy slopes", "Snowballs!", "Wind gusts", "Crushers", "Crumbling ice", "Arrow traps", "Shade crystals", "Climbing", "Everything", "FINAL BOSS"]
 # Worlds: a boss every 10 levels. Beat a world's boss OR pay to open the next world.
 const WORLDS := [
 	{"name": "Greenlands", "boss": "King Slime, Toad Baron, Krishku", "levels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29], "preview": "res://assets/sprites/world_greenlands.png", "intro": "res://scenes/cutscenes/intro_world1.tscn"},
-	{"name": "Sunnyvale Sands", "boss": "???", "levels": [], "preview": "res://assets/sprites/world_sunnyvale.png"},
+	{"name": "Frostpeak", "boss": "Captain Cluck, The Puppet King, The Hollow Hero", "levels": [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59], "preview": "res://assets/sprites/world_frostpeak.png", "intro": "res://scenes/cutscenes/ch2_arrival.tscn"},
 	{"name": "Autumnwood", "boss": "???", "levels": [], "preview": "res://assets/sprites/world_autumnwood.png"},
-	{"name": "Frostpeak", "boss": "???", "levels": [], "preview": "res://assets/sprites/world_frostpeak.png"},
 ]
 const FIRST_WORLD_PRICE := 30000   # doubles for every world after
 const BOSS_EVERY := 10
 const LEVELS_PER_WORLD := 30
 # story films: before a level (first time only), boss intros, boss victories, after a level
-const STORY_BEFORE := {10: "res://scenes/cutscenes/intro_level11.tscn", 20: "res://scenes/cutscenes/intro_level21.tscn"}
-const BOSS_INTRO := {19: "res://scenes/cutscenes/pre_boss_toad.tscn", 29: "res://scenes/cutscenes/pre_boss_krishku.tscn"}
-const BOSS_VICTORY := {19: "res://scenes/cutscenes/victory_toad.tscn", 29: "res://scenes/cutscenes/victory_krishku.tscn"}
+const STORY_BEFORE := {10: "res://scenes/cutscenes/intro_level11.tscn", 20: "res://scenes/cutscenes/intro_level21.tscn", 47: "res://scenes/cutscenes/ch2_messenger_secret.tscn"}
+const BOSS_INTRO := {19: "res://scenes/cutscenes/pre_boss_toad.tscn", 29: "res://scenes/cutscenes/pre_boss_krishku.tscn", 39: "res://scenes/cutscenes/ch2_royal_guardian.tscn", 49: "res://scenes/cutscenes/ch2_puppet_rises.tscn", 59: "res://scenes/cutscenes/ch2_hollow_rises.tscn"}
+const BOSS_VICTORY := {19: "res://scenes/cutscenes/victory_toad.tscn", 29: "res://scenes/cutscenes/victory_krishku.tscn", 39: "res://scenes/cutscenes/ch2_feathers_truth.tscn", 49: "res://scenes/cutscenes/ch2_strings_cut.tscn", 59: "res://scenes/cutscenes/ch2_sun_returns.tscn"}
 const STORY_AFTER := {18: "res://scenes/cutscenes/shop_prompt.tscn", 28: "res://scenes/cutscenes/rally_level29.tscn"}
 var shop_return_level := -1   # set by the shop prompt film
 const PRE_BOSS_CUTSCENE := "res://scenes/cutscenes/pre_boss.tscn"
@@ -70,6 +99,17 @@ var checkpoint := NO_CHECKPOINT
 var level_time := 0.0  # keeps counting across deaths in the same attempt
 var in_tutorial := false
 var collected_coins: Array[String] = []  # coins taken this attempt (kept across deaths)
+var shortcuts_open: Array[String] = []   # walls broken / doors opened this attempt (kept across deaths)
+
+func shortcut_key(n: Node) -> String:
+	return "%d:%s" % [current_level, n.name]
+
+func is_shortcut_open(n: Node) -> bool:
+	return shortcut_key(n) in shortcuts_open
+
+func open_shortcut(n: Node) -> void:
+	if not shortcut_key(n) in shortcuts_open:
+		shortcuts_open.append(shortcut_key(n))
 
 # A fresh attempt at a level: full lives, no checkpoint, timer at zero.
 # Fresh start for every level: nothing held, normal speed, not paused.
@@ -83,6 +123,7 @@ func start_level(index: int, skip_intro := false) -> void:
 	reset_inputs()
 	in_tutorial = false
 	collected_coins.clear()
+	shortcuts_open.clear()
 	current_level = index
 	current_world = index / LEVELS_PER_WORLD
 	# first level of a world: its opening film, the first time only
@@ -114,6 +155,7 @@ func start_tutorial() -> void:
 	reset_inputs()
 	in_tutorial = true
 	collected_coins.clear()
+	shortcuts_open.clear()
 	lives = max_lives()
 	checkpoint = NO_CHECKPOINT
 	level_time = 0.0

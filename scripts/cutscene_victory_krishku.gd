@@ -56,7 +56,7 @@ func _ready() -> void:
 	tl.tween_interval(2.4)
 	tl.tween_callback(_messenger)
 	tl.tween_interval(5.6)
-	tl.tween_callback(func() -> void: banner("TO BE CONTINUED...", Color(1, 1, 1), 44, 40.0))
+	tl.tween_callback(func() -> void: banner("NEXT: THE GRASSLANDS KINGDOM", Color(1, 0.9, 0.5), 40, 40.0))
 	tl.tween_interval(2.6)
 	tl.tween_callback(fade.bind(1.0, 0.8))
 	tl.tween_interval(0.9)
@@ -106,4 +106,8 @@ func _messenger() -> void:
 
 func _on_finished() -> void:
 	Engine.time_scale = 1.0
-	get_tree().change_scene_to_file(LevelManager.WORLD_SELECT)
+	# straight on to the next level (its story film plays first, the first time)
+	if LevelManager.current_level + 1 < LevelManager.LEVELS.size():
+		LevelManager.start_level(LevelManager.current_level + 1)
+	else:
+		get_tree().change_scene_to_file(LevelManager.WORLD_SELECT)

@@ -41,6 +41,8 @@ func set_weapon(weapon: String) -> void:
 		tip.add_theme_font_size_override("font_size", 14)
 		tip.position = Vector2(6, 52)
 		btn.add_child(tip)
+	if not GameData.WEAPONS.has(weapon):
+		weapon = "sword"
 	btn.icon = load(GameData.WEAPONS[weapon].icon)
 	var player := get_tree().current_scene.get_node_or_null("Player")
 	var count: int = player.weapons().size() if player and player.has_method("weapons") else SaveData.equipped_weapons.size()
@@ -49,6 +51,5 @@ func set_weapon(weapon: String) -> void:
 
 func _swap_weapon() -> void:
 	Input.action_press("switch_weapon")
-	await get_tree().physics_frame
-	await get_tree().physics_frame
-	Input.action_release("switch_weapon")
+	# release after two physics frames - even if the level changes in between
+	get_tree().create_timer(0.05, true, true).timeout.connect(Input.action_release.bind("switch_weapon"))
