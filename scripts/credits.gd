@@ -7,7 +7,7 @@ const SONG := preload("res://assets/music/credits_theme.mp3")
 const SONG_END := 96.4
 # [in, out, role, text, font size, kind]  (times in seconds, measured from the song)
 const CARDS := [
-	[1.533, 5.364, "MOVI", "Movi & Friends' First Adventure", 56, "title"],
+	[1.533, 5.364, "MOVI", "Movi & Friends' First Adventure\nA Maximus Labs game", 56, "title"],
 	[5.364, 9.195, "Created by", "Kazibwe Augustine Maxwell", 44, ""],
 	[9.195, 13.05, "Game Design & Story", "Atwijuka Shon\nKazibwe Augustine Maxwell", 44, ""],
 	[13.05, 18.808, "Programming", "Kazibwe Augustine Maxwell\nAtwijuka Shon\nMulungi Asher\n\nwith guidance from Claude Code & Codex", 38, ""],

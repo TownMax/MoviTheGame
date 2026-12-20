@@ -1,6 +1,7 @@
 # End credits (shown after the final cutscene, before the thank-you note)
 
 MOVI – Movi & Friends' First Adventure
+A Maximus Labs game
 
 Created by: Kazibwe Augustine Maxwell
 Game design & story: Atwijuka Shon & Kazibwe Augustine Maxwell
