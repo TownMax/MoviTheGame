@@ -48,6 +48,8 @@ var frame := 0
 var walk_t := 0.0
 var leaving := false
 var song_done := false
+var skip: Button
+const SKIP_AT := 36.084   # the Skip button only appears once the playtesters card has been shown
 
 func _ready() -> void:
 	var bgm := AudioManager.get_node_or_null("Music") as AudioStreamPlayer
@@ -125,13 +127,15 @@ func _build() -> void:
 		sp.scale = Vector2(3, 3)
 		add_child(sp)
 		walkers.append(sp)
-	var skip := Button.new()
+	skip = Button.new()
 	skip.text = "Skip >"
 	skip.theme_type_variation = &"YellowButton"
 	skip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	skip.position = Vector2(-150, 18)
 	skip.custom_minimum_size = Vector2(130, 50)
 	skip.pressed.connect(_leave)
+	skip.visible = false
+	skip.modulate.a = 0.0
 	add_child(skip)
 	_place_walkers()
 	resized.connect(_place_walkers)
@@ -163,6 +167,9 @@ func _process(delta: float) -> void:
 	if leaving or song_done or not song.playing:
 		return
 	var t := _now()
+	if not skip.visible and t >= SKIP_AT:
+		skip.visible = true
+		create_tween().tween_property(skip, "modulate:a", 1.0, 0.6)
 	if t >= SONG_END + 0.6:   # the music is over (the file ends with a few silent seconds)
 		_teaser()
 		return

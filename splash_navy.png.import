@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btxdg86d0mu1p"
-path="res://.godot/imported/Pixel Art Countryside Village.png-65adea8f5061773e058ed7385ec5351f.ctex"
+uid="uid://bn8ic4je8vtl5"
+path="res://.godot/imported/splash_navy.png-bf34839910d51f62ae00b49fce497447.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Pixel Art Countryside Village.png"
-dest_files=["res://.godot/imported/Pixel Art Countryside Village.png-65adea8f5061773e058ed7385ec5351f.ctex"]
+source_file="res://splash_navy.png"
+dest_files=["res://.godot/imported/splash_navy.png-bf34839910d51f62ae00b49fce497447.ctex"]
 
 [params]
 
