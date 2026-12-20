@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/timed_switch.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/timed_switch.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="h"]
+size = Vector2(22, 24)
+
+[node name="TimedSwitch" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("2")
+hframes = 2
+
+[node name="Glow" type="CPUParticles2D" parent="."]
+position = Vector2(0, -10)
+amount = 6
+lifetime = 1.2
+emission_shape = 1
+emission_sphere_radius = 6.0
+gravity = Vector2(0, -20)
+color = Color(1, 0.8, 0.3, 0.8)
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -10)
+shape = SubResource("h")

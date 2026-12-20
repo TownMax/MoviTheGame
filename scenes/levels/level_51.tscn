@@ -26,6 +26,9 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pm_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/bg_frostpeak.png" id="e_frbg"]
 [ext_resource type="Script" path="res://scripts/backdrop_fit.gd" id="e_bgfit"]
+[ext_resource type="PackedScene" path="res://scenes/bat.tscn" id="e_xbat"]
+[ext_resource type="PackedScene" path="res://scenes/rust_guard.tscn" id="e_xgrd"]
+[ext_resource type="PackedScene" path="res://scenes/coin_stash.tscn" id="e_sts"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_j4x60"]
 
@@ -224,12 +227,15 @@ count = 11
 
 [node name="Crumble1" parent="." instance=ExtResource("e_crm")]
 position = Vector2(1816, 4)
+shake_time = 0.7
 
 [node name="Crumble2" parent="." instance=ExtResource("e_crm")]
 position = Vector2(1864, 4)
+shake_time = 0.7
 
 [node name="Crumble3" parent="." instance=ExtResource("e_crm")]
 position = Vector2(1912, 4)
+shake_time = 0.7
 
 [node name="Coin19" parent="coins" instance=ExtResource("e_coin")]
 position = Vector2(1816, -28)
@@ -331,3 +337,18 @@ position = Vector2(608, 16)
 pc_text = "Big jump! Press SPACE again in mid-air to double jump"
 phone_text = "Big jump! Tap jump again in mid-air to double jump"
 size = Vector2(80, 160)
+
+[node name="XBat1" parent="." instance=ExtResource("e_xbat")]
+position = Vector2(328, -48)
+range_x = 48.0
+
+[node name="XGuard2" parent="." instance=ExtResource("e_xgrd")]
+position = Vector2(2648, 16)
+
+[node name="Stash1" parent="." instance=ExtResource("e_sts")]
+position = Vector2(2744, -48)
+stash_id = "L51_s1"
+amount = 40
+
+[node name="StashCoin1" parent="coins" instance=ExtResource("e_coin")]
+position = Vector2(2744, -64)

@@ -14,13 +14,13 @@ func _on_body(b: Node2D) -> void:
 	opened = true
 	SaveData.secret_chest_found = true
 	$Sprite2D.region_rect = Rect2(16, 0, 16, 16)
-	SaveData.total_coins += 25000
-	var prize := "+25,000 coins!"
+	SaveData.total_coins += 500
+	var prize := "+500 coins!"
 	for c in ["rogue", "mage", "ranger"]:
 		if not c in SaveData.owned_characters:
 			SaveData.owned_characters.append(c)
 			SaveData.character_levels[c] = 0
-			prize = "%s unlocked!\n+25,000 coins!" % GameData.CHARACTERS[c].name
+			prize = "%s unlocked!\n+500 coins!" % GameData.CHARACTERS[c].name
 			break
 	SaveData.save_game()
 	AudioManager.play_sfx("powerup")

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/leaf_ferry.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaf_ferry.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="s"]
+size = Vector2(32, 8)
+
+[node name="LeafFerry" type="AnimatableBody2D"]
+collision_mask = 0
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 2)
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("s")
+one_way_collision = true

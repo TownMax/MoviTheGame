@@ -61,26 +61,56 @@ const LEVELS := [
 	"res://scenes/levels/level_58.tscn",
 	"res://scenes/levels/level_59.tscn",
 	"res://scenes/levels/level_60.tscn",
+	"res://scenes/levels/level_61.tscn",
+	"res://scenes/levels/level_62.tscn",
+	"res://scenes/levels/level_63.tscn",
+	"res://scenes/levels/level_64.tscn",
+	"res://scenes/levels/level_65.tscn",
+	"res://scenes/levels/level_66.tscn",
+	"res://scenes/levels/level_67.tscn",
+	"res://scenes/levels/level_68.tscn",
+	"res://scenes/levels/level_69.tscn",
+	"res://scenes/levels/level_70.tscn",
+	"res://scenes/levels/level_71.tscn",
+	"res://scenes/levels/level_72.tscn",
+	"res://scenes/levels/level_73.tscn",
+	"res://scenes/levels/level_74.tscn",
+	"res://scenes/levels/level_75.tscn",
+	"res://scenes/levels/level_76.tscn",
+	"res://scenes/levels/level_77.tscn",
+	"res://scenes/levels/level_78.tscn",
+	"res://scenes/levels/level_79.tscn",
+	"res://scenes/levels/level_80.tscn",
+	"res://scenes/levels/level_81.tscn",
+	"res://scenes/levels/level_82.tscn",
+	"res://scenes/levels/level_83.tscn",
+	"res://scenes/levels/level_84.tscn",
+	"res://scenes/levels/level_85.tscn",
+	"res://scenes/levels/level_86.tscn",
+	"res://scenes/levels/level_87.tscn",
+	"res://scenes/levels/level_88.tscn",
+	"res://scenes/levels/level_89.tscn",
+	"res://scenes/levels/level_90.tscn",
 ]
 
 # Finish a level faster than this (seconds) to earn its 3rd star.
-const PAR_TIMES := [25.0, 40.0, 45.0, 50.0, 55.0, 95.0, 75.0, 75.0, 130.0, 110.0, 70.0, 75.0, 80.0, 80.0, 90.0, 85.0, 100.0, 110.0, 150.0, 120.0, 150.0, 150.0, 160.0, 160.0, 170.0, 170.0, 170.0, 190.0, 230.0, 200.0, 140.0, 150.0, 160.0, 160.0, 170.0, 170.0, 180.0, 190.0, 200.0, 150.0, 170.0, 170.0, 180.0, 190.0, 190.0, 190.0, 200.0, 200.0, 220.0, 170.0, 170.0, 190.0, 190.0, 180.0, 190.0, 200.0, 200.0, 210.0, 230.0, 170.0]
+const PAR_TIMES := [25.0, 40.0, 45.0, 50.0, 55.0, 95.0, 75.0, 75.0, 130.0, 110.0, 70.0, 75.0, 80.0, 80.0, 90.0, 85.0, 100.0, 110.0, 150.0, 120.0, 150.0, 150.0, 160.0, 160.0, 170.0, 170.0, 170.0, 190.0, 230.0, 200.0, 140.0, 150.0, 160.0, 160.0, 170.0, 170.0, 180.0, 190.0, 200.0, 150.0, 170.0, 170.0, 180.0, 190.0, 190.0, 190.0, 200.0, 200.0, 220.0, 170.0, 170.0, 190.0, 190.0, 180.0, 190.0, 200.0, 200.0, 210.0, 230.0, 170.0, 230.0, 240.0, 240.0, 250.0, 250.0, 260.0, 260.0, 260.0, 280.0, 200.0, 260.0, 270.0, 270.0, 280.0, 280.0, 280.0, 290.0, 290.0, 300.0, 220.0, 290.0, 300.0, 300.0, 300.0, 310.0, 310.0, 320.0, 320.0, 340.0, 260.0]
 
-const LEVEL_NAMES := ["First Steps", "Slime Hills", "Double Jump", "Spike Pits", "Bat Cave", "The Long Road", "Hedgehogs", "Falling Floors", "Arrow Gauntlet", "King Slime", "Return to the Village", "Beetle Bridge", "Ladder Cliffs", "Thorn Garden", "Crusher Caves", "Sky Steps", "Arrow Fortress", "Mixed Mayhem", "The Long March", "Toad Baron", "The Alliance", "Bomb Valley", "Brute Force", "Wheel of Arrows", "Lava Fields", "Crusher Fortress", "Sky Gauntlet", "Alliance Strikes", "Road to Krishku", "Krishku", "Welcome to Trouble", "Butterfly Meadows", "Winds of Trouble", "Bunny Business", "Sunflower Showdown", "Hay Day", "Digging for Answers", "Cloudy with Trouble", "The Broken Road", "Fowl Play", "Castle Gates", "The Great Hall", "The Armory", "The Royal Library", "Throne Corridor", "Royal Kitchens", "The Tower Stairs", "Shade's Crystals", "Hall of Echoes", "The Puppet King", "Frostpeak Foothills", "Snowball Slope", "Howling Pass", "Icicle Caves", "Frozen Bridges", "Archer's Ridge", "Shade's Watchtowers", "The Long Climb", "Peak of Shadows", "The Hollow Hero"]
-const LEVEL_FEATURES := ["Run & jump", "Purple slime", "Double jumps", "Spike pits", "Bats", "Long road", "Hedgehogs", "Falling floors", "Arrow traps", "BOSS", "Mystery boxes", "Beetles", "Ladders", "Thorn plants", "Crusher caves", "Sky steps", "Arrow fortress", "Everything!", "Long & hard", "BOSS", "Bombers", "Bomb bats", "Brutes", "Arrow wheels", "Lava!", "Fortress", "Sky gauntlet", "Everything", "Very long", "FINAL BOSS", "Rumble Roots", "Loop Moths", "Wind gusts", "Spring Buns", "Seed Spitters", "Hay bales", "Diggy moles", "Puff Clouds", "Crumbling bridges", "BOSS", "Rust Guards", "Candle Wisps", "Fast arrows", "Climbing", "Crumbling floors", "Rolling barrels", "The messenger", "Shade crystals", "Everything", "BOSS", "Snowy slopes", "Snowballs!", "Wind gusts", "Crushers", "Crumbling ice", "Arrow traps", "Shade crystals", "Climbing", "Everything", "FINAL BOSS"]
+const LEVEL_NAMES := ["First Steps", "Slime Hills", "Double Jump", "Spike Pits", "Bat Cave", "The Long Road", "Hedgehogs", "Falling Floors", "Arrow Gauntlet", "King Slime", "Return to the Village", "Beetle Bridge", "Ladder Cliffs", "Thorn Garden", "Crusher Caves", "Sky Steps", "Arrow Fortress", "Mixed Mayhem", "The Long March", "Toad Baron", "The Alliance", "Bomb Valley", "Brute Force", "Wheel of Arrows", "Lava Fields", "Crusher Fortress", "Sky Gauntlet", "Alliance Strikes", "Road to Krishku", "Krishku", "Welcome to Trouble", "Butterfly Meadows", "Winds of Trouble", "Bunny Business", "Sunflower Showdown", "Hay Day", "Digging for Answers", "Cloudy with Trouble", "The Broken Road", "Fowl Play", "Castle Gates", "The Great Hall", "The Armory", "The Royal Library", "Throne Corridor", "Royal Kitchens", "The Tower Stairs", "Shade's Crystals", "Hall of Echoes", "The Puppet King", "Frostpeak Foothills", "Snowball Slope", "Howling Pass", "Icicle Caves", "Frozen Bridges", "Archer's Ridge", "Shade's Watchtowers", "The Long Climb", "Peak of Shadows", "The Hollow Hero", "Amber Border", "Rootwork", "The Falling Grove", "Ropewood", "The Lost Child", "Lantern Hollow", "Wind in the Leaves", "Updraft Hollow", "The Warden's Road", "Amber Warden", "Buried Sun", "Needle Canopy", "The Broken Loom", "Cinder Roots", "Shrine of Silence", "The Buried Sky", "Guarded Timber", "The Relay Run", "Threaded Fortress", "Threadkeeper", "Storm of Gold", "The Deepest Root", "Rising Ruins", "The Last Patrol", "Pip's Lantern", "Ash and Amber", "The Narrow Hour", "Unbound", "Memory Road", "The Last Light"]
+const LEVEL_FEATURES := ["Run & jump", "Purple slime", "Double jumps", "Spike pits", "Bats", "Long road", "Hedgehogs", "Falling floors", "Arrow traps", "BOSS", "Mystery boxes", "Beetles", "Ladders", "Thorn plants", "Crusher caves", "Sky steps", "Arrow fortress", "Everything!", "Long & hard", "BOSS", "Bombers", "Bomb bats", "Brutes", "Arrow wheels", "Lava!", "Fortress", "Sky gauntlet", "Everything", "Very long", "FINAL BOSS", "Rumble Roots", "Loop Moths", "Wind gusts", "Spring Buns", "Seed Spitters", "Hay bales", "Diggy moles", "Puff Clouds", "Crumbling bridges", "BOSS", "Rust Guards", "Candle Wisps", "Fast arrows", "Climbing", "Crumbling floors", "Rolling barrels", "The messenger", "Shade crystals", "Everything", "BOSS", "Snowy slopes", "Snowballs!", "Wind gusts", "Crushers", "Crumbling ice", "Arrow traps", "Shade crystals", "Climbing", "Everything", "FINAL BOSS", "Leaf ferries", "Root gates", "Falling trees", "Swinging logs", "Rescue!", "Darkness", "Wind + leaves", "Updrafts", "Everything", "BOSS", "Tunnels", "Crossfire", "Gate chains", "Lava again", "Lantern lanes", "Updraft maze", "Guards", "Gate sprint", "Three trials", "BOSS", "Golden storm", "The deep", "Gate ruins", "Last patrol", "Lantern run", "Fire roots", "Fast gates", "Unbound", "All worlds!", "FINAL BOSS"]
 # Worlds: a boss every 10 levels. Beat a world's boss OR pay to open the next world.
 const WORLDS := [
 	{"name": "Greenlands", "boss": "King Slime, Toad Baron, Krishku", "levels": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29], "preview": "res://assets/sprites/world_greenlands.png", "intro": "res://scenes/cutscenes/intro_world1.tscn"},
 	{"name": "Frostpeak", "boss": "Captain Cluck, The Puppet King, The Hollow Hero", "levels": [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59], "preview": "res://assets/sprites/world_frostpeak.png", "intro": "res://scenes/cutscenes/ch2_arrival.tscn"},
-	{"name": "Autumnwood", "boss": "???", "levels": [], "preview": "res://assets/sprites/world_autumnwood.png"},
+	{"name": "Autumnwood", "boss": "Amber Warden, Threadkeeper, Lord Shade", "levels": [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89], "preview": "res://assets/sprites/world_autumnwood.png", "intro": "res://scenes/cutscenes/aw_arrival.tscn"},
 ]
 const FIRST_WORLD_PRICE := 30000   # doubles for every world after
 const BOSS_EVERY := 10
 const LEVELS_PER_WORLD := 30
 # story films: before a level (first time only), boss intros, boss victories, after a level
-const STORY_BEFORE := {10: "res://scenes/cutscenes/intro_level11.tscn", 20: "res://scenes/cutscenes/intro_level21.tscn", 47: "res://scenes/cutscenes/ch2_messenger_secret.tscn"}
-const BOSS_INTRO := {19: "res://scenes/cutscenes/pre_boss_toad.tscn", 29: "res://scenes/cutscenes/pre_boss_krishku.tscn", 39: "res://scenes/cutscenes/ch2_royal_guardian.tscn", 49: "res://scenes/cutscenes/ch2_puppet_rises.tscn", 59: "res://scenes/cutscenes/ch2_hollow_rises.tscn"}
-const BOSS_VICTORY := {19: "res://scenes/cutscenes/victory_toad.tscn", 29: "res://scenes/cutscenes/victory_krishku.tscn", 39: "res://scenes/cutscenes/ch2_feathers_truth.tscn", 49: "res://scenes/cutscenes/ch2_strings_cut.tscn", 59: "res://scenes/cutscenes/ch2_sun_returns.tscn"}
+const STORY_BEFORE := {65: "res://scenes/cutscenes/aw_rescue.tscn", 75: "res://scenes/cutscenes/aw_truth.tscn", 85: "res://scenes/cutscenes/aw_promise.tscn", 10: "res://scenes/cutscenes/intro_level11.tscn", 20: "res://scenes/cutscenes/intro_level21.tscn", 47: "res://scenes/cutscenes/ch2_messenger_secret.tscn"}
+const BOSS_INTRO := {69: "res://scenes/cutscenes/aw_warden_intro.tscn", 79: "res://scenes/cutscenes/aw_keeper_intro.tscn", 89: "res://scenes/cutscenes/aw_shade_intro.tscn", 19: "res://scenes/cutscenes/pre_boss_toad.tscn", 29: "res://scenes/cutscenes/pre_boss_krishku.tscn", 39: "res://scenes/cutscenes/ch2_royal_guardian.tscn", 49: "res://scenes/cutscenes/ch2_puppet_rises.tscn", 59: "res://scenes/cutscenes/ch2_hollow_rises.tscn"}
+const BOSS_VICTORY := {69: "res://scenes/cutscenes/aw_warden_freed.tscn", 79: "res://scenes/cutscenes/aw_keeper_down.tscn", 89: "res://scenes/cutscenes/aw_finale.tscn", 19: "res://scenes/cutscenes/victory_toad.tscn", 29: "res://scenes/cutscenes/victory_krishku.tscn", 39: "res://scenes/cutscenes/ch2_feathers_truth.tscn", 49: "res://scenes/cutscenes/ch2_strings_cut.tscn", 59: "res://scenes/cutscenes/ch2_sun_returns.tscn"}
 const STORY_AFTER := {18: "res://scenes/cutscenes/shop_prompt.tscn", 28: "res://scenes/cutscenes/rally_level29.tscn"}
 var shop_return_level := -1   # set by the shop prompt film
 const PRE_BOSS_CUTSCENE := "res://scenes/cutscenes/pre_boss.tscn"
@@ -189,7 +219,7 @@ func boss_defeated() -> void:
 	SaveData.complete_level(current_level, coins, total, level_time)
 	var world := current_level / LEVELS_PER_WORLD
 	if current_level == LEVELS_PER_WORLD - 1 and not current_level in SaveData.beaten_bosses:
-		SaveData.total_coins += 25000   # the Greenlands are free!
+		SaveData.total_coins += 500   # a reward for saving the Greenlands
 	if not current_level in SaveData.beaten_bosses:
 		SaveData.beaten_bosses.append(current_level)
 	# the next world opens after the world's FINAL boss (level 30, 60, ...)

@@ -10,6 +10,15 @@ func _ready() -> void:
 	%StarsLabel.text = "Stars: %d" % SaveData.total_stars()
 	%QuitButton.visible = not (OS.has_feature("mobile") or OS.has_feature("web"))
 	title_y = title.position.y
+	# Credits button, styled like the Settings button
+	var credits: Button = $Buttons/SettingsButton.duplicate(Node.DUPLICATE_GROUPS | Node.DUPLICATE_SCRIPTS)
+	credits.name = "CreditsButton"
+	credits.text = "Credits"
+	credits.pressed.connect(func() -> void:
+		AudioManager.play_sfx("tap")
+		get_tree().change_scene_to_file("res://scenes/ui/credits.tscn"))
+	$Buttons.add_child(credits)
+	$Buttons.move_child(credits, $Buttons/SettingsButton.get_index() + 1)
 
 func _process(delta: float) -> void:
 	# gentle floating title

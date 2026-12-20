@@ -10,7 +10,7 @@ const WAVE := preload("res://scenes/shockwave.tscn")
 const STONE := preload("res://scenes/falling_stone.tscn")
 const ORB := preload("res://scenes/arrow.tscn")
 const ORB_TEX := preload("res://assets/sprites/candle_wisp.png")
-const MAX_HP := 9
+const MAX_HP := 14
 var busy := false
 var stunned := false
 var attack_timer := 2.0
@@ -43,7 +43,7 @@ func strings_left() -> int:
 	return strings.filter(func(s): return is_instance_valid(s[0]) and not s[0].dead).size()
 
 func spd() -> float:
-	return 1.0 + 0.15 * (3 - strings_left())
+	return 1.2 + 0.15 * (3 - strings_left())   # Frostpeak hard mode
 
 func _process(_delta: float) -> void:
 	for s in strings:
