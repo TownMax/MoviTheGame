@@ -14,7 +14,7 @@ const CARDS := [
 	[18.808, 22.639, "Art", "Brackeys Assets\nKenney Assets\nClaude AI Assets", 44, ""],
 	[22.639, 26.494, "Music", "Generated using Google Gemini", 44, ""],
 	[26.494, 30.325, "Sound Effects", "PlayTest Community\nClaude AI", 44, ""],
-	[30.325, 36.084, "Playtesters", "Mulungi Asher\nWakabi Patrick\nZeeba Daniel\nAlexis Bricsis\nKatende Amra", 40, ""],
+	[30.325, 36.084, "Playtesters", "Mulungi Asher\nWakabi Patrick\nZeeba Daniel\nAleksis Bricis\nKatende Amra", 40, ""],
 	[36.084, 39.915, "Special Thanks", "Maxis Group of Tech, for investing\nThe PlayTest Community", 40, ""],
 	[39.915, 43.77, "Inspired by", "Brackeys' Godot Platformer Tutorial\nRetro 2D Games", 40, ""],
 	[43.77, 47.601, "Dedicated to", "GameDev, SWE & AI Students", 44, ""],

@@ -8,7 +8,7 @@ Programming: Kazibwe Augustine Maxwell, Atwijuka Shon, Mulungi Asher, with addit
 Art: Brackeys assets, Kenney assets and Claude AI assets
 Music: Generated using Google Gemini
 Sound effects: PlayTest Community and Claude AI
-Playtesters: Mulungi Asher, Wakabi Patrick, Zeeba Daniel, Alexis Bricsis & Katende Amra
+Playtesters: Mulungi Asher, Wakabi Patrick, Zeeba Daniel, Aleksis Bricis & Katende Amra
 Special thanks: Maxis Group of Tech for investing & the PlayTest Community
 Inspired by: Brackeys' Godot platformer tutorial and retro 2D games
 Dedicated to: GameDev, SWE & AI students
